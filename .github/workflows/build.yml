@@ -27,11 +27,16 @@ jobs:
       - name: Install ImageMagick
         run: sudo apt-get update && sudo apt-get install -y imagemagick
 
-      - name: Check web files
+      - name: Prepare web files
         run: |
           set -e
-          test -f www/index.html || { echo "::error::www/index.html manquant"; exit 1; }
-          ls www www/js www/css
+          mkdir -p www
+          if [ ! -f www/index.html ]; then
+            f=$(find . -maxdepth 1 -iname 'index.html' | head -n 1)
+            if [ -z "$f" ]; then echo "::error::index.html introuvable (ni dans www/ ni a la racine)"; exit 1; fi
+            cp "$f" www/index.html
+          fi
+          echo "OK: www/index.html present"
 
       - name: Install dependencies
         run: npm install
@@ -43,9 +48,9 @@ jobs:
         run: |
           set -e
           convert -size 512x512 xc:none -fill "#0B3B82" -draw "roundrectangle 16,16 496,496 110,110" \
-            -fill "#F4B942" -pointsize 260 -gravity center -annotate +0+0 "S" logo.png
+            -fill "#F4B942" -draw "polygon 256,110 420,200 256,290 92,200" -draw "rectangle 190,290 322,380" logo.png
           convert -size 512x512 xc:none -fill "#0B3B82" -draw "circle 256,256 256,14" \
-            -fill "#F4B942" -pointsize 260 -gravity center -annotate +0+0 "S" logo-round.png
+            -fill "#F4B942" -draw "polygon 256,120 410,205 256,290 102,205" -draw "rectangle 196,290 316,372" logo-round.png
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
           for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
             dir="${d%%:*}"; px="${d##*:}"
