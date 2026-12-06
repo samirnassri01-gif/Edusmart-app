@@ -1,1016 +1,741 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr" data-theme="light"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0B3A8A">
-<title>EduGen AI</title>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b3b82">
+<!-- EduSmart index.html v1 -->
+<title>Prof Samir — Physique &amp; Chimie</title>
 <style>
-:root{--bg:#F2F6FB;--sf:#FFFFFF;--sf2:#F6F9FD;--tx:#0B1F3A;--mu:#5A6F89;--bd:#DDE7F2;--pr:#0B3A8A;--pr2:#0E7FD8;--ac:#06B6D4;--acs:#E1F6FA;--ok:#059669;--er:#DC2626;--wn:#B45309;--wnb:#FEF6E7;--bga:rgba(242,246,251,.88);
---btn:linear-gradient(135deg,#0B3A8A,#0E7FD8);--btnt:#fff;--sh:0 1px 2px rgba(11,31,58,.06),0 10px 28px rgba(11,31,58,.07);--r:16px;--hero:linear-gradient(135deg,#061B3F 0%,#0B3A8A 60%,#0E7FD8 100%)}
-[data-theme=dark]{--bg:#06111F;--sf:#0C1D33;--sf2:#102642;--tx:#E8F1FB;--mu:#8CA3BE;--bd:#1B3354;--pr:#22D3EE;--pr2:#38BDF8;--acs:#0D3446;--wn:#F5B547;--wnb:#2A2208;--bga:rgba(6,17,31,.88);--btn:linear-gradient(135deg,#0E7FD8,#06B6D4);--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);--hero:linear-gradient(135deg,#04122A 0%,#0A2A5E 60%,#0B6CA8 100%)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
-body{font:15px/1.55 Inter,"SF Pro Text","Segoe UI",Roboto,"Noto Sans Arabic","Noto Naskh Arabic",system-ui,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
-.ic{flex:none;vertical-align:-4px}[dir=rtl] .flip{transform:scaleX(-1)}
-button{font:inherit;color:inherit}
-#shell{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
-#side{position:sticky;top:0;height:100vh;background:var(--sf);border-inline-end:1px solid var(--bd);padding:20px 14px;display:flex;flex-direction:column;gap:6px;overflow:auto}
-.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 18px}
-.logo{width:42px;height:42px;border-radius:13px;background:var(--hero);display:grid;place-items:center;color:#22D3EE;box-shadow:0 6px 16px rgba(14,127,216,.35)}
-.brand b{display:block;font-size:18px;letter-spacing:-.01em}.brand span{font-size:12px;color:var(--mu)}
-.nv{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--mu);cursor:pointer;border:0;background:none;width:100%;text-align:start;font-weight:500}
-.nv:hover{background:var(--sf2);color:var(--tx)}.nv.on{background:var(--acs);color:var(--pr);font-weight:650}
-[data-theme=dark] .nv.on{color:#22D3EE}
-.sidefoot{margin-top:auto;padding-top:14px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:10px}
-#col{min-width:0}
-#bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px 28px;background:var(--bga);backdrop-filter:blur(10px);border-bottom:1px solid transparent}
-#bar h2{margin:0;font-size:15px;color:var(--mu);font-weight:600;flex:1}
-.srch{display:flex;align-items:center;gap:8px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:0 12px;height:40px;min-width:260px;color:var(--mu)}
-.srch input{border:0;background:none;outline:0;color:var(--tx);width:100%;font:inherit;height:100%}
-.mbrand{display:none;align-items:center;gap:10px;font-weight:750}
-.mbrand .logo{width:34px;height:34px;border-radius:11px}
-.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--bd);background:var(--sf);display:grid;place-items:center;cursor:pointer;color:var(--tx)}
-.iconbtn:hover{border-color:var(--ac);color:var(--pr)}
-main{padding:10px 28px 60px;max-width:1080px;margin:0 auto;width:100%}
-h1{font-size:26px;letter-spacing:-.02em;margin:6px 0 4px}h3{margin:0 0 12px;font-size:16px}
-.sub{color:var(--mu);margin:0 0 20px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:20px;margin-bottom:16px;box-shadow:var(--sh)}
-.cardh{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:700}
-.num{width:26px;height:26px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
-.hero{background:var(--hero);color:#fff;border-radius:22px;padding:28px;margin-bottom:18px;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(6,27,63,.28)}
-.hero::after{content:"";position:absolute;inset-inline-end:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.55),transparent 65%)}
-.hero h1{font-size:28px;margin:0 0 8px;position:relative;max-width:560px}.hero p{margin:0 0 18px;color:#CFE6F7;max-width:520px;position:relative}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--btn);color:var(--btnt);border:0;border-radius:12px;padding:0 18px;height:44px;font-weight:650;cursor:pointer;box-shadow:0 6px 16px rgba(14,127,216,.28)}
-.btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.55;cursor:not-allowed}
-.btn.sec{background:var(--sf);color:var(--tx);border:1px solid var(--bd);box-shadow:none}.btn.sec:hover{border-color:var(--ac)}
-.btn.ghost{background:none;box-shadow:none;color:var(--mu);padding:0 10px}.btn.danger{background:var(--sf);color:var(--er);border:1px solid #DC9AA0;box-shadow:none}
-.btn.light{background:#fff;color:#0B3A8A;position:relative}.btn.sm{height:36px;padding:0 12px;font-size:14px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
-.stat{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;box-shadow:var(--sh);display:flex;gap:12px;align-items:center}
-.stat .ti{width:42px;height:42px}.stat b{font-size:24px;display:block;line-height:1.1}.stat span{font-size:13px;color:var(--mu)}
-.ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
-.c-fiche{background:#E3EEFF;color:#1D4ED8}.c-resume{background:#DDF6FA;color:#0E7490}.c-mindmap{background:#EDE9FE;color:#6D28D9}.c-schema{background:#DDF7EF;color:#047857}.c-tp{background:#FEF0D6;color:#B45309}.c-exos{background:#FFE4EA;color:#BE123C}.c-eval{background:#E0F7E4;color:#15803D}.c-gen{background:var(--acs);color:var(--pr)}
-[data-theme=dark] .ti{filter:saturate(1.1) brightness(.95)}
-[data-theme=dark] .btn.danger{border-color:#682E42}
-label{display:block;font-size:13px;color:var(--mu);margin:12px 0 6px;font-weight:600}
-input,select,textarea{width:100%;height:46px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;font:inherit;background:var(--sf2);color:var(--tx);outline:0}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238CA3BE' stroke-width='2.4' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-inline-end:38px}
-[dir=rtl] select{background-position:left 12px center}
-input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(6,182,212,.25)}
-textarea{height:auto;min-height:260px;padding:12px 14px;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.5;direction:ltr;text-align:left}
-.dtypes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.dt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border:1.5px solid var(--bd);border-radius:14px;background:var(--sf2);cursor:pointer;text-align:start;min-height:92px}
-.dt b{font-size:14px;font-weight:650}.dt.on{border-color:var(--ac);background:var(--acs)}
-.dt .ck{position:absolute;inset-inline-end:10px;top:10px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--bd);display:grid;place-items:center;color:#fff}
-.dt.on .ck{background:var(--ac);border-color:var(--ac)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--sf);font-size:13px;cursor:pointer;color:var(--tx)}
-.chip.on{background:var(--btn);color:#fff;border-color:transparent}
-.seg{display:inline-flex;background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:3px;gap:3px}
-.seg button{border:0;background:none;padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--mu);display:inline-flex;gap:6px;align-items:center}
-.seg button.on{background:var(--sf);color:var(--tx);box-shadow:var(--sh)}
-.note{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;font-size:13.5px;background:var(--acs);color:var(--tx);margin-top:10px}
-.note.w{background:var(--wnb);color:var(--wn)}.note .ic{margin-top:2px}
-.mu{color:var(--mu);font-size:13px}
-.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}.item:last-child{border:0}
-.item .tx{flex:1;min-width:0}.item .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.badge{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--acs);color:var(--pr);font-weight:600}
-.prog{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.pr{display:flex;align-items:center;gap:10px;font-size:14px;padding:9px 12px;border-radius:12px;background:var(--sf2)}
-.pr.run{background:var(--acs)}.pr.ok{color:var(--ok)}.pr.err{color:var(--er)}
-.spin{width:18px;height:18px;border:2.5px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
-.paper{background:#fff;color:#111C2E;border:1px solid var(--bd);border-radius:16px;padding:34px;box-shadow:var(--sh);margin-bottom:16px;overflow-wrap:anywhere}
-.paper{--k1:#0B3A8A;--k2:#06B6D4}
-.pk-fiche{--k1:#1D4ED8;--k2:#38BDF8}.pk-resume{--k1:#0E7490;--k2:#22D3EE}.pk-mindmap{--k1:#6D28D9;--k2:#A78BFA}.pk-schema{--k1:#047857;--k2:#34D399}.pk-tp{--k1:#B45309;--k2:#F59E0B}.pk-exos{--k1:#BE123C;--k2:#FB7185}.pk-eval{--k1:#15803D;--k2:#4ADE80}
-.pk-serie{border:3px solid #0B1F3A}
-.paper h1{font-size:22px;color:var(--k1);border-bottom:3px solid var(--k2);padding-bottom:8px;margin:0 0 14px}
-.paper h2{font-size:16px;color:#fff;background:linear-gradient(135deg,var(--k1),var(--k2));margin:22px 0 10px;padding:7px 12px;border-radius:10px}
-.paper h3,.paper h4{font-size:15px;margin:14px 0 6px;color:var(--k1)}
-.paper table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px;display:block;overflow-x:auto}.paper td,.paper th{border:1px solid #68C0D7;padding:6px 9px;vertical-align:top;text-align:start}.paper th{background:var(--k1);color:#fff}.paper tr:nth-child(even) td{background:#E9F8FB}
-.paper table.t2 td:first-child{font-weight:700;background:#EAF2FE;width:32%}.paper td,.paper th{overflow-wrap:break-word;word-break:normal}.paper td{height:30px}.pk-fiche td,.pk-fiche th{border-color:#7FC3E7}.pk-fiche tr:nth-child(even) td{background:#EDF9FE}
-.pk-resume td,.pk-resume th{border-color:#75CDE3}.pk-resume tr:nth-child(even) td{background:#EBFBFD}
-.pk-mindmap td,.pk-mindmap th{border-color:#B1ACE8}.pk-mindmap tr:nth-child(even) td{background:#F5F4FE}
-.pk-schema td,.pk-schema th{border-color:#7DCDBD}.pk-schema tr:nth-child(even) td{background:#EDFBF6}
-.pk-tp td,.pk-tp th{border-color:#D4B57D}.pk-tp tr:nth-child(even) td{background:#FEF6E9}
-.pk-exos td,.pk-exos th{border-color:#D7A1B4}.pk-exos tr:nth-child(even) td{background:#FFF2F4}
-.pk-eval td,.pk-eval th{border-color:#87D1B2}.pk-eval tr:nth-child(even) td{background:#EFFCF3}
-.mchip{display:inline-block;background:var(--k1);color:#fff;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
-.paper img{width:100%;height:auto}.paper svg{max-width:100%;width:100%;height:auto;display:block;margin:6px 0}
-.paper .meta{color:#5A6F89;font-size:13px;margin-bottom:10px}
-.fine{margin-top:24px;color:#5A6F89;font-size:12px;border-top:1px solid #DDE7F2;padding-top:8px}
-.mth,.mthd{font-weight:700;font-family:"Cambria Math","STIX Two Math","Noto Sans Math","Noto Sans Symbols","Segoe UI Symbol","Times New Roman",serif;direction:ltr;unicode-bidi:isolate;white-space:nowrap}.mthd{display:block;text-align:center;margin:8px 0;font-size:1.1em;overflow-x:auto}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.95em}.fr .nu{border-bottom:1px solid currentColor;padding:0 3px}.fr .de{padding:0 3px}.sq{border-top:1px solid currentColor;padding:0 2px}.rm{font-style:normal}
-.acc{position:relative;display:inline-block;padding-top:.12em}.acc::before{position:absolute;left:0;right:0;top:-.5em;text-align:center;font-size:.75em;line-height:1;font-style:normal;font-family:Roboto,Arial,sans-serif}.acc[data-k=vec]::before,.acc[data-k=overrightarrow]::before{content:"\2192"}.acc[data-k=hat]::before,.acc[data-k=widehat]::before{content:"^";top:-.35em}.acc[data-k=tilde]::before{content:"~";top:-.4em}.acc[data-k=dot]::before{content:".";top:-.3em}.acc[data-k=ddot]::before{content:"..";top:-.3em}.acc[data-k=bar],.acc[data-k=overline]{border-top:1px solid currentColor;padding-top:0}
-.sec{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px}
-.pcard{border:1.5px solid var(--bd);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer;background:var(--sf2)}.pcard.on{border-color:var(--ac);background:var(--acs)}
-.kf{display:flex;gap:8px}.kf input{flex:1}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#0B1F3A;color:#fff;padding:12px 18px;border-radius:12px;z-index:99;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14px}
-#tabs{display:none}
-@media(max-width:900px){
-#shell{grid-template-columns:1fr}#side{display:none}.mbrand{display:flex;flex:1}#bar h2,.srch{display:none}#bar{padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top))}
-main{padding:6px 14px 110px}h1{font-size:22px}.hero{padding:22px;border-radius:20px}.hero h1{font-size:23px}.stats{gap:8px}.stat{flex-direction:column;align-items:flex-start;padding:12px}.stat b{font-size:20px}
-.paper{padding:20px 16px}.card{padding:16px}
-#tabs{display:flex;overflow-x:auto;position:fixed;bottom:0;inset-inline:0;z-index:30;background:var(--sf);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}#tabs button{flex:none;min-width:64px}
-#tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:var(--mu);font-size:11px;font-weight:600;cursor:pointer;border-radius:12px}
-#tabs button.on{color:var(--pr)}[data-theme=dark] #tabs button.on{color:#22D3EE}#tabs button.on .pill{background:var(--acs)}
-.pill{padding:4px 18px;border-radius:999px;display:grid;place-items:center}
-.toast{bottom:96px}}
-@media print{@page{size:A4;margin:15mm}.paper h2,.paper h3{break-after:avoid}.paper tr,.paper li,.paper p{break-inside:avoid}.paper table{break-inside:auto}body{background:#fff}#side,#bar,#tabs,.noprint,.toast{display:none!important}#shell{display:block}main{padding:0;max-width:none}.paper{border:0;box-shadow:none;padding:0;border-radius:0}.paper table{display:table}}
-</style></head><body>
-<div id="shell">
-<aside id="side"></aside>
-<div id="col"><header id="bar"></header><main id="main"></main></div>
+/* EduSmart styles (recovered from original) */
+:root{--primary:#0b3b82;--primary2:#1667d9;--gold:#f4b942;--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#6b7280;--danger:#d92d20;--success:#16803c;--border:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh}.topbar{position:sticky;top:0;z-index:30;background:rgba(11,59,130,.97);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px #0002}.brand{font-weight:800;font-size:18px}.brand small{display:block;font-weight:500;font-size:11px;opacity:.8}.top-actions{display:flex;gap:8px}.iconbtn{background:#ffffff18;color:#fff;border-radius:12px;padding:9px 11px}.container{max-width:1100px;margin:auto;padding:18px 14px 100px}.view{display:none}.view.active{display:block}.hero{background:linear-gradient(135deg,#0b3b82,#1667d9);color:#fff;border-radius:24px;padding:24px;margin-bottom:18px;box-shadow:0 10px 30px #0b3b8230}.hero h1{margin:0 0 7px;font-size:27px}.hero p{margin:0;opacity:.9}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:0 5px 18px #15223808}.card h3{margin:8px 0 5px;font-size:17px}.card p{color:var(--muted);margin:5px 0;font-size:14px}.badge{display:inline-flex;padding:5px 9px;border-radius:999px;background:#eef4ff;color:var(--primary);font-size:11px;font-weight:700;margin:2px}.badge.easy{background:#eaf8ef;color:var(--success)}.badge.medium{background:#fff6dc;color:#9a6700}.badge.hard{background:#fff0ef;color:var(--danger)}.btn{padding:10px 14px;border-radius:11px;font-weight:700}.btn.primary{background:var(--primary);color:#fff}.btn.gold{background:var(--gold);color:#1f2937}.btn.light{background:#eef2f7;color:var(--text)}.btn.danger{background:#fff0ef;color:var(--danger)}.btn.success{background:#eaf8ef;color:var(--success)}.btn.full{width:100%}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.toolbar input,.toolbar select,.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:11px;background:#fff;outline:none}.toolbar .search{flex:1;min-width:210px}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px}.section-title h2{margin:0;font-size:21px}.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;overflow-x:auto;padding:8px 3px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #0000000d}.bottomnav .navbtn{flex:0 0 auto;min-width:58px}.navbtn{background:none;color:#667085;font-size:11px;font-weight:700;padding:6px 8px;border-radius:10px}.navbtn.active{color:var(--primary);background:#eef4ff}.navbtn span{display:block;font-size:20px;line-height:22px}.modal{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;justify-content:center;z-index:60}.modal.show{display:flex}.modalbox{background:#fff;width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{background:#f1f3f6;border-radius:50%;width:36px;height:36px}.field{margin:10px 0}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:5px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.notice{padding:12px;border-radius:12px;background:#fff6dc;margin:10px
+0;font-size:13px}.notice.error{background:#fff0ef;color:var(--danger)}.notice.success{background:#eaf8ef;color:var(--success)}.locked{filter:none;position:relative}.lockbox{padding:20px;text-align:center;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:14px}.content-body{white-space:pre-wrap;line-height:1.65}.video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}.pdf{width:100%;height:70vh;border:0;border-radius:14px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.stat{background:#fff;border:1px solid var(--border);padding:15px;border-radius:15px}.stat b{font-size:25px;display:block}.muted{color:var(--muted)}.hidden{display:none!important}.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#071f46,#1667d9)}.authbox{width:min(430px,100%);background:#fff;border-radius:24px;padding:24px;box-shadow:0 25px 70px #0004}.logoMark{width:68px;height:68px;border-radius:20px;background:linear-gradient(135deg,#0b3b82,#1667d9);display:grid;place-items:center;color:#fff;font-size:31px;margin:auto}.center{text-align:center}.tabs{display:flex;gap:5px;background:#f1f3f6;padding:4px;border-radius:12px;margin:15px 0}.tabs button{flex:1;padding:9px;border-radius:9px;background:transparent}.tabs button.active{background:#fff;box-shadow:0 2px 8px #0001;font-weight:800}.comment{padding:10px 0;border-bottom:1px solid var(--border)}.comment b{font-size:13px}.comment p{margin:4px 0;font-size:14px}.pill{font-size:12px;padding:5px 8px;border-radius:8px;background:#f1f3f6}.empty{text-align:center;padding:35px;color:var(--muted)}@media(min-width:800px){.bottomnav{position:sticky;top:60px;bottom:auto;max-width:1100px;margin:auto;border:0;box-shadow:none;background:transparent;justify-content:flex-start;gap:8px;padding:8px 14px}.container{padding-bottom:30px}.modal{align-items:center}.modalbox{border-radius:22px}.topbar{padding-left:max(16px,calc((100% - 1100px)/2 + 14px));padding-right:max(16px,calc((100% - 1100px)/2 + 14px))}}
+.pack-workflow{margin:12px 0;padding:14px;border:1px solid #e5e7eb;border-radius:16px;background:#fff}
+.pack-workflow h3{margin:0 0 10px;font-size:16px}
+.pack-grid{display:grid;gap:10px}.pack-grid label{font-size:12px;font-weight:700;color:#475569}
+.pack-grid select,.pack-grid input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#111827;min-height:46px;display:block;position:relative;z-index:2;pointer-events:auto;touch-action:manipulation;-webkit-appearance:auto;appearance:auto}.pack-grid select:focus,.pack-grid input:focus{outline:2px solid #1667d9;outline-offset:1px}
+.pack-status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800}
+.pack-pending{background:#fff7ed;color:#c2410c}.pack-approved{background:#ecfdf5;color:#047857}.pack-rejected{background:#fef2f2;color:#b91c1c}
+.pack-card{border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin:8px 0;background:#fff}
+.pack-card .meta{font-size:12px;color:#64748b;margin:4px 0}.pack-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.pack-actions button{border:0;border-radius:9px;padding:8px 10px;font-weight:700;cursor:pointer}
+.btn-approve{background:#16a34a;color:#fff}.btn-reject{background:#dc2626;color:#fff}.btn-publish{background:#2563eb;color:#fff}
+
+</style>
+</head>
+<body>
+<div id="authView" class="auth">
+  <div class="authbox">
+    <div class="center"><div class="logoMark">🎓</div><h1>Prof Samir</h1><p class="muted">Physique &amp; Chimie • 2BAC PC</p></div>
+    <div class="tabs"><button id="loginTab" class="active" onclick="showAuthTab('login')">Connexion</button><button id="registerTab" onclick="showAuthTab('register')">Créer un compte</button></div>
+    <div id="authMsg"></div>
+    <div id="loginForm">
+      <div class="field"><label>Email</label><input id="loginEmail" type="email" autocomplete="email"></div>
+      <div class="field"><label>Mot de passe</label><input id="loginPassword" type="password" autocomplete="current-password"></div>
+      <button class="btn primary full" onclick="login()">Se connecter</button>
+      <button class="btn light full" style="margin-top:8px" onclick="resetPassword()">Mot de passe oublié</button>
+      <button class="btn light full" style="margin-top:8px" onclick="resendVerification()">Renvoyer l'email de vérification</button>
+    </div>
+    <div id="registerForm" class="hidden">
+      <div class="field"><label>Prénom</label><input id="regFirst"></div>
+      <div class="field"><label>Nom</label><input id="regLast"></div>
+      <div class="field"><label>Email</label><input id="regEmail" type="email"></div>
+      <div class="field"><label>Mot de passe (6 caractères minimum)</label><input id="regPassword" type="password"></div>
+      <div class="notice">Après inscription, un email de vérification est envoyé. Les élèves restent en attente jusqu'à l'approbation du professeur.</div>
+      <button class="btn primary full" onclick="register()">Créer le compte</button>
+    </div>
+  </div>
 </div>
-<nav id="tabs"></nav>
+
+<div id="appView" class="app hidden">
+  <header class="topbar">
+    <div class="brand">Prof Samir <small>Physique &amp; Chimie • 2BAC PC</small></div>
+    <div class="top-actions"><button class="iconbtn" onclick="logout()">↪</button></div>
+  </header>
+  <main class="container">
+    <section id="home" class="view active"></section>
+    <section id="courses" class="view"></section>
+    <section id="packs" class="view"></section>
+    <section id="exercises" class="view"></section>
+    <section id="videos" class="view"></section>
+    <section id="exams" class="view"></section>
+    <section id="progress" class="view"></section>
+    <section id="profile" class="view"></section>
+    <section id="teacher" class="view"></section>
+  </main>
+  <nav class="bottomnav">
+    <button class="navbtn active" data-view="home" onclick="go('home')"><span>🏠</span>Accueil</button>
+    <button class="navbtn" data-view="courses" onclick="go('courses')"><span>📚</span>Cours</button>
+    <button class="navbtn" data-view="packs" onclick="go('packs')"><span>📦</span>Pack</button>
+    <button class="navbtn" data-view="exercises" onclick="go('exercises')"><span>📝</span>Exercices</button>
+    <button class="navbtn" data-view="videos" onclick="go('videos')"><span>🎥</span>Vidéos</button>
+    <button class="navbtn" data-view="exams" onclick="go('exams')"><span>📑</span>Examens</button>
+    <button class="navbtn" data-view="progress" onclick="go('progress')"><span>📊</span>Progrès</button>
+    <button class="navbtn" data-view="profile" onclick="go('profile')"><span>👤</span>Profil</button>
+    <button id="teacherNavBtn" class="navbtn hidden" data-view="teacher" onclick="go('teacher')"><span>👨‍🏫</span>Prof</button>
+  </nav>
+</div>
+
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()"><div id="modalBox" class="modalbox"></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<!-- Files de l'application, dans l'ordre -->
 <script>
+/* ===== js/firebase-config.js ===== */
+/* FICHIER 1 — Configuration Firebase (publique par nature; la sécurité vient de firestore.rules). */
+const firebaseConfig = {
+  apiKey: "AIzaSyC4sEj-3q_6yELKm7FpQeZaMWfH56Lsb7c",
+  authDomain: "edusmart-957f9.firebaseapp.com",
+  projectId: "edusmart-957f9",
+  storageBucket: "edusmart-957f9.firebasestorage.app",
+  messagingSenderId: "72269199007",
+  appId: "1:72269199007:web:502ac9bc8bffcbe25194aa",
+  measurementId: "G-C4JR1STH7K"
+};
+// Sert seulement à l'interface. Les droits réels sont dans firestore.rules (même email, email vérifié).
+const ADMIN_EMAIL = "samirbachkar11@gmail.com";
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const TS = () => firebase.firestore.FieldValue.serverTimestamp();
 
-/* ===== CORE (pure functions) ===== */
-const LEVELS={"1AC (Collège)":["Tronc commun collège"],"2AC (Collège)":["Tronc commun collège"],"3AC (Collège)":["Tronc commun collège"],
-"Tronc Commun (Lycée)":["Tronc Commun Scientifique","Tronc Commun Technologique","Tronc Commun Lettres et Sciences humaines"],
-"1ère Bac":["Sciences Expérimentales","Sciences Mathématiques","Sciences et Technologies (électrique/mécanique)","Lettres/Sciences humaines"],
-"2ème Bac":["Sciences Physiques (PC)","Sciences de la Vie et de la Terre (SVT)","Sciences Mathématiques A","Sciences Mathématiques B","Sciences et Technologies Électriques","Sciences et Technologies Mécaniques","Sciences Agronomiques"]};
-const DOCS={
-fiche:{n:"Fiche pédagogique",na:"جذاذة بيداغوجية",ic:"file",p:`Génère une fiche pédagogique (جذاذة) au format de la jadada marocaine, prête à imprimer sur A4, avec des TABLEAUX Markdown. Ne crée pas de tableau d'en-tête Académie/Direction/Professeur : l'application les ajoute. Structure exacte, dans cet ordre, sans autre section :
-# Leçon : <titre de la leçon>
-## Identification : TABLEAU à 4 colonnes (Matière | Unité | Niveau | Temps) avec une seule ligne de données (Matière = Physique-Chimie ; Unité = le domaine du programme ; Niveau = niveau et filière ; Temps = durée).
-## Cadre pédagogique : TABLEAU à 5 colonnes (Acquis | Savoir-faire | Objectifs généraux | Outils didactiques | Références) avec une seule ligne de données ; dans chaque cellule, 2 à 4 éléments courts séparés par « ; » (Acquis = prérequis ; Savoir-faire = capacités visées ; Références = manuel et ressources générales, sans inventer de page ni d'URL).
-## Mise en situation : un court paragraphe (situation déclenchante), suivi d'une ou deux questions problématisantes.
-## Déroulement : TABLEAU Markdown à 4 colonnes : Étapes | Enseignant | Apprenant | Évaluation. Une ligne par étape, numérotées (I. Notion de…, 1.1 Définition, II. …), avec les questions de l'enseignant, les réponses attendues des apprenants et, dans Évaluation, l'exercice ou la question de vérification correspondant (sinon une cellule vide).
-Textes courts dans les cellules, pas de listes dans les cellules.`},
-resume:{n:"Résumé du cours",na:"ملخص الدرس",ic:"list",p:`Génère un résumé intelligent. Sections (## ) : Résumé détaillé, Résumé simplifié, Définitions essentielles, Lois et principes, Relations mathématiques (avec grandeurs et unités SI en tableau), Conditions d'application des lois, Exemples pratiques, Points à mémoriser, Erreurs fréquentes des élèves.`},
-mindmap:{n:"Carte mentale",na:"خريطة ذهنية",ic:"mind",json:1,p:`Génère une carte mentale très riche du cours, pensée pour une planche A4 paysage dense et lisible. Réponds UNIQUEMENT par du JSON valide de la forme :
-{"centre":"TITRE DU COURS en majuscules (2 à 4 mots)","formules":["formule clé en LaTeX"],"branches":[{"titre":"Grande idée","sections":[{"titre":"Sous-partie","items":["fait court ou définition ; formules LaTeX entre $...$ possibles"]}],"conseil":{"niveau":"Collège ou Lycée ou Supérieur ou Professionnel","texte":"astuce ou remarque adaptée à ce niveau"}}],"legende":[{"symbole":"symbole ou abréviation","texte":"signification courte"}]}
-Règles : 5 à 7 branches couvrant tout le cours (définitions, grandeurs et unités SI, lois et formules, méthodes et dispositifs, applications, erreurs fréquentes) ; une branche dédiée aux applications ; 2 à 3 sections par branche ; 2 à 4 items par section ; items courts (moins de 90 caractères) ; 3 à 5 formules clés ; 0 ou 1 conseil par branche, en variant les niveaux ; legende seulement si utile (symboles, spectre, abréviations), sinon omettre la clé ; textes dans la langue du document.`},
-schema:{n:"Schéma scientifique",na:"رسم علمي",ic:"shapes",svg:1,p:`Génère UN schéma scientifique pédagogique clair du cours, en SVG pur (viewBox 0 0 800 500, fond blanc, texte en français, flèches et légendes lisibles, polices >= 14px, sans script ni image externe). Réponds UNIQUEMENT avec le code <svg>...</svg>.`},
-tp:{n:"Travaux pratiques",na:"أشغال تطبيقية",ic:"flask",p:`Génère une fiche de TP / activité expérimentale. Sections (## ) : Objectif, Matériel et produits (avec précautions de sécurité), Protocole expérimental (étapes numérotées), Tableau de mesures (TABLEAU Markdown vide à remplir), Questions d'exploitation, Résultats attendus, Conclusion.`},
-exos:{n:"Exercices corrigés",na:"تمارين مصححة",ic:"pencil",p:`Génère 5 exercices ORIGINAUX de difficulté progressive avec corrigé détaillé, chaque titre d'exercice portant sa difficulté ((Niveau : Facile), (Niveau : Moyen) ou (Niveau : Difficile)). Pour CHAQUE calcul : Données, Inconnue, Formule, Application numérique, Calcul, Résultat final avec unité, Interprétation. Vérifie l'homogénéité dimensionnelle, les chiffres significatifs, l'équilibre des équations chimiques.`},
-serie:{n:"Série d'exercices",na:"سلسلة تمارين",ic:"pencil",p:`Génère une série d'exercices d'entraînement dans le style d'un devoir maison marocain, strictement adaptée au niveau et à la filière indiqués, avec EXACTEMENT le nombre d'exercices demandé. Structure Markdown obligatoire : des exercices en titres ### avec leur difficulté (### Exercice 1 : <titre> (Niveau : Facile), puis (Niveau : Moyen), puis (Niveau : Difficile) en progression). Chaque exercice : un énoncé court et précis, une ligne **Données :** avec les valeurs et leurs unités SI en gras, puis les questions en liste numérotée (chaque question sur sa ligne), avec les mots-clés en gras. Longueur : environ 2 pages A4 ; phrases courtes et lisibles. Formules en LaTeX ; équations chimiques équilibrées ; si un schéma ou enregistrement est utile, le remplacer par un tableau Markdown ou une description claire, jamais d'image. Ensuite, sur une ligne seule, écris exactement ===CORRECTION=== puis, en commençant par un titre ## Corrigé, le corrigé complet de chaque exercice : pour CHAQUE calcul, la structure Données, Inconnue, Formule, Application numérique, Résultat avec unité, Interprétation. INTERDIT : copier, reprendre ou remettre en page des exercices de sites web, manuels ou autres sources ; le contenu doit être entièrement original ; ne jamais mentionner ou citer un site web, une source, un manuel, un auteur ou une URL ; ne jamais présenter la série comme un document officiel ni l'attribuer au Ministère.`},
-eval:{n:"Évaluation (devoir)",na:"فرض تدريبي",ic:"check",p:`Génère un devoir surveillé d'entraînement (2 exercices + 1 problème, 2 h) avec barème sur 20 et corrigé. Titre : « Devoir d'entraînement » : ne jamais le présenter comme un examen officiel ni attribuer au Ministère.`}};
-const DN=(k,dl)=>dl=="ar"?DOCS[k].na:DOCS[k].n;
-const SYS=`Tu es EduGen AI, assistant pédagogique expert en Physique-Chimie pour les enseignants du système éducatif marocain. Langue : celle indiquée dans la requête (français par défaut ; si arabe, termes scientifiques avec équivalent français entre parenthèses). Respecte le programme officiel marocain du niveau/filière indiqué ; tout concept hors programme doit être clairement marqué « Complément (hors programme) ». Rigueur : unités SI, homogénéité dimensionnelle, chiffres significatifs, distinction grandeurs scalaires/vectorielles, équations chimiques équilibrées avec notation correcte. Pour chaque calcul : Données, Inconnue, Formule, Application numérique, Calcul, Résultat avec unité, Interprétation. INTERDIT : inventer des sujets d'examens officiels, des références, des sources ou des URL ; ne jamais attribuer un document généré au Ministère de l'Éducation nationale. Si tu n'es pas sûr du contenu exact du programme officiel, dis-le explicitement à la fin dans une section « Points à vérifier par l'enseignant ». Sois précis et utilisable tel quel en classe. Format : Markdown (titres ##, listes, tableaux). Formules en LaTeX : $...$ en ligne, $$...$$ pour une formule isolée. RÈGLES DE SORTIE : commence DIRECTEMENT par le titre de niveau 1 du document demandé (« # Type de document : leçon »), sans salutation, sans présentation de toi (jamais « En tant qu'EduGen AI »), sans phrase d'introduction, sans conclusion ni question finale, sans lignes « --- ». Produis UNIQUEMENT le type de document demandé et aucun autre (un résumé n'est pas une fiche pédagogique).`;
-const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-function inl(s){const P=[];s=mathSplit(s).map(p=>p.m!==undefined?(P.push(texHtml(p.m,p.d)),"\u0001"+(P.length-1)+"\u0002"):p.x).join("");return inl0(s).replace(/\u0001(\d+)\u0002/g,(a,k)=>P[k])}
-function inl0(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*(?!\s)(.+?)\*/g,"$1<i>$2</i>").replace(/`(.+?)`/g,"<code>$1</code>")}
-function parseMd(md){const L=md.replace(/\r/g,"").split("\n"),B=[];let i=0;
-while(i<L.length){const l=L[i];
-if(!l.trim()){i++;continue}
-let m=l.match(/^(#{1,4})\s+(.*)/);if(m){B.push({t:"h",l:m[1].length,x:m[2]});i++;continue}
-if(l.trim().startsWith("|")){const rows=[];while(i<L.length&&L[i].trim().startsWith("|")){rows.push(L[i].trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim()));i++}
-const r=rows.filter(r=>!r.every(c=>/^:?-{2,}:?$/.test(c)));B.push({t:"tb",r});continue}
-if(/^\s*([-*•]|\d+[.)])\s+/.test(l)){const it=[];const ord=/^\s*\d/.test(l);while(i<L.length&&/^\s*([-*•]|\d+[.)])\s+/.test(L[i])){it.push(L[i].replace(/^\s*([-*•]|\d+[.)])\s+/,""));i++}B.push({t:"l",o:ord,it});continue}
-const p=[];while(i<L.length&&L[i].trim()&&!/^(#{1,4}\s|\s*\||\s*([-*•]|\d+[.)])\s+)/.test(L[i])){p.push(L[i]);i++}B.push({t:"p",x:p.join(" ")})}
-return B}
-function mdHtml(md){return parseMd(normMd(md)).map(b=>b.t=="h"?`<h${Math.min(b.l+0,4)}>${inl(b.x)}</h${Math.min(b.l,4)}>`:b.t=="p"?`<p>${inl(b.x)}</p>`:b.t=="l"?`<${b.o?"ol":"ul"}>${b.it.map(x=>"<li>"+inl(x)+"</li>").join("")}</${b.o?"ol":"ul"}>`:`<table${b.r[0]&&b.r[0].length==2?' class="t2"':""}>${b.r.map((r,k)=>"<tr>"+r.map(c=>k?`<td>${inl(c)}</td>`:`<th>${inl(c)}</th>`).join("")+"</tr>").join("")}</table>`).join("\n")}
-function splitSections(md){const parts=md.split(/\n(?=## )/);return parts}
-function cleanSvg(t){const m=t.match(/<svg[\s\S]*<\/svg>/i);if(!m)return null;return m[0].replace(/<script[\s\S]*?<\/script>/gi,"").replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi,"").replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi,"")}
-function parseJson(t){const m=t.match(/\{[\s\S]*\}/);if(!m)return null;try{return JSON.parse(m[0])}catch(e){return null}}
-const NIVCOL={"Collège":"#047857","Lycée":"#1D4ED8","Supérieur":"#B45309","Professionnel":"#6D28D9"};
-function mindSvgOld(d){const W=1240,H=860,cx=W/2,cy=H/2,B=d.branches||[];
-const cut=(s,n)=>{s=String(s);return s.length<=n?s:s.slice(0,n).replace(/\s+\S*$/,"")+"…"};
-const pal=[["#4F46E5","#EEF2FF"],["#059669","#ECFDF5"],["#D97706","#FFFBEB"],["#DC2626","#FEF2F2"],["#0891B2","#ECFEFF"],["#7C3AED","#F5F3FF"],["#BE185D","#FDF2F8"],["#4D7C0F","#F7FEE7"],["#B45309","#FFF7ED"],["#0F766E","#F0FDFA"]];
-let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-290 -70 1820 1000" font-family="sans-serif"><rect x="-290" y="-70" width="1820" height="1000" rx="24" fill="#F8FAFC"/>`;
-const N=Math.max(B.length,1);
-B.forEach((b,k)=>{const a=2*Math.PI*k/N-Math.PI/2,C=pal[k%pal.length];
-const bx=cx+Math.cos(a)*235,by=cy+Math.sin(a)*215;
-s+=`<path d="M ${cx} ${cy} Q ${(cx+bx)/2-Math.sin(a)*36} ${(cy+by)/2+Math.cos(a)*36} ${bx} ${by}" stroke="${C[0]}" stroke-width="4" fill="none" opacity="0.8"/>`;
-const ch=(b.enfants||[]).map(e=>typeof e=="string"?{titre:e}:(e||{}));
-ch.forEach((e,j)=>{const a2=a+(j-(ch.length-1)/2)*0.24;
-const stg=j%2,ex=cx+Math.cos(a2)*(470+stg*95),ey=cy+Math.sin(a2)*(330+stg*60);
-const ttl=cut(e.titre||"",22),w=Math.min(195,ttl.length*8.6+28);
-s+=`<line x1="${bx}" y1="${by}" x2="${ex}" y2="${ey}" stroke="${C[0]}" stroke-width="2" opacity="0.55"/>`;
-const gc=(e.enfants||[]).slice(0,4).map(x=>cut(x,28));
-gc.forEach((g,l)=>{const a3=a2+(l-(gc.length-1)/2)*0.15;
-const gx=cx+Math.cos(a3)*700,gy=cy+Math.sin(a3)*455;
-s+=`<line x1="${ex}" y1="${ey}" x2="${gx}" y2="${gy}" stroke="${C[0]}" stroke-width="1" opacity="0.3"/>`;
-const an=Math.cos(a3)>0?"start":"end",dx=Math.cos(a3)>0?10:-10;
-s+=`<circle cx="${gx}" cy="${gy}" r="3.5" fill="${C[0]}"/><text x="${gx+dx}" y="${gy+5}" font-size="14" fill="#334155" text-anchor="${an}">${esc(g)}</text>`});
-s+=`<rect x="${ex-w/2}" y="${ey-19}" width="${w}" height="38" rx="19" fill="${C[1]}" stroke="${C[0]}" stroke-width="2"/><text x="${ex}" y="${ey+5.5}" font-size="16" font-weight="600" fill="${C[0]}" text-anchor="middle">${esc(ttl)}</text>`});
-const bt=cut(b.titre||"",26),bw=Math.min(235,bt.length*9.2+40);
-s+=`<rect x="${bx-bw/2}" y="${by-23}" width="${bw}" height="46" rx="23" fill="${C[0]}"/><text x="${bx}" y="${by+6}" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">${esc(bt)}</text>`});
-const ct=cut(d.centre||"",30);
-s+=`<ellipse cx="${cx}" cy="${cy}" rx="118" ry="48" fill="#0B3A8A" stroke="#06B6D4" stroke-width="3"/><text x="${cx}" y="${cy+6}" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">${esc(ct)}</text></svg>`;
-return s}
-function mindSvg(d){
-if(d&&d.branches&&d.branches.length&&!d.branches[0].sections&&d.branches[0].enfants)return mindSvgOld(d);
-const W=2970,H=2100;
-const flat=s=>mathSplit(String(s==null?"":s)).map(p=>p.m!==undefined?texPlain(p.m):p.x).join("");
-const wrap=(s,max)=>{const ws=flat(s).split(/\s+/).filter(x=>x);const L=[];let cur="";for(const w of ws){if(!cur)cur=w;else if((cur+" "+w).length<=max)cur+=" "+w;else{L.push(cur);cur=w}}if(cur)L.push(cur);return L.length?L:[""]};
-const pal=[["#4F46E5","#EEF2FF"],["#059669","#ECFDF5"],["#D97706","#FFFBEB"],["#DC2626","#FEF2F2"],["#0891B2","#ECFEFF"],["#7C3AED","#F5F3FF"],["#BE185D","#FDF2F8"],["#4D7C0F","#F7FEE7"]];
-const B=(d.branches||[]).slice(0,8);
-const LN=Math.ceil(B.length/2);
-const cols=[{list:B.slice(0,LN),x:40,w:1000,side:-1},{list:B.slice(LN),x:1930,w:1000,side:1}];
-function boxSvg(b,C,x,w,fs){
-const pad=26*fs,tF=34*fs,sF=27*fs,iF=24*fs,pF=22*fs,cw=w-2*pad;
-const chs=f=>Math.max(8,Math.floor((cw-10*fs)/(0.47*f)));
-const ttl=wrap(b.titre||"",chs(tF)).slice(0,2);
-const bandPad=16*fs,bandH=ttl.length*tF*1.28+2*bandPad;
-let yy=pad+bandH+12*fs,inner="";
-(b.sections||[]).forEach(sec=>{
-wrap(sec.titre||"",chs(sF)-2).forEach(l=>{inner+=`<text x="${x+pad+8*fs}" y="${yy+sF}" font-size="${sF}" font-weight="700" fill="${C[0]}">&#9642; ${esc(l)}</text>`;yy+=sF*1.5});
-(sec.items||[]).forEach(it=>{const lines=wrap(it,chs(iF)-2);
-lines.forEach((l,li)=>{inner+=`<text x="${x+pad+8*fs+(li?24*fs:0)}" y="${yy+iF}" font-size="${iF}" fill="#1E293B">${li?"":"&#8226; "}${esc(l)}</text>`;yy+=iF*1.42})});
-yy+=8*fs});
-if(b.conseil&&b.conseil.texte){const nc=NIVCOL[b.conseil.niveau]||C[0];
-wrap((b.conseil.niveau?b.conseil.niveau+" : ":"")+b.conseil.texte,chs(pF)-2).forEach((l,li)=>{inner+=`<text x="${x+pad+8*fs+(li?24*fs:0)}" y="${yy+pF}" font-size="${pF}" font-style="italic" font-weight="600" fill="${nc}">${li?"":"&#9733; "}${esc(l)}</text>`;yy+=pF*1.45})}
-const h=yy+pad-4*fs;
-const s=`<rect x="${x}" y="0" width="${w}" height="${h}" rx="${26*fs}" fill="#ffffff" stroke="${C[0]}" stroke-width="${4.5*fs}"/>
-<path d="M ${x+26*fs} 0 h ${w-52*fs} a ${26*fs} ${26*fs} 0 0 1 ${26*fs} ${26*fs} v ${bandH-26*fs} h ${-w} v ${-(bandH-26*fs)} a ${26*fs} ${26*fs} 0 0 1 ${26*fs} ${-26*fs} z" fill="${C[0]}" transform="translate(0,${pad})"/>`+
-ttl.map((l,i)=>`<text x="${x+w/2}" y="${pad+bandPad+tF*(1+i*1.28)}" font-size="${tF}" font-weight="800" fill="#ffffff" text-anchor="middle">${esc(l)}</text>`).join("")+inner;
-return{h,s}}
-const cx=1485,cy=930,R=380;
-let conn="",body="";
-cols.forEach(col=>{const avail=1990;
-let chosen=null;
-for(const fs of [1,.95,.9,.85,.8,.75]){
-const boxes=col.list.map((b,k)=>{const r=boxSvg(b,pal[B.indexOf(b)%pal.length],col.x,col.w,fs);return r});
-const tot=boxes.reduce((a,bx)=>a+bx.h,0);
-if(tot+(boxes.length-1)*30<=avail||fs==.75){chosen={boxes,tot};break}}
-const n=chosen.boxes.length,gap=n>1?Math.min(120,Math.max(24,(avail-chosen.tot)/(n-1))):0;
-let yy=34+Math.max(0,(avail-chosen.tot-gap*(n-1))/2);
-chosen.boxes.forEach((bx,k)=>{
-const bCy=yy+bx.h/2,edgeX=col.side<0?col.x+col.w:col.x;
-const sx=cx+col.side*R;
-conn+=`<path d="M ${sx} ${cy} C ${sx+(edgeX-sx)*0.45} ${cy}, ${sx+(edgeX-sx)*0.55} ${bCy}, ${edgeX} ${bCy}" stroke="${pal[(col.side<0?k:k+LN)%pal.length][0]}" stroke-width="6" fill="none" opacity="0.55"/>`;
-body+=`<g transform="translate(0,${yy})">${bx.s}</g>`;yy+=bx.h+gap})});
-const hex=[];for(let k=0;k<6;k++){const a=Math.PI/3*k;hex.push((cx+R*Math.cos(a)).toFixed(1)+","+(cy+R*0.866*Math.sin(a)).toFixed(1))}
-const tF=62,fF=36;
-const ttl=wrap(d.centre||"",Math.floor(560/(0.52*tF))).slice(0,2);
-const forms=(d.formules||[]).slice(0,5).map(f=>f.includes("$")?flat(f):texPlain(f));
-const tH=ttl.length*tF*1.2,fH=forms.length?fF*1.5*forms.length+20:0;
-let ty=cy-(tH+fH)/2+tF*0.35;
-let center=`<polygon points="${hex.join(" ")}" fill="#ffffff" stroke="#0B3A8A" stroke-width="10" stroke-linejoin="round"/>
-<polygon points="${hex.join(" ")}" fill="none" stroke="#06B6D4" stroke-width="3" stroke-linejoin="round" transform="translate(0,0) scale(1)" opacity="0.6"/>`;
-ttl.forEach(l=>{ty+=tF*1.2;center+=`<text x="${cx}" y="${ty}" font-size="${tF}" font-weight="800" fill="#0B3A8A" text-anchor="middle">${esc(l)}</text>`});
-if(forms.length){ty+=24;forms.forEach(f=>{ty+=fF*1.5;center+=`<text x="${cx}" y="${ty}" font-size="${fF}" font-weight="600" fill="#B91C1C" text-anchor="middle">${esc(f)}</text>`})}
-let leg="";
-const LG=Array.isArray(d.legende)?d.legende.filter(g=>g&&(g.symbole||g.texte)):(d.legende?[{symbole:"",texte:String(d.legende)}]:[]);
-if(LG.length){
-const lw=760,lx=cx-lw/2,lF=25,lpad=24;
-const lines=[];LG.slice(0,6).forEach(g=>{wrap((g.symbole||"")+" : "+(g.texte||""),Math.floor((lw-2*lpad)/(0.47*lF))).forEach(l=>lines.push(l))});
-const lh=(lines.length+1)*lF*1.5+2*lpad,ly=cy+R*0.866+50;
-leg=`<rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="20" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.5"/>
-<text x="${cx}" y="${ly+lpad+lF}" font-size="${lF}" font-weight="700" fill="#334155" text-anchor="middle">L&#233;gende</text>`+
-lines.map((l,i)=>`<text x="${cx}" y="${ly+lpad+lF*1.5*(i+1.6)}" font-size="${lF}" fill="#334155" text-anchor="middle">${esc(l)}</text>`).join("")}
-const foot=`<text x="${cx}" y="2062" font-size="27" font-weight="600" fill="#64748B" text-anchor="middle">${esc((typeof PROF!="undefined"&&PROF?PROF+" \u00b7 ":"")+"Physique et Chimie")}</text>`;
-return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Inter,'Segoe UI','Noto Sans Arabic',sans-serif"><rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/><rect x="14" y="14" width="${W-28}" height="${H-28}" rx="30" fill="none" stroke="#CBD5E1" stroke-width="3"/>${conn}${body}${center}${leg}${foot}</svg>`}
-/* DOCX (store-only zip) */
-const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
-function crc32(b){let c=-1;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^-1)>>>0}
-function zip(files){const te=new TextEncoder(),out=[],cd=[];let off=0;const u16=n=>[n&255,n>>8&255],u32=n=>[n&255,n>>8&255,n>>16&255,n>>>24&255];
-for(const[name,txt]of files){const nb=te.encode(name),d=te.encode(txt),c=crc32(d);
-const h=[...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0)];
-out.push(new Uint8Array(h),nb,d);
-cd.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
-off+=h.length+nb.length+d.length}
-const cl=cd.reduce((a,b)=>a+b.length,0);
-const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cl),...u32(off),...u16(0)]);
-return new Blob([...out,...cd,end],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})}
-function runs(s){return mathSplit(s).map(p=>p.m!==undefined?nRuns(tparse(p.m),{b:1,f:1}):esc(p.x).split(/(\*\*.+?\*\*)/).map(x=>x.startsWith("**")&&x.endsWith("**")&&x.length>4?`<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">${x.slice(2,-2)}</w:t></w:r>`:x?`<w:r><w:t xml:space="preserve">${x.replace(/\*/g,"")}</w:t></w:r>`:"").join("")).join("")}
-const KCOL={fiche:"1D4ED8",resume:"0E7490",mindmap:"6D28D9",schema:"047857",tp:"B45309",exos:"BE123C",eval:"15803D",serie:"9A3412"};
-const LCOL={fiche:"EDF4FE",resume:"EBFBFD",mindmap:"F5F4FE",schema:"EDFBF6",tp:"FEF6E9",exos:"FFF2F4",eval:"EFFCF3",serie:"FFF4EB"};
-function docxBlob(title,md,dl,kind){const RTL=dl=="ar";const P=(x,st)=>{let r=runs(x);if(RTL)r=r.replace(/<\/w:rPr>/g,"<w:rtl/></w:rPr>").replace(/<w:r><w:t /g,"<w:r><w:rPr><w:rtl/></w:rPr><w:t ");return `<w:p>${st||RTL?`<w:pPr>${st?`<w:pStyle w:val="${st}"/>`:""}${RTL?"<w:bidi/>":""}</w:pPr>`:""}${r}</w:p>`};
-const bl=parseMd(normMd(md));let b=bl.length&&bl[0].t=="h"&&bl[0].l==1?"":P(title,"Heading1");
-for(const k of bl){
-if(k.t=="h")b+=P(k.x,"Heading"+Math.min(k.l,3));else if(k.t=="p")b+=P(k.x);
-else if(k.t=="l")k.it.forEach((x,n)=>b+=P((k.o?(n+1)+". ":"• ")+x));
-else{const kc=KCOL[kind]||"0B3A8A",lc=LCOL[kind]||"EDF4FE";const bd='<w:tblBorders>'+["top","left","bottom","right","insideH","insideV"].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="${kc}"/>`).join("")+'</w:tblBorders>';
-const two=k.r[0].length==2&&kind=="fiche";
-const hp=x=>{let s=P(x);return s.replace(/<w:r><w:rPr><w:rtl\/><\/w:rPr><w:t /g,'<w:r><w:rPr><w:b/><w:color w:val="FFFFFF"/><w:rtl/></w:rPr><w:t ').replace(/<w:r><w:t /g,'<w:r><w:rPr><w:b/><w:color w:val="FFFFFF"/></w:rPr><w:t ').replace(/<w:rPr><w:b\/>(?!<w:color)/g,'<w:rPr><w:b/><w:color w:val="FFFFFF"/>')};
-b+=`<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/>${bd}<w:tblLayout w:type="autofit"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr>`+k.r.map((r,ri)=>`<w:tr><w:trPr><w:cantSplit/>${ri==0?"<w:tblHeader/>":""}</w:trPr>`+r.map((c,ci)=>{const hd=ri==0,fc=two&&ci==0&&!hd;const fill=hd?kc:(fc||ri%2==0)?lc:"FFFFFF";return `<w:tc><w:tcPr>${two?`<w:tcW w:w="${ci?6738:2900}" w:type="dxa"/>`:'<w:tcW w:w="0" w:type="auto"/>'}<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/></w:tcPr>${hd?hp(c):P(fc?"**"+c+"**":c)}</w:tc>`}).join("")+"</w:tr>").join("")+"</w:tbl><w:p/>"}}
-const ns='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
-const sty=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${ns}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Arial"/><w:sz w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>`+[1,2,3].map(n=>`<w:style w:type="paragraph" w:styleId="Heading${n}"><w:name w:val="heading ${n}"/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="80"/></w:pPr><w:rPr><w:b/><w:color w:val="${KCOL[kind]||"0B3A8A"}"/><w:sz w:val="${[36,30,26][n-1]}"/></w:rPr></w:style>`).join("")+`</w:styles>`;
-return zip([["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
-["_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
-["word/_rels/document.xml.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
-["word/styles.xml",sty],
-["word/document.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${ns}><w:body>${b}<w:sectPr>${kind=="serie"?'<w:pgBorders w:offsetFrom="page"><w:top w:val="single" w:sz="24" w:space="24" w:color="0B1F3A"/><w:left w:val="single" w:sz="24" w:space="24" w:color="0B1F3A"/><w:bottom w:val="single" w:sz="24" w:space="24" w:color="0B1F3A"/><w:right w:val="single" w:sz="24" w:space="24" w:color="0B1F3A"/></w:pgBorders>':""}<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`]])}
-/* AI */
-let LASTP=null;
-const PROVS={gemini:{label:"Google Gemini",type:"gemini"},groq:{label:"Groq",type:"oai",base:"https://api.groq.com/openai/v1"},openrouter:{label:"OpenRouter",type:"oai",base:"https://openrouter.ai/api/v1"},openai:{label:"OpenAI / compatible",type:"oai",base:"https://api.openai.com/v1"}};
-const DEFMODEL={gemini:"gemini-3.8-flash",groq:"openai/gpt-oss-120b",openrouter:"google/gemma-4-31b-it:free",openai:"gpt-4o-mini"};
-async function httpPost(url,headers,body){
-try{const r=await fetch(url,{method:"POST",headers,body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));return{ok:r.ok,status:r.status,j}}
-catch(e){const CH=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.CapacitorHttp;if(!CH)throw e;
-const r=await CH.request({method:"POST",url,headers,data:body});
-const j=typeof r.data=="string"?JSON.parse(r.data||"{}"):(r.data||{});return{ok:r.status>=200&&r.status<300,status:r.status,j}}}
-async function callOne(p,pc,system,user){
-if(PROVS[p].type=="gemini"){
-const r=await httpPost(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(pc.model)}:generateContent`,{"Content-Type":"application/json","x-goog-api-key":pc.key},{systemInstruction:{parts:[{text:system}]},contents:[{role:"user",parts:[{text:user}]}],generationConfig:{temperature:0.4}});
-const j=r.j;if(!r.ok){const e=new Error(j.error&&j.error.message||r.status);e._status=r.status;throw e}
-const t=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts||[]).map(x=>x.text||"").join("");if(!t)throw new Error("Réponse vide");return t}
-const r=await httpPost(PROVS[p].base+"/chat/completions",{"Content-Type":"application/json",Authorization:"Bearer "+pc.key},{model:pc.model,temperature:0.4,messages:[{role:"system",content:system},{role:"user",content:user}]});
-const j=r.j;if(!r.ok){const e=new Error(j.error&&j.error.message||r.status);e._status=r.status;throw e}
-return j.choices[0].message.content}
-function canRetry(e){if(!e||e._status==null)return true;return [429,500,502,503,529].includes(e._status)||/quota|rate.?limit|overload|resource.?exhaust|too many/i.test(e.message||"")}
-async function callAI(cfg,system,user){
-const order=(cfg.order||[]).filter(p=>cfg.provs&&cfg.provs[p]&&cfg.provs[p].on&&cfg.provs[p].key);
-if(!order.length)throw new Error("Clé API manquante : Paramètres.");
-let err=null;
-for(const p of order){
-try{const text=await callOne(p,cfg.provs[p],system,user);LASTP=p;toast(t("answered")+" "+PROVS[p].label);return text}
-catch(e){e.message=PROVS[p].label+" : "+e.message;err=e;if(!canRetry(e))break}}
-throw err}
-function buildPrompt(kind,ctx){const dl=ctx.dl||"fr";let s=`Type de document demandé (uniquement celui-ci) : ${DN(kind,dl)}\nTitre H1 obligatoire : # ${DN(kind,dl)} : ${ctx.title}\nLangue de rédaction : ${dl=="ar"?"arabe (titres de sections et texte en arabe ; formules en LaTeX)":"français"}\nNiveau : ${ctx.level}\nFilière : ${ctx.stream}\nLeçon : ${ctx.title}\n${ctx.notes?"Remarques de l'enseignant : "+ctx.notes+"\n":""}`;
-const pl=progOf(ctx.level,ctx.stream);
-if(pl)s+=`Programme officiel du niveau ${ctx.level} — ${ctx.stream} (liste complète des leçons) : ${pl.join(" ; ")}.\nRÈGLE PROGRAMME STRICTE : le document doit rester dans les notions de la leçon demandée telles qu'enseignées à CE niveau et cette filière. Aucune notion d'un autre niveau ou d'une autre leçon (${FORBID[ctx.level]||"respecte le programme de ce niveau"}). Si une notion utile dépasse le programme, signale-la explicitement « Complément (hors programme) ». Si la leçon demandée ne figure pas dans la liste ci-dessus, termine par une section « Points à vérifier par l'enseignant » disant qu'elle semble appartenir à un autre niveau.\n`;
-if(kind=="serie")s+=`Nombre d'exercices exigé : ${ctx.exn||3}.\n`;
-return s+DOCS[kind].p}
-function buildPastePrompt(kind,ctx,text,withCor,part){const dl=ctx.dl||"fr";let s=`L'enseignant fournit ci-dessous SON PROPRE texte (ses notes ou ses exercices, dont il détient les droits). Mets-le en forme SANS changer son contenu scientifique et sans rien copier d'ailleurs. Ne cite jamais de source, site, manuel ou URL.\nRÈGLE DONNÉES STRICTE : garde TOUS les exercices, TOUTES les questions et TOUTES les données (valeurs numériques, chiffres significatifs, unités, symboles, coefficients, masses molaires) EXACTEMENT comme dans le texte source, sans rien omettre, arrondir, remplacer ni reformuler les valeurs ; ne résume jamais ; n'ajoute aucun exercice nouveau ; la longueur n'est pas limitée, dépasse 2 pages si nécessaire pour tout garder.\nLangue de rédaction : ${dl=="ar"?"arabe":"français"}\nNiveau : ${ctx.level}\nFilière : ${ctx.stream}\n`;
-if(!part)s+=`Titre H1 obligatoire : # ${DN(kind,dl)} : ${ctx.title}\n`;
-else s+=`Ceci est la partie ${part.i} sur ${part.n} du texte de l'enseignant. Mets en forme UNIQUEMENT cette partie (garde-en toutes les données), sans titre H1, sans introduction ni conclusion.\n`;
-const pl=progOf(ctx.level,ctx.stream);
-if(pl)s+=`Rappel programme ${ctx.level} : ${pl.join(" ; ")}. N'ajoute AUCUNE notion d'un autre niveau (${FORBID[ctx.level]||"respecte le programme de ce niveau"}).\n`;
-if(kind=="mindmap")s+=`À partir UNIQUEMENT du texte fourni, produis la carte mentale du cours. ${DOCS.mindmap.p}\nTexte de l'enseignant :\n\n`;
-else{s+=`Mets le texte en page comme une série d'exercices : ### Exercice N : <titre court> (Niveau : Facile|Moyen|Difficile), ligne **Données :** en gras avec toutes les valeurs et leurs unités SI, questions numérotées, mots-clés en gras, formules en LaTeX, équations chimiques équilibrées. Si le texte mentionne ou laisse deviner une figure, un schéma, un montage ou un graphique, garde à sa place une ligne **[Figure : description courte]** pour que l'enseignant la redessine.\n`;
-s+=withCor?`Ensuite, sur une ligne seule, écris exactement ===CORRECTION=== puis${part?"":""}, en commençant par un titre ## Corrigé, le corrigé complet de chaque exercice DE CETTE PARTIE (pour chaque calcul : Données, Inconnue, Formule, Application numérique, Résultat avec unité, Interprétation).\nTexte de l'enseignant :\n\n`:`Ne rédige PAS de corrigé.\nTexte de l'enseignant :\n\n`}
-return s+text}
+</script>
+<script>
+/* ===== js/data.js ===== */
+/* FICHIER 2 — Données fixes: chapitres, packs, types. */
+const CHAPTERS_2BAC_PC = [["01","Physique","Ondes mécaniques progressives"],["02","Physique","Ondes mécaniques périodiques"],["03","Physique","Propagation de la lumière"],["04","Physique","Décroissance radioactive"],["05","Physique","Noyaux, masse et énergie"],["06","Physique","Dipôle RC"],["07","Physique","Dipôle RL"],["08","Physique","Oscillations libres — RLC"],["09","Physique","RLC en régime sinusoïdal forcé"],["10","Physique","Modulation d’amplitude"],["11","Physique","Lois de Newton"],["12","Physique","Chute libre et mouvement avec frottement"],["13","Physique","Mouvements plans"],["14","Physique","Satellites et planètes"],["15","Physique","Rotation d’un solide"],["16","Physique","Oscillateurs mécaniques"],["17","Physique","Aspects énergétiques des oscillations"],["18","Physique","Atome et mécanique de Newton"],["19","Chimie","Transformations rapides et lentes"],["20","Chimie","Suivi temporel et vitesse de réaction"],["21","Chimie","Transformations dans les deux sens"],["22","Chimie","État d’équilibre d’un système chimique"],["23","Chimie","Réactions acido-basiques et pH"],["24","Chimie","Dosages acido-basiques"],["25","Chimie","Évolution spontanée d’un système chimique"],["26","Chimie","Piles et transformation de l’énergie"],["27","Chimie","Transformations forcées — électrolyse"],["28","Chimie","Estérification et hydrolyse"],["29","Chimie","Contrôle de l’évolution d’un système chimique"]];
+const PACK_CATALOG = [
+  {id:"pack-2bac-pc", name:"Pack 2BAC PC — Physique & Chimie"},
+  {id:"pack-2bac-physique", name:"Pack 2BAC — Physique"},
+  {id:"pack-2bac-chimie", name:"Pack 2BAC — Chimie"},
+  {id:"pack-national-2bac", name:"Pack National — 2BAC PC"}
+];
+// Types du Pack (EduGen utilise ces mêmes ids dans son JSON d'export).
+const CONTENT_TYPES = [
+  {id:"cours",label:"📘 Cours"},{id:"resume",label:"📝 Résumé"},{id:"video",label:"🎥 Vidéo"},
+  {id:"exercice",label:"✏️ Exercice"},{id:"correction",label:"✅ Correction"},
+  {id:"national",label:"🏆 Exercice type National"},{id:"quiz",label:"🧠 Quiz"}
+];
+// Type du Pack -> type de contenu (onglets Cours / Exercices / Vidéos / Examens)
+const PACK_TYPE_TO_APP = {cours:"course",resume:"course",video:"video",exercice:"exercise",correction:"exercise",national:"exam",quiz:"exercise"};
+const ACCESS_TYPES = [
+  {id:"public",label:"🔓 Public"},{id:"approved",label:"🔐 Élèves approuvés"},
+  {id:"group",label:"👥 Groupe(s)"},{id:"users",label:"👨‍🎓 Élèves sélectionnés"}
+];
 
-/* ===== EXAM LINKS (verified 2026-12-03) ===== */
-const EXAM={
-nat_off:[{l:"Ministère de l'Éducation Nationale — Sujets des examens de baccalauréat",u:"https://www.men.gov.ma/fr/notes/sujets-des-examens-de-baccalaur%C3%A9at-2026",n:"Page officielle du Ministère, actualisée chaque année"}],
-nat_com:[
-{l:"AlloSchool — Physique-Chimie 2 Bac Sciences Physiques (nationaux + corrigés)",u:"https://www.alloschool.com/course/physique-et-chimie-2eme-bac-sciences-physiques-biof",n:"Annales par année et filière, avec corrigés"},
-{l:"Kresco — Annales du Bac maroc",u:"https://kresco.ma/annales-bac",n:"Grande archive d'annales en PDF, par année et filière"},
-{l:"Wadifa-Info — Examens certificatifs",u:"https://www.wadifa-info.com/fr/examens-certificatifs-maroc",n:"Nationaux 2008–2025 avec corrigés"},
-{l:"adrarphysic.fr",u:"https://adrarphysic.fr/",n:"Site d'enseignants : annales, cours et fiches (non officiel)"},
-{l:"pc1.ma",u:"https://www.pc1.ma/",n:"Site d'enseignants : cours et annales (non officiel)"}],
-reg:[
-{l:"9raya.ma — Examens régionaux 1ère Bac",u:"https://www.9raya.ma/1bac/examen-regional",n:"Par année et académie ; page Casablanca-Settat vérifiée"},
-{l:"Moutamadriss — Régionaux 1ère Bac Casablanca-Settat",u:"https://moutamadriss.ma/examens-regional-1bac-casablanca-settat/",n:"Archives régionales de l'académie"},
-{l:"Wadifa-Info — Examen régional 1ère Bac",u:"https://www.wadifa-info.com/fr/examen-regional-1ere-bac",n:"Sujets et corrigés 2008–2025"},
-{l:"9raya.ma — Examens régionaux 3ème collège",u:"https://www.9raya.ma/college/3ac/examen-regional",n:"Par année et académie, dont Casablanca-Settat"}],
-memos:[
-{l:"Ministère — Index des mémos (المذكرات)",u:"https://www.men.gov.ma/%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA",n:"Toutes les mémos ministérielles, page officielle"},
-{l:"Ministère — Mémos de l'examen national du baccalauréat",u:"https://www.men.gov.ma/index.php/%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D8%A7%D9%84%D9%85%D9%88%D8%AD%D8%AF-%D9%84%D9%86%D9%8A%D9%84-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%A8%D9%83%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%A7-2026",n:"Mémos de l'examen national, année en cours"}]};
-/* ===== LESSON LISTS ===== */
-const C1=["Le cycle de l'eau", "Les états physiques de la matière", "Mesure de volume des solides et des liquides", "Mesure de la masse des solides et des liquides", "La masse volumique", "La pression et la pression atmosphérique", "Le modèle particulaire", "La chaleur et les changements d'état physique de la matière", "Les mélanges", "La dissolution dans l'eau", "La séparation des constituants d'un mélange", "Le corps pur et ses caractéristiques", "Traitement des eaux", "L'électricité qui nous entoure", "Le circuit électrique simple", "Les conducteurs et les isolants", "Montage en série et montage en parallèle", "Le courant électrique continu", "La tension électrique", "La résistance électrique", "La loi des nœuds - La loi d'additivité des tensions", "Prévention des dangers du courant électrique"];
-const C2=["L'air qui nous entoure", "Quelques propriétés de l'air et ses constituants", "Les molécules et les atomes",  "Notion de réaction chimique", "Les lois de la réaction chimique - équation de la réaction chimique", "Matières naturelles et synthétiques", "La pollution de l'air", "Sources et récepteurs de la lumière - la lumière qui nous entoure", "Lumière et couleurs : la dispersion de la lumière", "La propagation de la lumière", "Applications de la propagation rectiligne de la lumière", "Les lentilles minces - L'image formée par une lentille mince convergente", "Applications : étude de quelques instruments optiques", "Le courant électrique alternatif sinusoïdal", "Installation électrique domestique"];
-const C3=["Les matériaux de la vie quotidienne (titre non affiché sur le site)", "Les atomes et les ions", "Oxydation des métaux", "Combustion des matériaux organiques dans l'air", "Les solutions acides et basiques", "Réactions de quelques métaux avec les solutions acides et basiques", "Tests de reconnaissance de quelques ions", "Danger de quelques matériaux utilisés dans la vie quotidienne sur la santé et l'environnement", "Le mouvement et le repos", "La vitesse moyenne", "Les actions mécaniques", "Notion de forces", "Équilibre d'un corps solide soumis à deux forces", "Le poids et la masse", "La résistance électrique - Loi d'Ohm", "La puissance électrique", "L'énergie électrique"];
-const TC=["La gravitation universelle", "Exemples d'actions mécaniques", "Le mouvement", "Principe d'inertie", "Équilibre d'un corps solide soumis à deux forces", "Équilibre d'un corps solide soumis à trois forces", "Équilibre d'un corps solide en rotation autour d'un axe fixe", "Courant électrique continu", "Tension électrique", "Association des conducteurs ohmiques", "Caractéristiques de quelques dipôles passifs", "Caractéristique d'un dipôle actif", "Transistor", "Les espèces chimiques", "Extraction, séparation et identification d'espèces chimiques", "Synthèse d'espèces chimiques", "Le modèle de l'atome", "Géométrie de quelques molécules", "Classification périodique des éléments chimiques", "Quantité de matière", "Concentration molaire des espèces moléculaires en solution", "Modélisation des transformations chimiques - Bilan de la matière"];
-const B1=["Mouvement de rotation d'un corps solide autour d'un axe fixe", "Travail et puissance d'une force", "Travail et énergie cinétique", "Travail et énergie potentielle de pesanteur - énergie mécanique", "Transfert de l'énergie dans un circuit électrique", "Comportement global d'un circuit", "Champ magnétique", "Champ magnétique créé par un courant électrique", "Forces électromagnétiques - Loi de Laplace", "Visibilité d'un objet", "Images formées par un miroir plan", "Images formées par une lentille convergente", "Importance de la mesure en chimie", "Les grandeurs physiques liées à la quantité de matière", "Les solutions électrolytiques et les concentrations", "Suivi d'une transformation chimique", "Mesure des quantités de matière en solution par conductimétrie", "Les réactions acido-basiques", "Les réactions d'oxydo-réduction", "Dosages directs", "Expansion de la chimie organique", "Les molécules organiques", "Modification du squelette carboné", "Groupes caractéristiques - réactivité"];
-const B1M=["Mouvement de rotation d'un corps solide autour d'un axe fixe", "Travail et puissance d'une force", "Travail et énergie cinétique", "Travail et énergie potentielle de pesanteur - énergie mécanique", "Travail et énergie interne - SM", "Énergie thermique et transfert thermique - SM", "Champ électrostatique - SM", "Énergie potentielle d'une charge électrique dans un champ électrique uniforme - SM", "Transfert de l'énergie dans un circuit électrique", "Comportement global d'un circuit", "Champ magnétique", "Champ magnétique créé par un courant électrique", "Forces électromagnétiques - Loi de Laplace", "Visibilité d'un objet", "Images formées par un miroir plan", "Images formées par une lentille convergente", "Importance de la mesure en chimie", "Les grandeurs physiques liées à la quantité de matière", "Les solutions électrolytiques et les concentrations", "Suivi d'une transformation chimique", "Mesure des quantités de matière en solution par conductimétrie", "Les réactions acido-basiques", "Les réactions d'oxydo-réduction", "Dosages directs", "Expansion de la chimie organique", "Les molécules organiques", "Modification du squelette carboné", "Groupes caractéristiques - réactivité"];
-const B2P=["Les questions que se posent les physiciens", "Ondes progressives", "Ondes périodiques", "Propagation d'une onde lumineuse", "Décroissance radioactive", "Noyaux, masse et énergie", "Dipôle RC", "Dipôle RL", "Oscillation libre dans RLC en série", "Ondes électromagnétiques - SPC + SM", "Modulation d'amplitude - SPC + SM", "Les lois de Newton", "La chute verticale d'un solide - SPC + SM", "Les mouvements plans - SPC + SM", "Mouvement des satellites et des planètes", "Mouvement de rotation d'un solide autour d'un axe fixe", "Système mécanique oscillant", "Aspects énergétiques - SPC + SM", "L'atome et la mécanique de Newton", "Les questions que se posent les chimistes", "Transformations lentes et rapides", "Suivi temporel d'une transformation - Vitesse de réaction", "Transformations chimiques qui s'effectuent dans les deux sens", "État d'équilibre d'un système chimique", "Transformations liées à des réactions acide-base", "Dosage acido-basique", "Évolution spontanée d'un système chimique", "Transformations spontanées dans les piles et production d'énergie", "Transformations forcées - L'électrolyse - SPC + SM", "Réactions d'estérification et d'hydrolyse", "Contrôle de l'évolution d'un système chimique"];
-const B2M=["Les questions que se posent les physiciens", "Ondes progressives", "Ondes périodiques", "Propagation d'une onde lumineuse", "Décroissance radioactive", "Noyaux, masse et énergie", "Dipôle RC", "Dipôle RL", "Oscillation libre dans RLC en série", "Circuit RLC en série en régime forcé - SM", "Ondes électromagnétiques - SPC + SM", "Modulation d'amplitude - SPC + SM", "Les lois de Newton", "La chute verticale d'un solide - SPC + SM", "Les mouvements plans - SPC + SM", "Mouvement des satellites et des planètes", "Mouvement de rotation d'un solide autour d'un axe fixe", "Système mécanique oscillant", "Aspects énergétiques - SPC + SM", "L'atome et la mécanique de Newton", "Les questions que se posent les chimistes", "Transformations lentes et rapides", "Suivi temporel d'une transformation - Vitesse de réaction", "Transformations chimiques qui s'effectuent dans les deux sens", "État d'équilibre d'un système chimique", "Transformations liées à des réactions acide-base", "Dosage acido-basique", "Évolution spontanée d'un système chimique", "Transformations spontanées dans les piles et production d'énergie", "Transformations forcées - L'électrolyse - SPC + SM", "Réactions d'estérification et d'hydrolyse", "Contrôle de l'évolution d'un système chimique"];
-const B2V=["Les questions que se posent les physiciens", "Ondes progressives", "Ondes périodiques", "Propagation d'une onde lumineuse", "Décroissance radioactive", "Noyaux, masse et énergie", "Dipôle RC", "Dipôle RL", "Oscillation libre dans RLC en série", "Les lois de Newton", "La chute libre verticale d'un solide - SVT", "Le mouvement d'un projectile dans un plan - SVT", "Mouvement des satellites et des planètes", "Mouvement de rotation d'un solide autour d'un axe fixe", "Système mécanique oscillant", "Aspects énergétiques - SVT", "L'atome et la mécanique de Newton", "Les questions que se posent les chimistes", "Transformations lentes et rapides", "Suivi temporel d'une transformation - Vitesse de réaction", "Transformations chimiques qui s'effectuent dans les deux sens", "État d'équilibre d'un système chimique", "Transformations liées à des réactions acide-base", "Dosage acido-basique", "Évolution spontanée d'un système chimique", "Transformations spontanées dans les piles et production d'énergie", "Réactions d'estérification et d'hydrolyse", "Contrôle de l'évolution d'un système chimique"];
-const FORBID={"Tronc Commun (Lycée)":"pas de conductimétrie, pas de travail/énergie cinétique, pas de champ magnétique, pas de réactions acido-basiques ou d'oxydo-réduction (programme de 1ère Bac)","1ère Bac":"pas de chute libre ou chute verticale, pas de lois de Newton, pas de dipôles RC/RL/RLC, pas d'ondes progressives, pas de décroissance radioactive, pas de vitesse de réaction ni temps de demi-réaction, pas d'équilibre chimique ni quotient de réaction, pas de constante d'acidité Ka, pas de piles ni d'électrolyse, pas d'estérification (programme de 2ème Bac)","1AC (Collège)":"pas de notion de 2AC ou 3AC","2AC (Collège)":"pas de notion de 3AC","3AC (Collège)":"pas de notion du lycée (pas de gravitation universelle, pas de quantité de matière)"};
-function progOf(level,stream){const g=LESSONS[level]||{};const e=g[stream]||g["*"];return e?e[0]:null}
-const SRC_AP="Source : adrarphysic.fr (site d'enseignants, PAS un site officiel du Ministère). Liste des titres de leçons du site ; à confirmer avec la progression officielle.";
-const SRC_NOTE=" Les mentions SM / SPC / SVT du site servent à filtrer par filière.";
-const LESSONS={"1AC (Collège)":{"*":[C1,SRC_AP,0]},"2AC (Collège)":{"*":[C2,SRC_AP,0]},"3AC (Collège)":{"*":[C3,SRC_AP+" Le premier titre n'apparaît pas sur le site : à vérifier.",0]},
-"Tronc Commun (Lycée)":{"Tronc Commun Scientifique":[TC,SRC_AP,0],"Tronc Commun Technologique":[TC,SRC_AP+" (le site ne couvre que le TC scientifique : à vérifier pour le technologique)",0]},
-"1ère Bac":{"Sciences Expérimentales":[B1,SRC_AP+SRC_NOTE,0],"Sciences Mathématiques":[B1M,SRC_AP+SRC_NOTE,0]},
-"2ème Bac":{"Sciences Physiques (PC)":[B2P,SRC_AP+SRC_NOTE,0],"Sciences Mathématiques A":[B2M,SRC_AP+SRC_NOTE,0],"Sciences Mathématiques B":[B2M,SRC_AP+SRC_NOTE,0],"Sciences de la Vie et de la Terre (SVT)":[B2V,SRC_AP+SRC_NOTE,0]}};
-function lessonList(){const g=LESSONS[fm.level]||{};return g[fm.stream]||g["*"]||null}
+</script>
+<script>
+/* ===== js/util.js ===== */
+/* FICHIER 3 — Petites fonctions utilitaires. */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const slug = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const msg = (text, type) => '<div class="notice ' + (type || "") + '">' + esc(text) + '</div>';
+function openModal(html){ $("modalBox").innerHTML = html; $("modal").classList.add("show"); }
+function closeModal(){ $("modal").classList.remove("show"); $("modalBox").innerHTML = ""; }
+function safeUrl(u){ return /^https?:\/\//i.test(u || "") ? u : ""; }
+function firebaseError(e){
+  const m = {
+    "auth/invalid-credential":"Email ou mot de passe incorrect.",
+    "auth/wrong-password":"Mot de passe incorrect.",
+    "auth/user-not-found":"Compte introuvable.",
+    "auth/email-already-in-use":"Cet email est déjà utilisé.",
+    "auth/weak-password":"Mot de passe trop faible.",
+    "auth/invalid-email":"Email invalide.",
+    "auth/too-many-requests":"Trop de tentatives. Réessayez plus tard.",
+    "auth/network-request-failed":"Problème de connexion internet.",
+    "permission-denied":"Accès refusé par les règles de sécurité Firebase."
+  };
+  return m[e && e.code] || ((e && e.message) || "Erreur inconnue");
+}
+function lockLabel(c){
+  return ({public:"Public", approved:"Élèves approuvés", group:"Groupe", users:"Élèves sélectionnés"})[c.accessType] || "Public";
+}
+function diffBadge(d){ d = String(d || "").toLowerCase(); return d.startsWith("fac") ? "easy" : d.startsWith("dif") ? "hard" : "medium"; }
 
-/* ===== MATH (LaTeX -> HTML / DOCX / text), offline ===== */
-const SYM={alpha:"α",beta:"β",gamma:"γ",delta:"δ",epsilon:"ε",varepsilon:"ε",zeta:"ζ",eta:"η",theta:"θ",vartheta:"ϑ",iota:"ι",kappa:"κ",lambda:"λ",mu:"µ",nu:"ν",xi:"ξ",pi:"π",rho:"ρ",sigma:"σ",tau:"τ",upsilon:"υ",phi:"φ",varphi:"φ",chi:"χ",psi:"ψ",omega:"ω",Gamma:"Γ",Delta:"Δ",Theta:"Θ",Lambda:"Λ",Xi:"Ξ",Pi:"Π",Sigma:"Σ",Phi:"Φ",Psi:"Ψ",Omega:"Ω",ohm:"Ω",sum:"∑",prod:"∏",int:"∫",oint:"∮",partial:"∂",nabla:"∇",infty:"∞",neq:"≠",ne:"≠",approx:"≈",sim:"∼",simeq:"≃",equiv:"≡",leq:"≤",le:"≤",geq:"≥",ge:"≥",ll:"≪",gg:"≫",pm:"±",mp:"∓",times:"×",cdot:"·",div:"÷",ast:"∗",rightarrow:"→",to:"→",longrightarrow:"⟶",leftarrow:"←",Rightarrow:"⇒",Leftarrow:"⇐",Leftrightarrow:"⇔",leftrightarrow:"↔",rightleftharpoons:"⇌",uparrow:"↑",downarrow:"↓",circ:"°",degree:"°",propto:"∝",in:"∈",perp:"⊥",parallel:"∥",angle:"∠",ldots:"…",dots:"…",cdots:"…",therefore:"∴",forall:"∀",exists:"∃",langle:"⟨",rangle:"⟩",lbrace:"{",rbrace:"}",prime:"′",degres:"°",quad:"  ",qquad:"    ",",":" ",";":" ",":":" ","!":"","%":"%","_":"_","{":"{","}":"}","&":"&","#":"#","$":"$"," ":" ",vert:"|",Vert:"‖",mid:"|",lvert:"|",rvert:"|",lVert:"‖",rVert:"‖",lfloor:"⌊",rfloor:"⌋",lceil:"⌈",rceil:"⌉",bullet:"•",star:"⋆",oplus:"⊕",otimes:"⊗",ge:"≥",iff:"⇔",implies:"⇒",impliedby:"⇐",Longrightarrow:"⇒",Longleftarrow:"⇐",Longleftrightarrow:"⇔",longleftrightarrow:"↔",longleftarrow:"←",gets:"←",mapsto:"↦",lt:"<",gt:">",cong:"≅",lessim:"≲",ngtr:"≯",nless:"≮",not:"",land:"∧",lor:"∨",cap:"∩",cup:"∪",subset:"⊂",emptyset:"∅",varnothing:"∅",mathrm:"",to:"→"};
-const FUN=["sin","cos","tan","cot","sec","csc","arcsin","arccos","arctan","sinh","cosh","tanh","ln","log","exp","lim","min","max","det","ker","arg","deg","dim"];
-const TXT=["text","mathrm","mathbf","mathit","textbf","textit","operatorname","mathsf","mathtt","mathbb","mathcal","boldsymbol","bm","textrm","displaystyle","textstyle","scriptstyle","rm","bf"];
-function tparse(src){let i=0,tm=0,ss=0;const REL=new Set(["=","<",">","≠","≈","≤","≥","→","⇌","⇒","⇔","⇐","↔","←","↦","∼","≡","∝","⟶","≪","≫","≃","≅","∈","⊂"]);const sp=v=>(ss||tm||!REL.has(v)&&v!="+"?v:"\u2005"+v+"\u2005");function rawGrp(){let d=0,j=i;for(;j<src.length;j++){if(src[j]=="{")d++;else if(src[j]=="}"){d--;if(!d)break}}const r=src.slice(i+1,j);i=j+1;return r}
-function ce(raw){raw=raw.replace(/<=>/g,"\\rightleftharpoons ").replace(/->/g,"\\rightarrow ").replace(/([A-Za-z\)\]])(\d+)/g,"$1_{$2}").replace(/\^(\d*[+-])/g,"^{$1}").replace(/(\w)([+-])(?=\s|$|\\)/g,"$1^{$2}");return raw}
-function cmd(){i++;let n="";if(/[A-Za-z]/.test(src[i]||"")){while(i<src.length&&/[A-Za-z]/.test(src[i]))n+=src[i++]}else{n=src[i]||"";i++}
-if(n=="frac"||n=="dfrac"||n=="tfrac"){const a=atom(),b=atom();return{t:"frac",n:[a],d:[b]}}
-if(n=="sqrt"){let k=null;if(src[i]=="["){const j=src.indexOf("]",i);k=src.slice(i+1,j);i=j+1}const a=atom();return{t:"sqrt",k,c:[a]}}
-if(n=="vec"||n=="overrightarrow"||n=="hat"||n=="bar"||n=="overline"||n=="dot"||n=="ddot"||n=="tilde"||n=="widehat"){const a=atom();return{t:"acc",k:n,c:[a]}}
-if(n=="ce"||n=="mathrm"&&false){const a=atom();const raw=a.t=="g"?src.slice(0,0):"";}
-if(n=="left"||n=="right"){const c=src[i]||"";if(c=="."){i++;return{t:"s",v:""}}if(c=="\\"){const j=i;const r=cmd();return r}i++;return{t:"s",v:c}}
-if(n=="begin"||n=="end"){atom();return{t:"s",v:""}}
-if(n=="\\"){return{t:"s",v:" ; "}}
-if(TXT.includes(n)){tm++;const a=atom();tm--;return{t:"txt",c:[a]}}
-if(FUN.includes(n))return{t:"txt",c:[{t:"s",v:n}]};
-if(n in SYM)return{t:"s",v:sp(SYM[n])};
-return{t:"s",v:(ss||tm?n:"\u2005"+n+"\u2005")}}
-function atom(){while(src[i]==" ")i++;if(i>=src.length)return{t:"s",v:""};const c=src[i];
-if(c=="{"){i++;const n=seq(true);i++;return{t:"g",c:n}}
-if(c=="\\"){if(src.slice(i+1,i+3)=="ce"&&!/[A-Za-z]/.test(src[i+3]||"")){i+=3;while(src[i]==" ")i++;return{t:"g",c:tparse(ce(rawGrp()))}}return cmd()}
-i++;return{t:"s",v:c}}
-function flat(n){return n.t=="s"?n.v:(n.c||[]).map(flat).join("")}
-function seq(inBrace){const out=[];while(i<src.length){const c=src[i];if(c=="}"&&inBrace)break;
-if(c=="^"||c=="_"){i++;ss++;const a=atom();ss--;out.push({t:c=="^"?"sup":"sub",c:[a]});continue}
-if(c=="\\"){if(src.slice(i+1,i+3)=="ce"&&!/[A-Za-z]/.test(src[i+3]||"")){i+=3;while(src[i]==" ")i++;out.push({t:"g",c:tparse(ce(rawGrp()))});continue}out.push(cmd());continue}
-if(c=="{"){i++;const n=seq(true);i++;out.push({t:"g",c:n});continue}
-if(c=="}"){i++;continue}
-if(c==" "){if(tm)out.push({t:"s",v:" "});i++;continue}
-if(c=="&"){out.push({t:"s",v:" "});i++;continue}
-if(c=="'"){out.push({t:"s",v:"′"});i++;continue}
-if(c=="~"){out.push({t:"s",v:" "});i++;continue}
-out.push({t:"s",v:sp(c)});i++}return out}
-return seq(false)}
-const ACC={vec:"\u20D7",overrightarrow:"\u20D7",hat:"\u0302",widehat:"\u0302",bar:"\u0304",overline:"\u0304",dot:"\u0307",ddot:"\u0308",tilde:"\u0303"};
-const PL={vec:"→",overrightarrow:"→",hat:"^",widehat:"^",bar:"‾",overline:"‾",dot:"˙",ddot:"¨",tilde:"~"};
-function nHtml(ns){return ns.map(n=>{switch(n.t){case"s":return esc(n.v);case"g":return nHtml(n.c);case"txt":return`<span class="rm">${nHtml(n.c)}</span>`;
-case"sup":return`<sup>${nHtml(n.c)}</sup>`;case"sub":return`<sub>${nHtml(n.c)}</sub>`;
-case"frac":return`<span class="fr"><span class="nu">${nHtml(n.n)}</span><span class="de">${nHtml(n.d)}</span></span>`;
-case"sqrt":return(n.k?`<sup>${esc(n.k)}</sup>`:"")+`√<span class="sq">${nHtml(n.c)}</span>`;
-case"acc":return`<span class="acc" data-k="${n.k}">${nHtml(n.c)}</span>`}return""}).join("")}
-const SUPM={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","+":"⁺","-":"⁻","−":"⁻","=":"⁼","(":"⁽",")":"⁾","n":"ⁿ","i":"ⁱ"};
-const SUBM={"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉","+":"₊","-":"₋","−":"₋","=":"₌","(":"₍",")":"₎","a":"ₐ","e":"ₑ","o":"ₒ","x":"ₓ","i":"ᵢ","n":"ₙ","m":"ₘ","t":"ₜ","k":"ₖ","p":"ₚ","s":"ₛ","l":"ₗ","h":"ₕ","j":"ⱼ","r":"ᵣ","u":"ᵤ","v":"ᵥ"};
-function mapAll(t,M,fb){let o="";for(const c of t){if(M[c])o+=M[c];else return fb+(t.length>1?"("+t+")":t)}return o}
-function nPlain(ns){return ns.map(n=>{switch(n.t){case"s":return n.v;case"g":case"txt":return nPlain(n.c);
-case"sup":return mapAll(nPlain(n.c),SUPM,"^");case"sub":return mapAll(nPlain(n.c),SUBM,"_");
-case"frac":{const a=nPlain(n.n),b=nPlain(n.d);const w=x=>x.length>1&&/[+\-−·×\s]/.test(x)?"("+x+")":x;return w(a)+"/"+w(b)}
-case"sqrt":return"√"+(nPlain(n.c).length>1?"("+nPlain(n.c)+")":nPlain(n.c));
-case"acc":return nPlain(n.c)+(PL[n.k]||"")}return""}).join("")}
-function texHtml(t,disp){return`<span class="${disp?"mthd":"mth"}">${nHtml(tparse(t))}</span>`}
-function texPlain(t){return nPlain(tparse(t))}
-function nRuns(ns,st){const R=(txt,s2)=>{s2=Object.assign({},st,s2||{});return txt?`<w:r><w:rPr>${s2.f?'<w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/>':""}${s2.b?"<w:b/>":""}${s2.va?`<w:vertAlign w:val="${s2.va}"/>`:""}</w:rPr><w:t xml:space="preserve">${esc(txt)}</w:t></w:r>`:""};
-return ns.map(n=>{switch(n.t){case"s":return R(n.v);case"g":return nRuns(n.c,st);case"txt":return nRuns(n.c,st);
-case"sup":return nRuns(n.c,Object.assign({},st,{va:"superscript"}));case"sub":return nRuns(n.c,Object.assign({},st,{va:"subscript"}));
-case"frac":{const a=nPlain(n.n),b=nPlain(n.d),w=x=>x.length>1;return(w(a)?R("("):"")+nRuns(n.n,st)+(w(a)?R(")"):"")+R("/")+(w(b)?R("("):"")+nRuns(n.d,st)+(w(b)?R(")"):"")}
-case"sqrt":return R("√(")+nRuns(n.c,st)+R(")");
-case"acc":return nRuns(n.c,st)+R(PL[n.k]||"")}return""}).join("")}
-const MRE=/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^\s$](?:[^$\n]*?[^\s$])?)\$/g;
-function mathSplit(s){const o=[];let l=0,m;MRE.lastIndex=0;while((m=MRE.exec(s))){if(m.index>l)o.push({x:s.slice(l,m.index)});o.push({m:(m[1]??m[2]??m[3]??m[4]),d:m[1]!==undefined||m[2]!==undefined});l=MRE.lastIndex}if(l<s.length)o.push({x:s.slice(l)});return o}
-function normMd(md){return md.replace(/\$\$\s*\n([\s\S]*?)\n\s*\$\$/g,(a,b)=>"$$"+b.replace(/\n/g," ")+"$$").replace(/\\\[\s*\n([\s\S]*?)\n\s*\\\]/g,(a,b)=>"$$"+b.replace(/\n/g," ")+"$$")}
-function cleanMd(md,kind,title,dl){let t=String(md).replace(/\r/g,"").trim();
-t=t.replace(/^```(?:markdown|md)?\s*\n/i,"").replace(/\n```\s*$/,"");
-let L=t.split("\n");
-const hi=L.findIndex(l=>/^#{1,3}\s/.test(l));
-if(hi>0&&hi<=12)L=L.slice(hi);else if(hi<0){let k=0;while(k<L.length&&(!L[k].trim()||/^(bonjour|salut|voici|bien sûr|certainement|en tant que|je suis|d'accord|ci-dessous)/i.test(L[k].trim())))k++;L=L.slice(k)}
-L=L.filter(l=>!/^\s*([-*_]\s*){3,}\s*$/.test(l));
-const bad=/^(j'espère|n'hésitez|si vous|bonne continuation|cordialement|voulez-vous|souhaitez-vous|je reste|n'hésite|j'ai généré|ce document a été|en espérant|bon courage|dites-moi|pour toute)/i;
-while(L.length){const l=L[L.length-1].trim();if(!l||bad.test(l.replace(/^[*_>\s]+/,"")))L.pop();else break}
-let r=L.join("\n").replace(/\n{3,}/g,"\n\n").trim();
-if(kind&&DOCS[kind]&&!DOCS[kind].json&&!DOCS[kind].svg){const want="# "+DN(kind,dl)+" : "+title;
-const m=r.match(/^#\s+.*/);if(m)r=want+r.slice(m[0].length);else r=want+"\n\n"+r}
-return r}
-/* ===== UI (EduGen AI v6) ===== */
-const ICONS={
-home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V21h14V9.8"/><path d="M9 21v-6h6v6"/>',
-zap:'<path d="M13 2 3 14h7l-1 8 10-12h-7z"/>',
-up:'<path d="M18 15l-6-6-6 6"/>',
-down:'<path d="M6 9l6 6 6-6"/>',
-sparkles:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
-library:'<path d="M5 4h4v16H5z"/><path d="M11 4h4v16h-4z"/><path d="M16.6 5.2l3.6 1-3.7 14.6-3.6-1z"/>',
-link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/>',
-sliders:'<path d="M4 6h9M19 6h1M4 12h3M11 12h9M4 18h13M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="19" cy="18" r="2"/>',
-file:'<path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/>',
-list:'<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
-mind:'<circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="M10 10.5 6.5 7.3M14 10.5l3.5-3.2M10 13.5l-3.5 3.2M14 13.5l3.5 3.2"/>',
-shapes:'<circle cx="8" cy="8" r="4"/><path d="M13 13h8v8h-8z"/>',
-flask:'<path d="M9 3h6M10 3v5.5L4.5 19a1.8 1.8 0 0 0 1.6 2.5h11.8a1.8 1.8 0 0 0 1.6-2.5L14 8.5V3"/><path d="M7.5 15h9"/>',
-pencil:'<path d="M4 20l1.2-4.2L16.5 4.5a2.1 2.1 0 0 1 3 3L8.2 18.8z"/><path d="M14.5 6.5l3 3"/>',
-check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',
-printer:'<path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
-download:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/>',
-upload:'<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 19h16"/>',
-trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3"/>',
-search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
-sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>',
-moon:'<path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/>',
-globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>',
-aleft:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
-refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/>',
-save:'<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
-alert:'<path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.5h.01"/>',
-x:'<path d="M6 6l12 12M18 6 6 18"/>',
-key:'<circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 20 3M16 7l3 3M13.5 9.5l2.5 2.5"/>',
-eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'};
-const ic=(n,s)=>`<svg class="ic" width="${s||20}" height="${s||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||""}</svg>`;
-const store={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem("edugen_"+k));return v==null?d:v}catch(e){return d}},set:(k,v)=>localStorage.setItem("edugen_"+k,JSON.stringify(v))};
-let L8=store.get("lang","fr"),TH=store.get("theme","light");
-let cfg=store.get("cfg",{});
-if(!cfg.provs){const old=cfg;cfg={provs:{},order:["gemini","groq","openrouter","openai"]};
-for(const p of cfg.order)cfg.provs[p]={on:1,key:"",model:DEFMODEL[p]};
-if(old.provider&&cfg.provs[old.provider]){cfg.provs[old.provider].key=old.key||"";cfg.provs[old.provider].model=old.model||cfg.provs[old.provider].model}
-if(old.keys)for(const p in old.keys)if(cfg.provs[p]&&old.keys[p])cfg.provs[p].key=old.keys[p];
-store.set("cfg",cfg)}
-let DB=store.get("docs",[]);
-let PROF=store.get("prof","BACHKAR Samir");let HD=store.get("hd",{aca:"Casablanca",dir:"Sidi Bernoussi",etab:"Abdelah Elaychi",an:""});const hdc=v=>String(v||"").replace(/[|\n]/g," ").trim()||"\u00a0";
-let fm={level:"",stream:"",lesson:"",free:"",dl:"fr",notes:"",types:{fiche:1},serieN:3};
-let PG="dash",CUR=null,EDIT=false,LF="",LQ="",BUSY=false,GQ=[],GST={};
-const LAR={"1AC (Collège)":"الأولى إعدادي","2AC (Collège)":"الثانية إعدادي","3AC (Collège)":"الثالثة إعدادي","Tronc Commun (Lycée)":"الجذع المشترك","1ère Bac":"الأولى باك","2ème Bac":"الثانية باك"};
-const LV=l=>L8=="ar"?(LAR[l]||l):l;
-const I18N={fr:{
-tag:"Assistant pédagogique Physique-Chimie",nav_dash:"Tableau de bord",nav_new:"Nouveau document",nav_lib:"Bibliothèque",nav_res:"Ressources",nav_set:"Paramètres",
-hero_t:"Générez vos documents de cours en quelques secondes",hero_p:"Fiches pédagogiques, résumés, cartes mentales, schémas, TP, exercices corrigés et évaluations, alignés sur le programme marocain.",cta:"Créer un document",
-st_docs:"Documents",st_week:"Cette semaine",st_types:"Types utilisés",quick:"Génération rapide",recent:"Documents récents",empty_lib:"Aucun document pour le moment.",
-key_ok:"Clé API enregistrée sur cet appareil",key_no:"Clé API non configurée",key_go:"Configurer",setup_hint:"Pour commencer, enregistrez votre clé API dans Paramètres. Elle reste stockée uniquement sur cet appareil.",
-step1:"Leçon",step2:"Types de documents",step3:"Génération",level:"Niveau",stream:"Filière",lesson:"Leçon",other:"Autre (titre libre)",free_t:"Titre de la leçon",free_ph:"Saisissez le titre…",notes_lb:"Remarques pour l'IA (optionnel)",doc_lang:"Langue du document",
-gen_sel:"Générer la sélection",gen_all:"Tout générer (7 documents)",need_key:"Configurez d'abord votre clé API dans Paramètres.",need_title:"Choisissez une leçon ou saisissez un titre.",need_type:"Sélectionnez au moins un type de document.",
-wait:"En attente",running:"Génération…",ok_l:"Prêt",done:"Terminé",gen_err:"Erreur",json_err:"La réponse n'est pas un JSON valide",svg_err:"La réponse ne contient pas de SVG",
-hd_t:"En-tête des fiches",hd_aca:"Académie",hd_dir:"Direction",hd_etab:"Établissement",hd_an:"Année scolaire",prof_t:"Nom du professeur",prof_d:"Inséré localement dans l'en-tête des fiches et dans les autres documents (pas envoyé à l'IA).",cancel:"Annuler",ok_btn:"Confirmer",search_ph:"Rechercher un document…",all:"Tous",no_match:"Aucun document ne correspond.",
-back:"Retour",edit:"Modifier",save:"Enregistrer",saved:"Enregistré",save_err:"Échec de l'enregistrement",del:"Supprimer",confirm_del:"Supprimer ce document ?",del_ok:"Document supprimé",
-improve:"Améliorer avec l'IA",improve_ph:"Instruction (ex. : ajoute un exemple concret)…",improving:"Amélioration en cours…",improved:"Document amélioré",need_ins:"Écrivez d'abord une instruction.",md_hint:"Vous pouvez modifier le texte Markdown directement, puis Enregistrer.",
-prov:"Fournisseur d'IA",gemini_d:"Google AI Studio, clé gratuite",groq_d:"GroqCloud : très rapide, niveau gratuit",openrouter_d:"OpenRouter : modèles :free, une seule clé",openai_d:"OpenAI ou API compatible",pon:"Activé",poff:"Désactivé",answered:"Répondu par :",fb_hint:"Ordre = priorité : si un fournisseur atteint sa limite (quota, 429, 503) ou est injoignable, le suivant prend le relais automatiquement.",no_key_s:"pas de clé",model:"Modèle",base:"URL de base de l'API",apikey:"Clé API",key_ph:"Collez votre clé…",key_hint:"Les clés restent enregistrées uniquement sur cet appareil et ne sont envoyées qu'aux fournisseurs correspondants.",test:"Tester",testing:"Test en cours…",test_ok:"Connexion réussie",test_err:"Échec : ",show:"Afficher",hide:"Masquer",
-theme:"Thème",light:"Clair",dark:"Sombre",language:"Langue de l'interface",
-backup:"Sauvegarde",backup_d:"Exportez vos documents en JSON et réimportez-les sur n'importe quel appareil.",export:"Exporter les documents (JSON)",import:"Importer une sauvegarde",imported:"Sauvegarde importée",import_err:"Fichier invalide.",
-danger:"Zone dangereuse",clear_all:"Tout effacer",confirm_clear:"Effacer TOUS les documents ?",cleared:"Documents effacés",
-res_pc1:"Site privé d'un enseignant de Physique-Chimie (cours, exercices, devoirs, examens, fiches Word). PAS un site officiel du Ministère. EduGen AI s'en inspire seulement pour la structure des fiches (jadada) et ne copie pas ses contenus ; vérifiez toujours avec la progression officielle.",res_t:"Ressources et sources",res_warn:"Les documents générés sont des brouillons pédagogiques : ce ne sont ni des documents officiels ni des sujets d'examen, et ils ne sont jamais attribués au Ministère.",res_honest:"EduGen AI n'invente aucune source : les listes de leçons utilisées par l'application proviennent du site d'enseignants adrarphysic.fr (PAS un site officiel du Ministère de l'Éducation nationale). Vérifiez toujours avec la progression officielle de votre établissement.",res_lists:"Listes de leçons intégrées",res_cov:"niveaux couverts",
-nav_exam:"Examens",nav_cahier:"Cahier de textes",nav_memo:"Mémos",
-exam_warn:"Ces liens ouvrent des sites externes ; aucun sujet n'est hébergé dans l'application.",exam_off_b:"Officiel",exam_com_b:"Non officiel",
-exam_nat:"Examens nationaux — 2ème Bac (depuis 2010)",exam_nat_d:"Archives en ligne par année et filière, avec corrigés quand ils sont publiés. La source officielle du Ministère est indiquée en premier ; les autres sont des sites d'enseignants ou communautaires.",
-exam_reg:"Examens régionaux — Casablanca-Settat (depuis 2016)",exam_reg_d:"Le régional concerne la 1ère Bac (le national a lieu en 2ème Bac) ; liens par année et académie. Sites communautaires, non officiels. Les examens internes de votre établissement ne sont pas publiés en ligne : utilisez l'examen blanc ci-dessous.",
-exam_mock:"Générer un examen blanc au format national",exam_mock_d:"Généré par IA dans un style personnel : ce n'est PAS un examen officiel.",
-memo_d:"Liens vers les pages officielles du Ministère de l'Éducation Nationale ; les mémos ne sont pas hébergés dans l'application.",
-cah_form:"Nouvelle entrée",cah_edit:"Modifier l'entrée",cah_level:"Niveau",cah_date:"Date",cah_seance:"Séance",cah_seance_ph:"Ex. 08:00–09:00",cah_title:"Titre de la leçon",cah_note:"Remarques",cah_dev:"Devoir / contrôle",cah_add:"Ajouter",cah_upd:"Mettre à jour",
-cah_hols:"Vacances scolaires",cah_hols_d:"Périodes éditables, à vérifier avec le calendrier officiel de l'année (volontairement non pré-remplies).",cah_hol_ph:"Nom (ex. Vacances d'hiver)",cah_hol_add:"Ajouter la période",cah_hol_none:"Aucune période enregistrée.",
-cah_pick:"Choisissez un niveau pour afficher ses semaines.",cah_empty:"Aucune entrée pour ce niveau.",
-cah_week:"Semaine du",cah_days:"Lundi,Mardi,Mercredi,Jeudi,Vendredi,Samedi",
-cah_tt:"Emploi du temps hebdomadaire",cah_tt_d:"Heures de vos séances par jour pour ce niveau (éditable).",
-cah_day:"Jour",cah_hours:"Heures",cah_export:"Exporter tout le cahier de ce niveau (A4)",dev_b:"Devoir",hol_b:"Vacances",need_ct:"Date et titre requis.",
-ser_b:"Série",cor_b:"Corrigé",
-ser_n:"Nombre d'exercices de la série",pst_t:"Mettre en page mon texte",pst_d:"Collez vos propres exercices ou notes de cours. L'IA les met en forme (série avec en-tête et gras, ou carte mentale) sans changer le contenu, et rédige le corrigé si vous le souhaitez.",pst_ph:"Collez ici vos exercices ou votre cours…",pst_out:"Format de sortie",pst_cor:"Générer aussi le corrigé",pst_go:"Mettre en page",pst_need:"Collez d'abord votre texte.",pst_pdf:"Importer un PDF / image",pst_pdf_hint:"PDF ou image. Avec texte : importé pour mise en forme (les figures ne sont pas reprises). Scanné, image, ou « Garder tel quel » : pages reprises telles quelles avec votre nom.",pst_pdf_reading:"Lecture du PDF…",pst_pdf_ok:"PDF importé (%n pages). Vérifiez le texte ci-dessus puis lancez la mise en page.",pst_pdf_scan:"PDF scanné détecté : pas de texte à reformater. J'habille les pages telles quelles avec votre nom…",pst_pdf_err:"Impossible de lire ce PDF (protégé ou illisible).",pst_pdf_trunc:"(début seulement : document très long)",pst_keep:"Garder le document tel quel (cadre à mon nom, sans reformater)",pst_figs:"Attention : figures/schémas détectés, non repris dans la mise en forme. Pour les garder : « Garder tel quel ».",pst_prog:"Mise en page %i/%n…",pst_warn_data:"Document créé, mais vérifiez : %n valeur(s) du texte source semblent absentes de la sortie (contrôle automatique).",lv_warn:"« %s » figure au programme de : %l, pas dans le niveau choisi. Vérifiez le niveau.",
-fine_doc:"Généré par EduGen AI : brouillon pédagogique à vérifier par l'enseignant. Ni document officiel ni sujet d'examen.",foot_side:"Vos données restent sur cet appareil."},
-ar:{
-tag:"مساعد أستاذ الفيزياء والكيمياء",nav_dash:"لوحة القيادة",nav_new:"وثيقة جديدة",nav_lib:"المكتبة",nav_res:"الموارد",nav_set:"الإعدادات",
-hero_t:"أنشئ وثائق دروسك في ثوانٍ",hero_p:"جذاذات بيداغوجية، ملخصات، خرائط ذهنية، رسوم علمية، أشغال تطبيقية، تمارين مصححة وفروض تدريبية وفق البرنامج المغربي.",cta:"أنشئ وثيقة",
-st_docs:"الوثائق",st_week:"هذا الأسبوع",st_types:"الأنواع المستخدمة",quick:"إنشاء سريع",recent:"أحدث الوثائق",empty_lib:"لا توجد وثائق بعد.",
-key_ok:"مفتاح API محفوظ على هذا الجهاز",key_no:"مفتاح API غير مهيأ",key_go:"تهيئة",setup_hint:"للبدء، سجّل مفتاح API في الإعدادات. يبقى محفوظا على هذا الجهاز فقط.",
-step1:"الدرس",step2:"أنواع الوثائق",step3:"الإنشاء",level:"المستوى",stream:"الشعبة",lesson:"الدرس",other:"أخرى (عنوان حر)",free_t:"عنوان الدرس",free_ph:"أدخل العنوان…",notes_lb:"ملاحظات للذكاء الاصطناعي (اختياري)",doc_lang:"لغة الوثيقة",
-gen_sel:"إنشاء المحدد",gen_all:"إنشاء الكل (7 وثائق)",need_key:"هيّئ مفتاح API أولا في الإعدادات.",need_title:"اختر درسا أو أدخل عنوانا.",need_type:"اختر نوعا واحدا على الأقل.",
-wait:"في الانتظار",running:"جارٍ الإنشاء…",ok_l:"جاهز",done:"تم",gen_err:"خطأ",json_err:"الرد ليس JSON صالحا",svg_err:"الرد لا يحتوي على SVG",
-hd_t:"رأس الجذاذة",hd_aca:"الأكاديمية",hd_dir:"المديرية",hd_etab:"المؤسسة",hd_an:"السنة الدراسية",prof_t:"اسم الأستاذ",prof_d:"يُدرج محليا في رأس الجذاذات وباقي الوثائق (لا يرسل إلى الذكاء الاصطناعي).",cancel:"إلغاء",ok_btn:"تأكيد",search_ph:"ابحث عن وثيقة…",all:"الكل",no_match:"لا توجد وثيقة مطابقة.",
-back:"رجوع",edit:"تعديل",save:"حفظ",saved:"تم الحفظ",save_err:"فشل الحفظ",del:"حذف",confirm_del:"حذف هذه الوثيقة؟",del_ok:"تم حذف الوثيقة",
-improve:"تحسين بالذكاء الاصطناعي",improve_ph:"تعليمة (مثال: أضف مثالا ملموسا)…",improving:"جارٍ التحسين…",improved:"تم تحسين الوثيقة",need_ins:"اكتب تعليمة أولا.",md_hint:"يمكنك تعديل نص Markdown مباشرة ثم الحفظ.",
-prov:"مزود الذكاء الاصطناعي",gemini_d:"Google AI Studio، مفتاح مجاني",groq_d:"GroqCloud: سريع جدا، طبقة مجانية",openrouter_d:"OpenRouter: نماذج :free بمفتاح واحد",openai_d:"OpenAI أو واجهة متوافقة",pon:"مفعل",poff:"معطل",answered:"تم الرد بواسطة:",fb_hint:"الترتيب يحدد الأولوية: إذا بلغ مزود الحد (الحصة، 429، 503) أو تعذر الوصول إليه، يتولى التالي تلقائيا.",no_key_s:"بدون مفتاح",model:"النموذج",base:"رابط الواجهة",apikey:"مفتاح API",key_ph:"الصق المفتاح…",key_hint:"تبقى المفاتيح محفوظة على هذا الجهاز فقط ولا ترسل إلا إلى المزود المعني.",test:"اختبار",testing:"جارٍ الاختبار…",test_ok:"تم الاتصال بنجاح",test_err:"فشل: ",show:"إظهار",hide:"إخفاء",
-theme:"المظهر",light:"فاتح",dark:"داكن",language:"لغة الواجهة",
-backup:"النسخ الاحتياطي",backup_d:"صدّر وثائقك في ملف JSON وأعد استيرادها على أي جهاز.",export:"تصدير الوثائق (JSON)",import:"استيراد نسخة",imported:"تم الاستيراد",import_err:"ملف غير صالح.",
-danger:"منطقة خطرة",clear_all:"مسح الكل",confirm_clear:"مسح كل الوثائق؟",cleared:"تم المسح",
-res_pc1:"موقع خاص بأستاذ للفيزياء والكيمياء (دروس، تمارين، فروض، امتحانات، جذاذات Word). ليس موقعا رسميا للوزارة. يستلهم منه EduGen AI هيكل الجذاذة فقط دون نسخ محتوياته؛ تحقق دائما من التوزيع السنوي الرسمي.",res_t:"الموارد والمصادر",res_warn:"الوثائق المولدة مسودات بيداغوجية: ليست وثائق رسمية ولا مواضيع امتحانات، ولا تنسب أبدا إلى الوزارة.",res_honest:"EduGen AI لا يختلق أي مصدر: لوائح الدروس المستعملة في التطبيق مأخوذة من موقع الأساتذة adrarphysic.fr (ليس موقعا رسميا لوزارة التربية الوطنية). تحقق دائما من البرنامج الرسمي لدى مؤسستك.",res_lists:"لوائح الدروس المدمجة",res_cov:"مستويات مغطاة",
-nav_exam:"الامتحانات",nav_cahier:"دفتر النصوص",nav_memo:"المذكرات",
-exam_warn:"هذه الروابط تفتح مواقع خارجية؛ لا يتم استضافة أي موضوع داخل التطبيق.",exam_off_b:"رسمي",exam_com_b:"غير رسمي",
-exam_nat:"الامتحانات الوطنية — الثانية باك (منذ 2010)",exam_nat_d:"أرشيفات حسب السنة والشعبة مع التصحيح عند نشره. المصدر الرسمي للوزارة أولا؛ الباقي مواقع أساتذة أو مجتمعية.",
-exam_reg:"الامتحانات الجهوية — الدار البيضاء سطات (منذ 2016)",exam_reg_d:"الجهوي يخص الأولى باك (الوطني في الثانية باك)؛ روابط حسب السنة والأكاديمية. مواقع مجتمعية غير رسمية. فروض مؤسستك الداخلية لا تنشر على الإنترنت: استعمل الامتحان التجريبي أسفله.",
-exam_mock:"إنشاء امتحان تجريبي على النمط الوطني",exam_mock_d:"يولد بالذكاء الاصطناعي بأسلوب شخصي: ليس امتحانا رسميا.",
-memo_d:"روابط نحو الصفحات الرسمية لوزارة التربية الوطنية؛ المذكرات لا تستضاف داخل التطبيق.",
-cah_form:"تسجيل جديد",cah_edit:"تعديل التسجيل",cah_level:"المستوى",cah_date:"التاريخ",cah_seance:"الحصة",cah_seance_ph:"مثال: 08:00–09:00",cah_title:"عنوان الدرس",cah_note:"ملاحظات",cah_dev:"فرض / مراقبة",cah_add:"إضافة",cah_upd:"تحديث",
-cah_hols:"العطل المدرسية",cah_hols_d:"فترات قابلة للتعديل، تحقق منها مع التقويم الرسمي للسنة (غير معبأة عمدا).",cah_hol_ph:"الاسم (مثال: عطلة الشتاء)",cah_hol_add:"إضافة الفترة",cah_hol_none:"لا توجد فترة مسجلة.",
-cah_pick:"اختر مستوى لعرض أسابيعه.",cah_empty:"لا توجد تسجيلات لهذا المستوى.",
-cah_week:"أسبوع",cah_days:"الإثنين,الثلاثاء,الأربعاء,الخميس,الجمعة,السبت",
-cah_tt:"الجدول الزمني الأسبوعي",cah_tt_d:"ساعات حصصك حسب اليوم لهذا المستوى (قابل للتعديل).",
-cah_day:"اليوم",cah_hours:"الساعات",cah_export:"تصدير دفتر هذا المستوى كاملا (A4)",dev_b:"فرض",hol_b:"عطلة",need_ct:"التاريخ والعنوان مطلوبان.",
-ser_b:"السلسلة",cor_b:"التصحيح",
-ser_n:"عدد تمارين السلسلة",pst_t:"تنسيق نصي الخاص",pst_d:"ألصق تمارينك أو ملاحظات درسك. الذكاء الاصطناعي ينسقها (سلسلة بالهيدر والخط العريض، أو خريطة ذهنية) دون تغيير المحتوى، ويكتب التصحيح إذا أردت.",pst_ph:"ألصق تمارينك أو درسك هنا…",pst_out:"صيغة الإخراج",pst_cor:"توليد التصحيح أيضا",pst_go:"نسّق",pst_need:"ألصق النص أولا.",pst_pdf:"استيراد PDF أو صورة",pst_pdf_hint:"PDF أو صورة. مع نص: يُستورد للتنسيق (الأشكال لا تُنقل). ممسوح أو صورة أو «الاحتفاظ كما هو»: الصفحات كما هي مع اسمك.",pst_pdf_reading:"جاري قراءة PDF…",pst_pdf_ok:"تم استيراد PDF (%n صفحات). راجع النص أعلاه ثم ابدأ التنسيق.",pst_pdf_scan:"PDF ممسوح ضوئيا: لا نص لإعادة تنسيقه. سأخرج الصفحات كما هي مع شريط باسمك…",pst_pdf_err:"تعذر قراءة هذا PDF (محمي أو غير قابل للقراءة).",pst_pdf_trunc:"(البداية فقط: المستند طويل جدا)",pst_keep:"الاحتفاظ بالوثيقة كما هي (إطار باسمي، بدون إعادة تنسيق)",pst_figs:"تنبيه: توجد أشكال/رسوم لن تُنقل في التنسيق. للاحتفاظ بها: «الاحتفاظ كما هو».",pst_prog:"جاري التنسيق %i/%n…",pst_warn_data:"تم إنشاء المستند، لكن تحقق: %n قيمة من النص الأصلي يبدو أنها غير موجودة في النتيجة (فحص آلي).",lv_warn:"« %s » موجودة في برنامج: %l، وليس في المستوى المختار. تحقق من المستوى.",
-fine_doc:"أنشئ بواسطة EduGen AI: مسودة بيداغوجية يجب على الأستاذ مراجعتها. ليست وثيقة رسمية ولا موضوع امتحان.",foot_side:"بياناتك تبقى على هذا الجهاز."}};
-const t=k=>(I18N[L8]&&I18N[L8][k])||I18N.fr[k]||k;
-const el=i=>document.getElementById(i);
-const NAT=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();
-function toast(m){const o=el("toast");if(o)o.remove();const d=document.createElement("div");d.className="toast";d.id="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
-function applyEnv(){const h=document.documentElement;h.dataset.theme=TH;h.lang=L8;h.dir=L8=="ar"?"rtl":"ltr"}
-function fname(d){return(DN(d.kind,d.dl)+" - "+d.title).replace(/[\\/:*?"<>|]/g,"-")}
-function docTitle(){const L=lessonList();if(L&&fm.lesson&&fm.lesson!="__free")return fm.lesson;return fm.free.trim()}
-function fmtDate(ts){return new Date(ts).toLocaleDateString(L8=="ar"?"ar-MA":"fr-FR",{day:"numeric",month:"short",year:"numeric"})}
-/* --- shell --- */
-const NAVS=[["dash","home"],["new","sparkles"],["lib","library"],["exam","check"],["cahier","list"],["memo","file"],["res","link"],["set","sliders"]];
-function pgTitle(){return PG=="doc"&&CUR?(DN((DB.find(d=>d.id==CUR)||{kind:"fiche"}).kind,"fr")):t("nav_"+PG)}
-function render(){applyEnv();
-el("side").innerHTML=`<div class="brand"><div class="logo">${ic("flask",22)}</div><div><b>EduGen AI</b><span>${t("tag")}</span></div></div>`
-+NAVS.map(n=>`<button class="nv ${PG==n[0]?"on":""}" onclick="ui_go('${n[0]}')">${ic(n[1])} ${t("nav_"+n[0])}</button>`).join("")
-+`<div class="sidefoot"><div class="mu">${t("foot_side")}</div><div style="display:flex;gap:8px"><button class="iconbtn" onclick="ui_theme('${TH=="dark"?"light":"dark"}')" title="${t("theme")}">${ic(TH=="dark"?"sun":"moon")}</button><button class="iconbtn" onclick="ui_lang('${L8=="ar"?"fr":"ar"}')" title="${t("language")}">${ic("globe")}</button></div></div>`;
-el("bar").innerHTML=`<div class="mbrand"><div class="logo">${ic("flask",18)}</div>EduGen AI</div><h2>${pgTitle()}</h2><div class="srch">${ic("search",16)}<input placeholder="${t("search_ph")}" value="${esc(LQ)}" oninput="ui_srch(this.value)"></div><button class="iconbtn" onclick="ui_theme('${TH=="dark"?"light":"dark"}')">${ic(TH=="dark"?"sun":"moon")}</button><button class="iconbtn" onclick="ui_lang('${L8=="ar"?"fr":"ar"}')">${ic("globe")}</button>`;
-el("tabs").innerHTML=NAVS.map(n=>`<button class="${PG==n[0]?"on":""}" onclick="ui_go('${n[0]}')"><span class="pill">${ic(n[1])}</span>${t("nav_"+n[0])}</button>`).join("");
-el("main").innerHTML=PG=="dash"?pgDash():PG=="new"?pgNew():PG=="lib"?pgLib():PG=="doc"?pgDoc():PG=="exam"?pgExam():PG=="cahier"?pgCahier():PG=="memo"?pgMemo():PG=="set"?pgSet():pgRes();
-window.scrollTo(0,0)}
-function ui_go(p){PG=p;if(p!="doc")EDIT=false;render()}
-function ui_lang(v){L8=v;store.set("lang",v);render()}
-function ui_theme(v){TH=v;store.set("theme",v);render()}
-function ui_srch(v){LQ=v;if(PG!="lib"){PG="lib";render()}else{const i=el("bar").querySelector("input");el("main").innerHTML=pgLib();if(i)i.focus()}}
-/* --- dashboard --- */
-function stat(icn,cls,v,l){return `<div class="stat"><div class="ti ${cls}">${ic(icn)}</div><div><b>${v}</b><span>${l}</span></div></div>`}
-function itemH(d){return `<div class="item" style="cursor:pointer" onclick="ui_open('${d.id}')"><div class="ti c-${d.kind}">${ic(DOCS[d.kind].ic)}</div><div class="tx"><b>${esc(d.title)}</b><span class="mu">${LV(d.level)||""} · ${fmtDate(d.ts)}</span></div><span class="badge">${DN(d.kind,d.dl)}</span></div>`}
-function pgDash(){const wk=DB.filter(d=>Date.now()-d.ts<6048e5).length,ty=new Set(DB.map(d=>d.kind)).size;
-return `<div class="hero"><h1>${t("hero_t")}</h1><p>${t("hero_p")}</p><button class="btn light" onclick="ui_go('new')">${ic("sparkles")} ${t("cta")}</button></div>`
-+(cfg.order.some(p=>cfg.provs[p].on&&cfg.provs[p].key)?"":`<div class="note w noprint">${ic("alert")}<span>${t("setup_hint")} <a href="#" onclick="ui_go('set');return false" style="color:inherit;font-weight:700">${t("key_go")}</a></span></div>`)
-+`<div class="stats">${stat("file","c-fiche",DB.length,t("st_docs"))}${stat("refresh","c-resume",wk,t("st_week"))}${stat("shapes","c-schema",ty,t("st_types"))}</div>`
-+`<h3>${t("quick")}</h3><div class="dtypes" style="margin-bottom:20px">${Object.keys(DOCS).map(k=>`<button class="dt" onclick="ui_quick('${k}')"><div class="ti c-${k}">${ic(DOCS[k].ic)}</div><b>${DN(k,L8)}</b></button>`).join("")}</div>`
-+(DB.length?`<div class="card"><div class="cardh">${ic("list",18)} ${t("recent")}</div>${DB.slice(0,5).map(itemH).join("")}</div>`:`<div class="note">${ic("file")}<span>${t("empty_lib")}</span></div>`)}
-function ui_quick(k){fm.types={};fm.types[k]=1;ui_go("new")}
-/* --- new --- */
-function selH(id,opts,val,fn){return `<select id="${id}" onchange="${fn}">${opts.map(o=>`<option value="${esc(o[0])}" ${o[0]==val?"selected":""}>${esc(o[1])}</option>`).join("")}</select>`}
-const normL=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s*-\s*(sm|spc|svt)(\s*\+\s*(sm|spc|svt))*\s*$/,"").replace(/[^a-z0-9]+/g," ").trim();
-function lvWarn(){const ttl=(fm.lesson&&fm.lesson!="__free")?fm.lesson:fm.free;if(!ttl||normL(ttl).length<5)return "";
-const cur=progOf(fm.level,fm.stream)||[],nt=normL(ttl);
-if(cur.some(l=>{const a=normL(l);return a==nt||(a.length>8&&nt.includes(a))||(nt.length>8&&a.includes(nt))}))return "";
-const found=[];for(const lv of Object.keys(LESSONS)){if(lv==fm.level)continue;const g=LESSONS[lv];
-for(const st of Object.keys(g)){if((g[st][0]||[]).some(l=>{const a=normL(l);return a==nt||(a.length>8&&nt.includes(a))||(nt.length>8&&a.includes(nt))})){found.push(LV(lv));break}}}
-if(!found.length)return "";
-return `<div class="note w">${ic("alert")}<span>${t("lv_warn").replace("%s",esc(ttl)).replace("%l",found.join(", "))}</span></div>`}
-function pgNew(){const levs=Object.keys(LEVELS);if(!fm.level){fm.level=levs[0];fm.stream=LEVELS[fm.level][0]}
-const L=lessonList(),list=L?L[0]:null,src=L?L[1]:"";
-return `<h1>${t("nav_new")}</h1><p class="sub">${t("hero_p")}</p>
-<div class="card"><div class="cardh"><span class="num">1</span> ${t("step1")}</div><div class="row">
-<div><label>${t("level")}</label>${selH("s_lv",levs.map(l=>[l,LV(l)]),fm.level,"ui_level(this.value)")}</div>
-<div><label>${t("stream")}</label>${selH("s_st",LEVELS[fm.level].map(s=>[s,s]),fm.stream,"ui_stream(this.value)")}</div>
-<div><label>${t("lesson")}</label>${list?selH("s_ls",[["__free",t("other")],...list.map(l=>[l,l])],fm.lesson||"__free","ui_lesson(this.value)"):`<input id="s_ls" placeholder="${t("free_ph")}" value="${esc(fm.free)}" oninput="fm.free=this.value">`}</div>
-<div><label>${t("doc_lang")}</label><div class="seg"><button class="${fm.dl=="fr"?"on":""}" onclick="ui_dlang('fr')">Français</button><button class="${fm.dl=="ar"?"on":""}" onclick="ui_dlang('ar')">العربية</button></div></div>
-</div>
-${(list&&fm.lesson=="__free")||!list?`<label>${t("free_t")}</label><input id="s_ft" placeholder="${t("free_ph")}" value="${esc(fm.free)}" oninput="fm.free=this.value">`:""}
-${lvWarn()}
-<label>${t("notes_lb")}</label><input id="s_nt" value="${esc(fm.notes)}" oninput="fm.notes=this.value" placeholder="…">
-${src?`<div class="note w">${ic("alert")}<span>${esc(src)}</span></div>`:""}</div>
-<div class="card"><div class="cardh"><span class="num">2</span> ${t("step2")}</div><div class="dtypes">${Object.keys(DOCS).map(k=>`<button class="dt ${fm.types[k]?"on":""}" onclick="ui_pick('${k}')"><div class="ti c-${k}">${ic(DOCS[k].ic)}</div><b>${DN(k,L8)}</b><span class="ck">${fm.types[k]?ic("check",12):""}</span></button>`).join("")}</div>
-${fm.types.serie?`<label>${t("ser_n")}</label><div class="seg"><button class="${fm.serieN==3?"on":""}" onclick="fm.serieN=3;render()">3</button><button class="${fm.serieN==4?"on":""}" onclick="fm.serieN=4;render()">4</button></div>`:""}</div>
-<div class="card"><div class="cardh"><span class="num">3</span> ${t("step3")}</div>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" ${BUSY?"disabled":""} onclick="ui_gen(0)">${ic("sparkles")} ${t("gen_sel")}</button><button class="btn sec" ${BUSY?"disabled":""} onclick="ui_gen(1)">${ic("refresh")} ${t("gen_all")}</button></div>
-${progH()}</div>
-<div class="card"><div class="cardh">${ic("pencil",18)} ${t("pst_t")}</div><p class="mu" style="margin-top:0">${t("pst_d")}</p>
-<textarea id="s_paste" style="min-height:150px" placeholder="${t("pst_ph")}"></textarea>
-<div class="toolbar" style="margin-top:8px"><button type="button" class="btn sm sec" onclick="el('s_pdf').click()">${ic("upload",16)} ${t("pst_pdf")}</button><input type="file" id="s_pdf" accept="application/pdf,image/*,.pdf,.png,.jpg,.jpeg,.webp" style="display:none" onchange="ui_paste_pdf(this)"></div><label style="display:flex;align-items:center;gap:8px;margin-top:6px"><input id="s_keep" type="checkbox" style="width:auto"> ${t("pst_keep")}</label><p class="mu" style="font-size:12px;margin:6px 0 0">${t("pst_pdf_hint")}</p>
-<label>${t("pst_out")}</label><div class="seg"><button class="${fm.pasteK!="mindmap"?"on":""}" onclick="fm.pasteK='serie';render()">${DN("serie",L8)}</button><button class="${fm.pasteK=="mindmap"?"on":""}" onclick="fm.pasteK='mindmap';render()">${DN("mindmap",L8)}</button></div>
-<label id="lb_pcor" style="display:${fm.pasteK=="mindmap"?"none":"flex"};align-items:center;gap:8px"><input id="s_pcor" type="checkbox" style="width:auto" checked> ${t("pst_cor")}</label>
-<div class="toolbar" style="margin-top:10px"><button class="btn sm" ${BUSY?"disabled":""} onclick="ui_paste_gen()">${ic("sparkles",16)} ${t("pst_go")}</button></div></div>`}
-function ui_level(v){fm.level=v;fm.stream=LEVELS[v][0];fm.lesson="";render()}
-function ui_stream(v){fm.stream=v;fm.lesson="";render()}
-function ui_lesson(v){fm.lesson=v;render()}
-function ui_dlang(v){fm.dl=v;render()}
-function ui_pick(k){fm.types[k]=!fm.types[k];if(!fm.types[k])delete fm.types[k];render()}
+</script>
+<script>
+/* ===== js/auth.js ===== */
+/* FICHIER 4 — Connexion, inscription, profil. Le rôle réel est protégé par firestore.rules. */
+let currentUser = null, profile = null, registrationInProgress = false;
 
-function progH(){if(!GQ.length)return "";let h='<div class="prog">';for(const k of GQ){const g=GST[k]||{s:"wait"};let icn=ic("file",18);if(g.s=="run")icn='<span class="spin"></span>';else if(g.s=="ok")icn=ic("check",18);else if(g.s=="err")icn=ic("x",18);let lb="";if(g.s=="run")lb=t("running");else if(g.s=="ok")lb=t("ok_l");else if(g.s=="err")lb=t("gen_err")+(g.m?" : "+esc(g.m).slice(0,90):"");h+=`<div class="pr ${g.s}">${icn}<span style="flex:1">${DN(k,L8)}</span><span>${lb}</span></div>`}return h+"</div>"}
-/* --- generation --- */
-function mkDoc(k,raw,title){let md;
-if(k=="mindmap"){const j=parseJson(raw);if(!j)throw new Error(t("json_err"));md=JSON.stringify(j)}
-else if(k=="schema"){const s=cleanSvg(raw);if(!s)throw new Error(t("svg_err"));md=s}
-else md=cleanMd(raw,k,title,fm.dl);
-return {id:Date.now()+"_"+k,kind:k,title,level:fm.level,stream:fm.stream,dl:fm.dl,md,ts:Date.now(),model:LASTP?PROVS[LASTP].label+" · "+cfg.provs[LASTP].model:""}}
-async function ui_gen(all){if(BUSY)return;
-if(!cfg.order.some(p=>cfg.provs[p].on&&cfg.provs[p].key)){toast(t("need_key"));ui_go("set");return}
-const title=docTitle();if(!title)return toast(t("need_title"));
-const kinds=all?Object.keys(DOCS):Object.keys(fm.types);
-if(!kinds.length)return toast(t("need_type"));
-BUSY=true;GQ=kinds.slice();GST={};kinds.forEach(k=>GST[k]={s:"wait"});render();
-for(const k of kinds){GST[k]={s:"run"};render();
-try{const raw=await callAI(cfg,SYS,buildPrompt(k,{title,level:fm.level||"-",stream:fm.stream||"-",dl:fm.dl,notes:fm.notes,exn:fm.serieN}));
-const d=mkDoc(k,raw,title);DB.unshift(d);store.set("docs",DB);GST[k]={s:"ok"}}
-catch(e){GST[k]={s:"err",m:String(e&&e.message||e)}}
-render()}
-BUSY=false;toast(t("done"))}
-function splitPasteChunks(txt){const lines=txt.split(/\n/),marks=[];
-lines.forEach((l,i)=>{if(/^\s*(#{1,4}\s*)?(exercice|ex\.?|activit[ée]|تمرين|نشاط)\s*(n°|n|num|num[ée]ro|:)?\s*\d+/i.test(l))marks.push(i)});
-let chunks=[];
-if(marks.length>=2){for(let k=0;k<marks.length;k++){const a=marks[k],b=k+1<marks.length?marks[k+1]:lines.length;chunks.push(lines.slice(a,b).join("\n"))}
-if(marks[0]>0)chunks[0]=lines.slice(0,marks[0]).join("\n")+"\n"+chunks[0]}
-else{let cur="";for(const p of txt.split(/\n{2,}/)){if(cur.length+p.length>3000&&cur){chunks.push(cur);cur=""}cur+=(cur?"\n\n":"")+p}if(cur)chunks.push(cur)}
-chunks=chunks.map(c=>c.trim()).filter(Boolean);
-return chunks.length>1?chunks:[txt]}
-function dataLost(src,out){const nums=s=>{const m=String(s).replace(/\{[,.]\}/g,".").replace(/,/g,".").match(/\d+(?:\.\d+)?/g);return m||[]};
-const b=new Set(nums(out));return nums(src).filter(x=>!b.has(x))}
-async function ui_paste_gen(){if(BUSY)return;
-const txt=(el("s_paste").value||"").trim();if(txt.length<10)return toast(t("pst_need"));
-const title=docTitle();if(!title)return toast(t("need_title"));
-if(!cfg.order.some(p=>cfg.provs[p].on&&cfg.provs[p].key)){toast(t("need_key"));ui_go("set");return}
-const kind=fm.pasteK=="mindmap"?"mindmap":"serie";
-const cor=kind=="serie"&&el("s_pcor")&&el("s_pcor").checked;
-BUSY=true;render();
-try{const ctx={title,level:fm.level||"-",stream:fm.stream||"-",dl:fm.dl};let raw;
-if(kind=="mindmap"){raw=await callAI(cfg,SYS,buildPastePrompt(kind,ctx,txt,cor))}
-else{const chunks=splitPasteChunks(txt),n=chunks.length,ex=[],co=[];
-for(let i=0;i<n;i++){if(n>1)toast(t("pst_prog").replace("%i",i+1).replace("%n",n));
-const part=n>1?{i:i+1,n}:null;
-const r=await callAI(cfg,SYS,buildPastePrompt(kind,ctx,chunks[i],cor,part));
-const sp=r.split(/\n?===CORRECTION===\n?/);ex.push(sp[0].trim());if(cor)co.push((sp[1]||"").replace(/^\s*##\s*Corrig[ée]\s*/i,"").trim())}
-raw=ex.join("\n\n")+(cor?"\n\n===CORRECTION===\n\n## Corrigé\n\n"+co.filter(Boolean).join("\n\n"):"")}
-const miss=dataLost(txt,raw);
-const d=mkDoc(kind,raw,title);DB.unshift(d);store.set("docs",DB);BUSY=false;
-toast(miss.length?t("pst_warn_data").replace("%n",miss.length):t("done"));ui_open(d.id)}
-catch(e){BUSY=false;toast(t("gen_err")+" : "+(e&&e.message||e));render()}}
-async function pdfTextFrom(buf){await needJs("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js","pdfjsLib");
-pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-const doc=await pdfjsLib.getDocument({data:buf}).promise;const out=[];
-for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p);const tc=await pg.getTextContent();
-let line="",py=null;
-for(const it of tc.items){const y=it.transform?it.transform[5]:null;
-if(py!==null&&y!==null&&Math.abs(y-py)>2){out.push(line);line=""}
-line+=(line&&!/\s$/.test(line)&&!/^\s/.test(it.str)?" ":"")+it.str;py=y}
-if(line)out.push(line);out.push("")}
-return {text:out.join("\n").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim(),pages:doc.numPages}}
-async function ui_paste_pdf(inp){const f=inp.files&&inp.files[0];inp.value="";if(!f)return;
-const keep=el("s_keep")&&el("s_keep").checked;
-const label=(fm.lesson||f.name.replace(/\.[^.]+$/,"")).replace(/[\u0600-\u06FF]+/g,"").trim();
-const outName=(label||f.name.replace(/\.[^.]+$/,"")).replace(/[\\/:*?"<>|]/g,"-")+" - EduGen.pdf";
-toast(t("pst_pdf_reading"));
-try{
-if(/^image\//.test(f.type)){const blob=await pdfFrameImages([f],label);await dl(blob,outName);return}
-const buf=await f.arrayBuffer();
-if(keep){toast(t("pst_pdf_scan"));const blob=await pdfFrame(buf.slice(0),label);await dl(blob,outName);return}
-const r=await pdfTextFrom(buf.slice(0));
-if(r.text.length<20){toast(t("pst_pdf_scan"));
-const blob=await pdfFrame(buf.slice(0),label);await dl(blob,outName);return}
-let txt=r.text,trunc=false;if(txt.length>40000){txt=txt.slice(0,40000);trunc=true}
-el("s_paste").value=txt;
-const figs=await pdfFigCount(buf.slice(0));
-toast(t("pst_pdf_ok").replace("%n",r.pages)+(trunc?" "+t("pst_pdf_trunc"):"")+(figs?" "+t("pst_figs"):""))}
-catch(e){toast(t("pst_pdf_err"))}}
-function pdfBands(pdf,label,p,n){const W=210,H=297,BT=20,BB=13;const prof=String(PROF||"").trim();
-pdf.setFillColor(11,58,138);pdf.rect(0,0,W,BT,"F");pdf.setFillColor(34,211,238);pdf.rect(0,BT-1.5,W,1.5,"F");
-pdf.setTextColor(255,255,255);pdf.setFont("helvetica","bold");pdf.setFontSize(12);pdf.text(prof||" ",8,8.5);
-pdf.setFont("helvetica","normal");pdf.setFontSize(9);pdf.text(label||"",8,14);
-pdf.setFillColor(11,58,138);pdf.rect(0,H-BB,W,BB,"F");pdf.setFillColor(34,211,238);pdf.rect(0,H-BB,W,1.5,"F");
-pdf.setTextColor(255,255,255);pdf.setFontSize(8);
-pdf.text("EduGen AI"+(label?" · "+label:""),8,H-4.5);
-pdf.text(p+" / "+n,W-8,H-4.5,{align:"right"})}
-async function pdfFrameImages(files,label){await needJs("jspdf.umd.min.js","jspdf");
-const pdf=new (window.jspdf.jsPDF)("p","mm","a4");const W=210,H=297,BT=20,BB=13;
-for(let i=0;i<files.length;i++){if(i)pdf.addPage();pdfBands(pdf,label,i+1,files.length);
-const dataUrl=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(files[i])});
-const im=await new Promise((res,rej)=>{const I=new Image();I.onload=()=>res(I);I.onerror=rej;I.src=dataUrl});
-const mw=W-12,mh=H-BT-BB-9;let iw=mw,ih=im.naturalHeight/im.naturalWidth*iw;if(ih>mh){ih=mh;iw=im.naturalWidth/im.naturalHeight*ih}
-pdf.addImage(dataUrl,/png/i.test(files[i].type)?"PNG":"JPEG",(W-iw)/2,BT+4,iw,ih)}
-return pdf.output("blob")}
-async function pdfFigCount(buf){try{await needJs("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js","pdfjsLib");
-pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-const doc=await pdfjsLib.getDocument({data:buf}).promise;let n=0;
-for(let p=1;p<=Math.min(doc.numPages,30);p++){const pg=await doc.getPage(p);const ops=await pg.getOperatorList();let img=0,path=0;
-for(const fn of ops.fnArray){if(fn===pdfjsLib.OPS.paintImageXObject||fn===pdfjsLib.OPS.paintInlineImageXObject)img++;else if(fn===pdfjsLib.OPS.constructPath)path++}
-n+=img+(path>4?1:0)}
-return n}catch(e){return 0}}
-async function pdfFrame(buf,label){await needJs("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js","pdfjsLib");
-pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-await needJs("jspdf.umd.min.js","jspdf");
-const doc=await pdfjsLib.getDocument({data:buf}).promise;const N=doc.numPages;
-const pdf=new (window.jspdf.jsPDF)("p","mm","a4");const W=210,H=297,BT=20,BB=13;
-for(let p=1;p<=N;p++){if(p>1)pdf.addPage();
-pdfBands(pdf,label,p,N);
-const pg=await doc.getPage(p);const vp=pg.getViewport({scale:1.6});
-const cv=document.createElement("canvas");cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
-await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
-const img=cv.toDataURL("image/jpeg",0.85);
-const mw=W-12,mh=H-BT-BB-9;let iw=mw,ih=cv.height/cv.width*iw;if(ih>mh){ih=mh;iw=cv.width/cv.height*ih}
-pdf.addImage(img,"JPEG",(W-iw)/2,BT+4,iw,ih)}
-return pdf.output("blob")}
-function pgLib(){const kinds=["",...new Set(DB.map(d=>d.kind))];
-const q=LQ.trim().toLowerCase();
-let list=DB.filter(d=>(!LF||d.kind==LF)&&(!q||d.title.toLowerCase().includes(q)||(d.level||"").toLowerCase().includes(q)));
-let h=`<h1>${t("nav_lib")}</h1><div class="chips" style="margin-bottom:16px">${kinds.map(k=>`<button class="chip ${LF==k?"on":""}" onclick="ui_filter('${k}')">${k?DN(k,L8):t("all")}</button>`).join("")}</div>`;
-if(!list.length)return h+`<div class="note">${ic("file")}<span>${DB.length?t("no_match"):t("empty_lib")}</span></div>`;
-const by={};list.forEach(d=>{const k=(d.level||"-")+"|"+d.title;(by[k]=by[k]||[]).push(d)});
-for(const key of Object.keys(by)){const [lv,ti]=key.split("|");
-h+=`<div class="card"><div class="cardh"><div class="ti c-${by[key][0].kind}">${ic(DOCS[by[key][0].kind].ic)}</div><div><div>${esc(ti)}</div><div class="mu">${LV(lv)}</div></div></div>${by[key].map(itemH).join("")}</div>`}
-return h}
-function ui_filter(k){LF=k;render()}
-/* --- doc view --- */
-function withHdr(d){if(d.kind=="mindmap"||d.kind=="schema")return d.md;
-const ar=d.dl=="ar",p=String(PROF||"").replace(/[|\n]/g," ").trim();
-const T=ar?["الأكاديمية","المديرية","المؤسسة","الأستاذ","السنة الدراسية","الحصة"]:["Académie","Direction","Établissement","Professeur","Année scolaire","Séance"];
-let ins;
-if(d.kind=="serie"){ins="\n**"+(ar?"الأستاذ":"PROF")+" : "+(p||" ")+"**"+(HD.an?" · **"+T[4]+" :** "+hdc(HD.an):"")+"\n"}
-else if(d.kind=="eval"){
-const T2=ar?["الأستاذ","المادة","العدد","المؤسسة","النيابة","السنة الدراسية","المستوى","الشعبة","سلسلة تمارين","فرض تدريبي"]:["Professeur","Matière","N°","Établissement","Délégation","Année scolaire","Niveau","Section","Série d'exercices","Devoir d'entraînement"];
-const ttl=T2[9],mat=ar?"الفيزياء والكيمياء":"Physique et Chimie";
-ins="\n| **"+T2[0]+" :** "+(p||" ")+" | **"+ttl+" "+T2[2]+" :**  | **"+T2[1]+" :** "+mat+" |\n|---|---|---|\n| **"+T2[3]+" :** "+hdc(HD.etab)+" | "+hdc(d.title)+" | **"+T2[4]+" :** "+hdc(HD.dir)+" |\n| **"+T2[6]+" :** "+hdc(d.level)+" | **"+T2[7]+" :** "+hdc(d.stream||"")+" | **"+T2[5]+" :** "+hdc(HD.an)+" |\n"}
-else if(d.kind=="fiche")ins="\n| "+T[0]+" | "+T[1]+" | "+T[2]+" |\n|---|---|---|\n| "+hdc(HD.aca)+" | "+hdc(HD.dir)+" | "+hdc(HD.etab)+" |\n\n| "+T[3]+" | "+T[4]+" | "+T[5]+" |\n|---|---|---|\n| "+(p||"\u00a0")+" | "+hdc(HD.an)+" | \u00a0 |\n";
-else ins=p?"\n**"+T[3]+" :** "+p+"\n":"";
-if(!ins)return d.md;
-const L=d.md.split("\n"),i=L.findIndex(l=>/^#\s/.test(l));
-if(i<0)return ins+"\n"+d.md;
-L.splice(i+1,0,ins);return L.join("\n")}
-function serieParts(d){const m=d.md.split(/\n={3,}CORRECTION={3,}\n/);return{ex:m[0],co:m.length>1?m.slice(1).join("\n"):""}}
-function docHtml(d){if(d.kind=="mindmap"){const j=parseJson(d.md);return j?mindSvg(j):"<p>"+esc(d.md)+"</p>"}
-if(d.kind=="schema"){return cleanSvg(d.md)||("<p>"+esc(d.md)+"</p>")}
-const md=d.kind=="serie"?d.md.replace(/\n={3,}CORRECTION={3,}\n/,"\n"):d.md;
-return mdHtml(withHdr({...d,md}))}
-function pgDoc(){const d=DB.find(x=>x.id==CUR);if(!d){PG="lib";return pgLib()}
-const isG=d.kind=="mindmap"||d.kind=="schema";
-return `<button class="btn ghost sm flip" onclick="ui_go('lib')">${ic("aleft",16)} ${t("back")}</button>
-<div class="toolbar noprint">
-${d.kind=="serie"?`<button class="btn sm" onclick="ui_serie_dl('${d.id}','ex','pdf')">${ic("printer",16)} PDF · ${t("ser_b")}</button>
-<button class="btn sec sm" onclick="ui_serie_dl('${d.id}','ex','docx')">${ic("download",16)} Word · ${t("ser_b")}</button>
-${serieParts(d).co?`<button class="btn sm" onclick="ui_serie_dl('${d.id}','co','pdf')">${ic("printer",16)} PDF · ${t("cor_b")}</button>
-<button class="btn sec sm" onclick="ui_serie_dl('${d.id}','co','docx')">${ic("download",16)} Word · ${t("cor_b")}</button>`:""}`
-:`<button class="btn sm" onclick="ui_pdf('${d.id}')">${ic("printer",16)} PDF</button>
-${isG?`<button class="btn sec sm" onclick="ui_svgdl('${d.id}')">${ic("download",16)} SVG</button>`:`<button class="btn sec sm" onclick="ui_docx('${d.id}')">${ic("download",16)} Word</button>`}`}
-<button class="btn sec sm" onclick="ui_edit('${d.id}')">${ic("pencil",16)} ${t("edit")}</button>
-<button class="btn danger sm" onclick="ui_del('${d.id}')">${ic("trash",16)} ${t("del")}</button>
-</div>
-<div class="paper pk-${d.kind}" id="paper" ${d.dl=="ar"?'dir="rtl"':""}><div class="meta"><span class="mchip">${DN(d.kind,d.dl)}</span> ${esc(LV(d.level||""))}${d.stream?" · "+esc(d.stream):""} · ${fmtDate(d.ts)}</div>${docHtml(d)}<div class="fine">${PROF?esc(PROF)+" · ":""}${t("fine_doc")}</div></div>
-${EDIT?`<div class="card noprint"><div class="cardh">${ic("pencil",18)} ${t("edit")}</div>
-<textarea id="e_md">${esc(d.md)}</textarea>
-<div class="toolbar"><button class="btn sm" ${BUSY?"disabled":""} onclick="ui_save_md('${d.id}')">${ic("save",16)} ${t("save")}</button>
-${isG?"":`<input id="e_ins" style="flex:1;min-width:180px" placeholder="${t("improve_ph")}"><button class="btn sec sm" ${BUSY?"disabled":""} onclick="ui_improve('${d.id}')">${ic("sparkles",16)} ${t("improve")}</button>`}</div>
-<div class="mu">${t("md_hint")}</div></div>`:""}`}
-function ui_ask(msg,yes){const w=document.createElement("div");w.style.cssText="position:fixed;inset:0;background:rgba(6,17,31,.5);z-index:100;display:grid;place-items:center;padding:20px";
-const b=document.createElement("div");b.style.cssText="background:var(--sf);color:var(--tx);border-radius:16px;padding:20px;max-width:320px;width:100%;box-shadow:var(--sh)";
-b.innerHTML=`<div style="margin-bottom:16px;font-weight:600">${esc(msg)}</div><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sec sm" data-x="0">${t("cancel")}</button><button class="btn danger sm" data-x="1">${t("ok_btn")}</button></div>`;
-w.appendChild(b);document.body.appendChild(w);
-b.querySelector('[data-x="0"]').onclick=()=>w.remove();
-b.querySelector('[data-x="1"]').onclick=()=>{w.remove();yes()}}
-function ui_open(id){CUR=id;EDIT=false;PG="doc";render()}
-function ui_edit(id){EDIT=!EDIT;render();if(EDIT)setTimeout(()=>{const x=el("e_md");if(x){x.scrollIntoView({behavior:"smooth",block:"start"});x.focus()}},80)}
-function ui_del(id){ui_ask(t("confirm_del"),()=>{DB=DB.filter(d=>d.id!=id);store.set("docs",DB);toast(t("del_ok"));ui_go("lib")})}
-function ui_save_md(id){const d=DB.find(x=>x.id==id);if(!d)return;const v=el("e_md").value;
-if(d.kind=="mindmap"&&!parseJson(v))return toast(t("json_err"));
-if(d.kind=="schema"&&!cleanSvg(v))return toast(t("svg_err"));
-d.md=v;d.ts=Date.now();store.set("docs",DB);toast(t("saved"));render()}
-async function ui_improve(id){if(BUSY)return;const d=DB.find(x=>x.id==id);if(!d)return;
-const ins=el("e_ins").value.trim();if(!ins)return toast(t("need_ins"));
-if(!cfg.order.some(p=>cfg.provs[p].on&&cfg.provs[p].key)){toast(t("need_key"));return}
-BUSY=true;toast(t("improving"));
-try{const out=await callAI(cfg,SYS,"Document Markdown actuel :\n\n"+d.md+"\n\n---\nConsigne de révision de l'enseignant : "+ins+"\nRenvoie UNIQUEMENT le document complet révisé en Markdown, en commençant par le même titre H1.");
-d.md=cleanMd(out,d.kind,d.title,d.dl);d.ts=Date.now();store.set("docs",DB);toast(t("improved"))}
-catch(e){toast(t("gen_err")+" : "+(e&&e.message||e))}
-BUSY=false;render()}
-/* --- settings --- */
-function pgSet(){
-return `<h1>${t("nav_set")}</h1>
-<div class="card"><div class="cardh">${ic("sliders",18)} ${t("prov")}</div>
-${cfg.order.map((p,i)=>{const P=cfg.provs[p],I=PROVS[p];const icn=p=="gemini"?"sparkles":p=="groq"?"zap":"sliders";return `<div class="pcard ${P.on?"on":""}" style="display:block;margin-bottom:12px">
-<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
-<div class="ti c-gen">${ic(icn)}</div>
-<div style="flex:1;min-width:0"><b>${I.label}</b><div class="mu">${t(p+"_d")}</div></div>
-</div>
-<div style="display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-bottom:8px">
-<button class="iconbtn" style="width:34px;height:34px;flex:none" onclick="ui_pmove(${i},-1)" ${i==0?"disabled":""}>${ic("up",15)}</button>
-<button class="iconbtn" style="width:34px;height:34px;flex:none" onclick="ui_pmove(${i},1)" ${i==cfg.order.length-1?"disabled":""}>${ic("down",15)}</button>
-<button class="btn ${P.on?"":"sec"} sm" style="flex:none" onclick="ui_ptoggle('${p}')">${P.on?t("pon"):t("poff")}</button>
-</div>
-<label>${t("model")}</label><input value="${esc(P.model||"")}" onchange="ui_pmodel('${p}',this.value)">
-<label>${t("apikey")}</label><div class="kf"><input id="k_${p}" type="password" value="${esc(P.key||"")}" placeholder="${t("key_ph")}" onchange="ui_pkey('${p}',this.value)"><button class="btn sec sm" style="height:46px" onclick="ui_kshow('${p}')">${ic("eye",16)}</button></div>
-</div>`}).join("")}
-<div class="note">${ic("key")}<span>${t("key_hint")}</span></div>
-<div class="note">${ic("refresh")}<span>${t("fb_hint")}</span></div>
-<div class="toolbar" style="margin-top:14px"><button class="btn sm" onclick="ui_test()">${ic("check",16)} ${t("test")}</button></div></div>
-<div class="card"><div class="cardh">${ic("file",18)} ${t("hd_t")}</div><label class="mu" style="display:block;margin:8px 0 4px">${t("hd_aca")}</label><input value="${esc(HD.aca)}" oninput="ui_hd('aca',this.value)"><label class="mu" style="display:block;margin:8px 0 4px">${t("hd_dir")}</label><input value="${esc(HD.dir)}" oninput="ui_hd('dir',this.value)"><label class="mu" style="display:block;margin:8px 0 4px">${t("hd_etab")}</label><input value="${esc(HD.etab)}" oninput="ui_hd('etab',this.value)"><label class="mu" style="display:block;margin:8px 0 4px">${t("hd_an")}</label><input value="${esc(HD.an)}" oninput="ui_hd('an',this.value)"><p class="mu" style="margin-bottom:0">${t("prof_d")}</p></div>
-<div class="card"><div class="cardh">${ic("file",18)} ${t("prof_t")}</div><input id="s_prof" value="${esc(PROF)}" oninput="ui_prof(this.value)"><p class="mu" style="margin-bottom:0">${t("prof_d")}</p></div>
-<div class="card"><div class="cardh">${ic("sliders",18)} ${t("theme")} / ${t("language")}</div>
-<label>${t("theme")}</label><div class="seg"><button class="${TH=="light"?"on":""}" onclick="ui_theme('light')">${ic("sun",16)} ${t("light")}</button><button class="${TH=="dark"?"on":""}" onclick="ui_theme('dark')">${ic("moon",16)} ${t("dark")}</button></div>
-<label>${t("language")}</label><div class="seg"><button class="${L8=="fr"?"on":""}" onclick="ui_lang('fr')">Français</button><button class="${L8=="ar"?"on":""}" onclick="ui_lang('ar')">العربية</button></div></div>
-<div class="card"><div class="cardh">${ic("save",18)} ${t("backup")}</div><p class="mu" style="margin-top:0">${t("backup_d")}</p>
-<div class="toolbar"><button class="btn sec sm" onclick="ui_export()">${ic("download",16)} ${t("export")}</button><button class="btn sec sm" onclick="el('f_imp').click()">${ic("upload",16)} ${t("import")}</button><input type="file" id="f_imp" accept=".json,application/json" style="display:none" onchange="ui_import(this)"></div></div>
-<div class="card"><div class="cardh">${ic("alert",18)} ${t("danger")}</div><button class="btn danger sm" onclick="ui_clear()">${ic("trash",16)} ${t("clear_all")}</button></div>`}
-function ui_hd(k,v){HD[k]=v;store.set("hd",HD)}
-function ui_prof(v){PROF=v;store.set("prof",v)}
-function ui_ptoggle(p){cfg.provs[p].on=cfg.provs[p].on?0:1;store.set("cfg",cfg);render()}
-function ui_pmove(i,d){const o=cfg.order,j=i+d;if(j<0||j>=o.length)return;const x=o[i];o[i]=o[j];o[j]=x;store.set("cfg",cfg);render()}
-function ui_pkey(p,v){cfg.provs[p].key=v.trim();store.set("cfg",cfg)}
-function ui_pmodel(p,v){cfg.provs[p].model=v.trim();store.set("cfg",cfg)}
-function ui_kshow(p){const i=el("k_"+p);i.type=i.type=="password"?"text":"password"}
-async function ui_test(){const order=(cfg.order||[]).filter(p=>cfg.provs[p].on);if(!order.length)return toast(t("need_key"));toast(t("testing"));
-const res=[];for(const p of order){const pc=cfg.provs[p];if(!pc.key){res.push(PROVS[p].label+" : "+t("no_key_s"));continue}
-try{await callOne(p,pc,SYS,"Réponds uniquement par : OK");res.push(PROVS[p].label+" \u2713")}catch(e){res.push(PROVS[p].label+" \u2717 "+(e&&e.message||e))}}
-toast(res.join(" \u00b7 "))}
-function ui_export(){const blob=new Blob([JSON.stringify({app:"EduGen AI",version:6,exported:new Date().toISOString(),docs:DB},null,1)],{type:"application/json"});dl(blob,"edugen-sauvegarde.json")}
-function ui_import(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
-r.onload=()=>{try{const j=JSON.parse(r.result);const arr=Array.isArray(j)?j:j.docs;
-if(!arr||!arr.every(d=>d&&d.id&&d.kind&&typeof d.md=="string"))throw 0;
-DB=arr;store.set("docs",DB);toast(t("imported"));ui_go("lib")}catch(e){toast(t("import_err"))}};
-r.readAsText(f);inp.value=""}
-function ui_clear(){ui_ask(t("confirm_clear"),()=>{DB=[];store.set("docs",DB);toast(t("cleared"));render()})}
-/* --- resources --- */
-function pgRes(){const rows=Object.keys(LESSONS).map(lv=>{const g=LESSONS[lv];const n=Object.values(g).reduce((a,v)=>a+(v[0]?v[0].length:0),0);return `<div class="sec"><span>${LV(lv)}</span><span class="badge">${n}</span></div>`}).join("");
-return `<h1>${t("res_t")}</h1>
-<div class="note w">${ic("alert")}<span>${t("res_warn")}</span></div>
-<div class="card" style="margin-top:16px"><div class="cardh">${ic("link",18)} adrarphysic.fr</div><p class="mu" style="margin-top:0">${t("res_honest")}</p></div>
-<div class="card"><div class="cardh">${ic("link",18)} pc1.ma</div><p class="mu" style="margin-top:0">${t("res_pc1")}</p></div>
-<div class="card"><div class="cardh">${ic("list",18)} ${t("res_lists")}</div>${rows}</div>`}
-/* --- downloads (browser + native) --- */
-async function dl(blob,name){
-if(NAT()){try{const F=Capacitor.Plugins.Filesystem,S=Capacitor.Plugins.Share;
-const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(blob)});
-try{await F.requestPermissions()}catch(e){}
-let dir="DOCUMENTS",p="EduGen AI/"+name;
-try{await F.writeFile({path:p,data:b64,directory:dir,recursive:true})}
-catch(e){dir="CACHE";p=name;await F.writeFile({path:p,data:b64,directory:dir,recursive:true})}
-const u=await F.getUri({path:p,directory:dir});
-await S.share({title:name,url:u.uri});toast(t("saved"))}catch(e){toast(t("save_err")+" : "+(e&&e.message||e))}return}
-const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-function needJs(src,g){return new Promise((res,rej)=>{if(window[g])return res();const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error(src));document.head.appendChild(s)})}
-async function ui_pdf(id,tmp,frame){const d=tmp||DB.find(x=>x.id==id);if(!d)return;
-if(!NAT()){window.print();return}
-toast("PDF…");let host=null;
-if(d.kind=="mindmap"||d.kind=="schema"){
-try{await needJs("jspdf.umd.min.js","jspdf");await needJs("html2canvas.min.js","html2canvas");
-const src=el("paper");host=document.createElement("div");host.style.cssText="position:absolute;left:-10000px;top:0;width:1200px;background:#fff";
-const cl=src.cloneNode(true);cl.removeAttribute("id");cl.style.cssText="width:1200px;padding:0;border:0;box-shadow:none;border-radius:0;margin:0;background:#fff";
-const mt=cl.querySelector(".meta");if(mt)mt.style.display="none";const fn2=cl.querySelector(".fine");if(fn2)fn2.style.display="none";
-host.appendChild(cl);document.body.appendChild(host);
-const cv=await html2canvas(cl,{scale:2,backgroundColor:"#ffffff",width:1200,windowWidth:1200});
-const pdf=new (window.jspdf.jsPDF)("l","mm","a4");
-const M=8,AW=297-2*M,AH=210-2*M;let iw=AW,ih=cv.height/cv.width*AW;if(ih>AH){ih=AH;iw=cv.width/cv.height*AH}
-pdf.addImage(cv.toDataURL("image/png"),"PNG",(297-iw)/2,(210-ih)/2,iw,ih);
-await dl(pdf.output("blob"),fname(d)+".pdf")}catch(e){toast("PDF : "+(e&&e.message||e))}
-finally{if(host)host.remove()}
-return}
-try{await needJs("jspdf.umd.min.js","jspdf");await needJs("html2canvas.min.js","html2canvas");
-host=document.createElement("div");host.style.cssText="position:absolute;left:-10000px;top:0;width:680px;background:#fff";
-let cl;
-if(tmp){cl=document.createElement("div");cl.className="paper pk-"+d.kind;if(d.dl=="ar")cl.dir="rtl";cl.innerHTML=docHtml(d)}
-else{const src=el("paper");cl=src.cloneNode(true);if(frame)cl.style.border="0"}
-cl.removeAttribute("id");cl.style.cssText="width:680px;padding:0;border:0;box-shadow:none;border-radius:0;margin:0;background:#fff";
-cl.querySelectorAll("table").forEach(x=>{x.style.display="table";x.style.width="100%"});host.appendChild(cl);document.body.appendChild(host);
-const SC=2,cv=await html2canvas(cl,{scale:SC,backgroundColor:"#ffffff",width:680,windowWidth:680});
-const H=cl.getBoundingClientRect().height,top0=cl.getBoundingClientRect().top;
-const tops=[];cl.querySelectorAll("h1,h2,h3,h4,p,li,tr,svg,.mthd").forEach(e=>{tops.push(e.getBoundingClientRect().top-top0)});
-const heads=[];cl.querySelectorAll("h1,h2,h3,h4").forEach(e=>heads.push(e.getBoundingClientRect().bottom-top0));
-const r1=[];cl.querySelectorAll("tr").forEach(e=>{if(e.rowIndex==1)r1.push(e.getBoundingClientRect().top-top0)});
-const cand=tops.filter(t=>t>8&&!heads.some(b=>t-b>-2&&t-b<26)&&!r1.some(x=>Math.abs(x-t)<2)).sort((a,b)=>a-b);
-const lines=[];{const wk=document.createTreeWalker(cl,NodeFilter.SHOW_TEXT);let n;while(n=wk.nextNode()){if(!n.nodeValue.trim())continue;const rg=document.createRange();rg.selectNodeContents(n);for(const r of rg.getClientRects()){if(r.height>1){const q=r.height*0.3;lines.push([r.top-top0+q,r.bottom-top0-q,r.top-top0])}}}}
-cl.querySelectorAll("tr,svg,img,.mthd").forEach(e=>{const r=e.getBoundingClientRect();lines.push([r.top-top0,r.bottom-top0])});
-const fixEnd=(e,pos)=>{for(let k=0;k<400;k++){let m=null;for(const L of lines){if(L[0]<e-0.5&&L[1]>e+0.5&&L[0]>pos+4){const T=L[2]!==undefined?L[2]:L[0];if(m===null||T<m)m=T}}if(m===null)break;e=m}
-const hb=heads.filter(b=>b<=e+1&&e-b<30&&b>pos+20);if(hb.length){const hs=[];cl.querySelectorAll("h1,h2,h3,h4").forEach(x=>{const r=x.getBoundingClientRect();if(Math.abs(r.bottom-top0-hb[hb.length-1])<1)hs.push(r.top-top0)});if(hs.length&&hs[0]>pos+20)e=hs[0]}
-return e};
-const jsPDF=window.jspdf.jsPDF,pdf=new jsPDF("p","mm","a4");
-const MX=15,MY=15,CW=180,CH=267,pxPerMm=680/CW,pageCss=CH*pxPerMm;
-const pages=[];let pos=0;
-while(pos<H-1){const lim=pos+pageCss;let end=lim;
-if(H<=lim)end=H;else{const ok=cand.filter(t=>t>pos+pageCss*0.45&&t<=lim);if(ok.length)end=ok[ok.length-1]}
-if(end<H-1){const e2=fixEnd(end,pos);if(e2>pos+pageCss*0.3)end=e2}
-pages.push([pos,end]);pos=end}
-const RY=cv.height/H;
-pages.forEach((p,n)=>{const y0=Math.round(p[0]*RY),hh=Math.max(1,Math.min(cv.height-y0,Math.round((p[1]-p[0])*RY)));
-const c=document.createElement("canvas");c.width=cv.width;c.height=hh;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,hh);g.drawImage(cv,0,y0,cv.width,hh,0,0,cv.width,hh);
-if(n)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",MX,MY,CW,hh/RY/pxPerMm);
-if(frame){pdf.setDrawColor(11,31,58);pdf.setLineWidth(1.1);pdf.rect(8,8,194,281)}
-pdf.setFontSize(8);pdf.setTextColor(120);pdf.text((n+1)+" / "+pages.length,105,290,{align:"center"})});
-await dl(pdf.output("blob"),fname(d)+".pdf")}catch(e){toast("PDF : "+(e&&e.message||e))}
-finally{if(host)host.remove()}}
-function ui_docx(id){const d=DB.find(x=>x.id==id);if(!d)return;dl(docxBlob(d.title,withHdr(d),d.dl,d.kind),fname(d)+".docx")}
-function ui_serie_dl(id,part,fx){const d=DB.find(x=>x.id==id);if(!d)return;const sp=serieParts(d),ar=d.dl=="ar";
-const md=part=="co"?"# "+DN("serie",d.dl)+" : "+d.title+" — "+(ar?"التصحيح":"Corrigé")+"\n"+sp.co:sp.ex;
-const dd={...d,md,title:part=="co"?d.title+" - "+(ar?"التصحيح":"Corrigé"):d.title};
-if(fx=="pdf")ui_pdf(null,dd,true);else dl(docxBlob(dd.title,withHdr(dd),dd.dl,dd.kind),fname(dd)+".docx")}
-function ui_svgdl(id){const d=DB.find(x=>x.id==id);if(!d)return;let svg=d.md;if(d.kind=="mindmap"){const j=parseJson(d.md);svg=j?mindSvg(j):d.md}dl(new Blob([svg],{type:"image/svg+xml"}),fname(d)+".svg")}
-/* --- examens --- */
-function linkRow(x,b){return `<a class="sec" style="text-decoration:none;color:inherit" href="${x.u}" target="_blank" rel="noopener"><span style="flex:1"><b>${esc(x.l)}</b><br><span class="mu" style="font-size:12px">${esc(x.n)}</span></span><span class="badge" ${b?`style="background:#fde8e8;color:#b91c1c"`:""}>${b?t("exam_com_b"):t("exam_off_b")}</span></a>`}
-function pgExam(){return `<h1>${t("nav_exam")}</h1>
-<div class="note w">${ic("alert")}<span>${t("exam_warn")}</span></div>
-<div class="card" style="margin-top:16px"><div class="cardh">${ic("check",18)} ${t("exam_nat")}</div><p class="mu" style="margin-top:0">${t("exam_nat_d")}</p>
-${EXAM.nat_off.map(x=>linkRow(x,0)).join("")}${EXAM.nat_com.map(x=>linkRow(x,1)).join("")}</div>
-<div class="card"><div class="cardh">${ic("check",18)} ${t("exam_reg")}</div><p class="mu" style="margin-top:0">${t("exam_reg_d")}</p>
-${EXAM.reg.map(x=>linkRow(x,1)).join("")}</div>
-<div class="card"><div class="cardh">${ic("sparkles",18)} ${t("exam_mock")}</div><p class="mu" style="margin-top:0">${t("exam_mock_d")}</p>
-<div class="toolbar"><button class="btn sm" onclick="ui_quick('eval')">${ic("sparkles",16)} ${t("exam_mock")}</button></div></div>`}
-/* --- memos --- */
-function pgMemo(){return `<h1>${t("nav_memo")}</h1>
-<div class="note w">${ic("alert")}<span>${t("memo_d")}</span></div>
-<div class="card" style="margin-top:16px"><div class="cardh">${ic("file",18)} ${t("nav_memo")}</div>
-${EXAM.memos.map(x=>linkRow(x,0)).join("")}</div>`}
-/* --- cahier de textes --- */
-let CH=store.get("cahier",[]),HOLS=store.get("hols",[]),TT=store.get("ttable",{}),CFL="",CEDIT=null;
-const dIdx=ds=>{const d=new Date(ds+"T12:00:00");return(d.getDay()+6)%7};
-const isoD=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const weekMon=ds=>{const d=new Date(ds+"T12:00:00");d.setDate(d.getDate()-dIdx(ds));return d};
-const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-const fmtD=ds=>ds.split("-").reverse().join("/");
-const DAYS=()=>t("cah_days").split(",");
-function holFor(ws,we){return HOLS.filter(h=>h.from<=we&&h.to>=ws)}
-function cahMd(lv){const days=DAYS();let md="# "+t("nav_cahier")+" — "+LV(lv)+"\n\n";
-md+="## "+t("cah_tt")+"\n\n| "+t("cah_day")+" | "+t("cah_hours")+" |\n|---|---|\n";
-const tt=TT[lv]||{};
-for(let i=0;i<6;i++)md+="| "+days[i]+" | "+(tt[i]||"")+" |\n";
-md+="\n";
-const list=CH.filter(x=>x.level==lv).sort((a,b)=>a.date<b.date?-1:1);
-const wk={};list.forEach(x=>{const k=isoD(weekMon(x.date));(wk[k]=wk[k]||[]).push(x)});
-Object.keys(wk).sort().forEach(k=>{const we=isoD(addD(new Date(k+"T12:00:00"),5));
-md+="## "+t("cah_week")+" "+fmtD(k)+"\n\n";
-holFor(k,we).forEach(h=>{md+="**"+t("hol_b")+" : "+h.label+"** ("+fmtD(h.from)+" → "+fmtD(h.to)+")\n\n"});
-md+="| "+t("cah_day")+" | "+t("cah_seance")+" | "+t("cah_title")+" | "+t("cah_note")+" |\n|---|---|---|---|\n";
-for(let i=0;i<6;i++){const des=wk[k].filter(e=>dIdx(e.date)==i);
-if(!des.length){md+="| "+days[i]+" |  |  |  |\n";continue}
-des.forEach(e=>{md+="| "+days[i]+" "+fmtD(e.date).slice(0,5)+" | "+(e.dev?"**"+t("dev_b")+"** ":"")+(e.seance||"")+" | "+e.title+" | "+(e.note||"")+" |\n"})}
-md+="\n"});
-return md}
-const cahTmp=lv=>({id:"cahier",kind:"fiche",dl:L8,title:t("nav_cahier")+" — "+LV(lv),md:cahMd(lv),ts:Date.now()});
-function pgCahier(){const levs=Object.keys(LEVELS),days=DAYS();
-let h=`<h1>${t("nav_cahier")}</h1>
-<div class="card"><div class="cardh">${ic(CEDIT?"pencil":"list",18)} ${CEDIT?t("cah_edit"):t("cah_form")}</div>
-<label>${t("cah_level")}</label><select id="ch_level">${levs.map(l=>`<option value="${esc(l)}" ${l==(CEDIT?CEDIT.level:(CFL||levs[0]))?"selected":""}>${esc(LV(l))}</option>`).join("")}</select>
-<label>${t("cah_date")}</label><input id="ch_date" type="date" value="${CEDIT?CEDIT.date:new Date().toISOString().slice(0,10)}">
-<label>${t("cah_seance")}</label><input id="ch_seance" value="${CEDIT?esc(CEDIT.seance||""):""}" placeholder="${t("cah_seance_ph")}">
-<label>${t("cah_title")}</label><input id="ch_title" value="${CEDIT?esc(CEDIT.title||""):""}">
-<label>${t("cah_note")}</label><input id="ch_note" value="${CEDIT?esc(CEDIT.note||""):""}">
-<label style="display:flex;align-items:center;gap:8px"><input id="ch_dev" type="checkbox" style="width:auto" ${CEDIT&&CEDIT.dev?"checked":""}> ${t("cah_dev")}</label>
-<div class="toolbar" style="margin-top:12px"><button class="btn sm" onclick="ui_cah_save()">${ic("save",16)} ${CEDIT?t("cah_upd"):t("cah_add")}</button>
-${CEDIT?`<button class="btn sec sm" onclick="ui_cah_cancel()">${t("cancel")}</button>`:""}</div></div>
-<div class="card"><div class="cardh">${ic("sun",18)} ${t("cah_hols")}</div><p class="mu" style="margin-top:0">${t("cah_hols_d")}</p>
-<label>${t("cah_hol_ph")}</label><input id="h_label">
-<div style="display:flex;gap:8px"><div style="flex:1"><label>${t("cah_date")} 1</label><input id="h_from" type="date"></div><div style="flex:1"><label>${t("cah_date")} 2</label><input id="h_to" type="date"></div></div>
-<div class="toolbar" style="margin-top:10px"><button class="btn sec sm" onclick="ui_hol_add()">${ic("save",16)} ${t("cah_hol_add")}</button></div>
-${HOLS.length?HOLS.map(x=>`<div class="sec"><span>${esc(x.label)} <span class="mu">${fmtD(x.from)} → ${fmtD(x.to)}</span></span><button class="iconbtn" onclick="ui_hol_del('${x.id}')">${ic("trash",16)}</button></div>`).join(""):`<p class="mu">${t("cah_hol_none")}</p>`}</div>
-<div class="chips" style="margin:4px 0 14px">${levs.map(l=>`<button class="chip ${CFL==l?"on":""}" onclick="ui_cfl('${l.replace(/'/g,"")}')">${esc(LV(l))}</button>`).join("")}</div>`;
-if(!CFL)return h+`<div class="note">${ic("list")}<span>${t("cah_pick")}</span></div>`;
-const tt=TT[CFL]||{};
-h+=`<div class="card"><div class="cardh">${ic("sliders",18)} ${t("cah_tt")} — ${esc(LV(CFL))}</div><p class="mu" style="margin-top:0">${t("cah_tt_d")}</p>
-${days.map((dn,i)=>`<div class="sec"><span style="min-width:90px">${dn}</span><input style="flex:1" value="${esc(tt[i]||"")}" placeholder="${t("cah_seance_ph")}" onchange="ui_tt(${i},this.value)"></div>`).join("")}</div>
-<div class="toolbar noprint" style="margin-bottom:14px"><button class="btn sm" onclick="ui_cahier_pdf()">${ic("printer",16)} PDF</button><button class="btn sec sm" onclick="ui_cahier_docx()">${ic("download",16)} Word</button><span class="mu" style="align-self:center">${t("cah_export")}</span></div>`;
-const list=CH.filter(x=>x.level==CFL);
-if(!list.length)return h+`<div class="note">${ic("list")}<span>${t("cah_empty")}</span></div>`;
-const wk={};list.forEach(x=>{const k=isoD(weekMon(x.date));(wk[k]=wk[k]||[]).push(x)});
-Object.keys(wk).sort().reverse().forEach(k=>{const we=isoD(addD(new Date(k+"T12:00:00"),5)),hols=holFor(k,we);
-h+=`<div class="card"><div class="cardh">${ic("list",18)} ${t("cah_week")} ${fmtD(k)} – ${fmtD(we)}</div>`;
-hols.forEach(x=>{h+=`<span class="badge" style="background:#fef3c7;color:#92400e">${t("hol_b")} : ${esc(x.label)}</span> `});
-for(let i=0;i<6;i++){const des=wk[k].filter(e=>dIdx(e.date)==i).sort((a,b)=>(a.seance||"")<(b.seance||"")?-1:1),hrs=tt[i]||"";
-h+=`<div class="sec" style="align-items:flex-start"><span style="min-width:86px"><b>${days[i]}</b>${hrs?`<br><span class="mu" style="font-size:12px">${esc(hrs)}</span>`:""}</span><span style="flex:1">${des.length?des.map(e=>`<div style="padding:2px 0">${e.dev?`<span class="badge" style="background:#fde8e8;color:#b91c1c">${t("dev_b")}</span> `:""}<b>${esc(e.title)}</b>${e.seance?` <span class="mu">${esc(e.seance)}</span>`:""}${e.note?`<br><span class="mu" style="font-size:12px">${esc(e.note)}</span>`:""} <button class="iconbtn" style="width:28px;height:28px" onclick="ui_cah_edit('${e.id}')">${ic("pencil",13)}</button><button class="iconbtn" style="width:28px;height:28px" onclick="ui_cah_del('${e.id}')">${ic("trash",13)}</button></div>`).join(""):"<span class='mu'>—</span>"}</span></div>`}
-h+=`</div>`});
-return h}
-function ui_cfl(l){CFL=l;render()}
-function ui_tt(i,v){TT[CFL]=TT[CFL]||{};TT[CFL][i]=v.trim();store.set("ttable",TT)}
-function ui_cah_save(){const level=el("ch_level").value,date=el("ch_date").value,seance=el("ch_seance").value.trim(),title=el("ch_title").value.trim(),note=el("ch_note").value.trim(),dev=el("ch_dev").checked?1:0;
-if(!date||!title)return toast(t("need_ct"));
-if(CEDIT){Object.assign(CH.find(x=>x.id==CEDIT.id)||{},{level,date,seance,title,note,dev});CEDIT=null}
-else CH.push({id:"c"+Date.now().toString(36),level,date,seance,title,note,dev,ts:Date.now()});
-store.set("cahier",CH);toast(t("saved"));render()}
-function ui_cah_edit(id){CEDIT=CH.find(x=>x.id==id)||null;render();setTimeout(()=>{window.scrollTo({top:0,behavior:"smooth"})},60)}
-function ui_cah_cancel(){CEDIT=null;render()}
-function ui_cah_del(id){ui_ask(t("confirm_del"),()=>{CH=CH.filter(x=>x.id!=id);store.set("cahier",CH);if(CEDIT&&CEDIT.id==id)CEDIT=null;toast(t("del_ok"));render()})}
-function ui_hol_add(){const label=el("h_label").value.trim(),from=el("h_from").value,to=el("h_to").value;
-if(!label||!from||!to)return toast(t("need_ct"));
-HOLS.push({id:"h"+Date.now().toString(36),label,from:from<to?from:to,to:from<to?to:from});store.set("hols",HOLS);toast(t("saved"));render()}
-function ui_hol_del(id){HOLS=HOLS.filter(x=>x.id!=id);store.set("hols",HOLS);render()}
-function ui_cahier_pdf(){ui_pdf(null,cahTmp(CFL))}
-function ui_cahier_docx(){const d=cahTmp(CFL);dl(docxBlob(d.title,withHdr(d),d.dl,d.kind),fname(d)+".docx")}
-/* --- init --- */
-applyEnv();render();
+function showAuthTab(tab){
+  $("loginForm").classList.toggle("hidden", tab !== "login");
+  $("registerForm").classList.toggle("hidden", tab !== "register");
+  $("loginTab").classList.toggle("active", tab === "login");
+  $("registerTab").classList.toggle("active", tab === "register");
+  $("authMsg").innerHTML = "";
+}
+function showMsg(text, type){ $("authMsg").innerHTML = msg(text, type); }
+const isAdminEmail = e => String(e || "").trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
+
+async function register(){
+  const first = $("regFirst").value.trim(), last = $("regLast").value.trim();
+  const email = $("regEmail").value.trim(), pass = $("regPassword").value;
+  if(!first || !last || !email || pass.length < 6) return showMsg("Remplissez tous les champs (mot de passe: 6 caractères minimum).", "error");
+  registrationInProgress = true;
+  try{
+    const cred = await auth.createUserWithEmailAndPassword(email, pass);
+    // Le compte admin n'écrit rien ici: les règles exigent un email vérifié. Son profil est créé à la première connexion.
+    if(!isAdminEmail(cred.user.email)){
+      await db.collection("users").doc(cred.user.uid).set({
+        firstName: first, lastName: last, email: cred.user.email,
+        role: "student", approved: false, verified: false, groupIds: [], createdAt: TS()
+      });
+    }
+    try{ await cred.user.sendEmailVerification(); }catch(e){ console.warn("verification mail", e); }
+    await auth.signOut();
+    registrationInProgress = false;
+    showAuthTab("login");
+    showMsg("Compte créé. Vérifiez votre email puis connectez-vous. Un élève reste en attente d'approbation.", "success");
+  }catch(e){
+    registrationInProgress = false;
+    showMsg(firebaseError(e), "error");
+  }
+}
+async function login(){
+  const email = $("loginEmail").value.trim(), pass = $("loginPassword").value;
+  if(!email || !pass) return showMsg("Entrez email et mot de passe.", "error");
+  try{ await auth.signInWithEmailAndPassword(email, pass); }
+  catch(e){ showMsg(firebaseError(e), "error"); }
+}
+async function resetPassword(){
+  const email = $("loginEmail").value.trim();
+  if(!email) return showMsg("Entrez votre email d'abord.", "error");
+  try{ await auth.sendPasswordResetEmail(email); showMsg("Email de réinitialisation envoyé.", "success"); }
+  catch(e){ showMsg(firebaseError(e), "error"); }
+}
+async function resendVerification(){
+  const email = $("loginEmail").value.trim(), pass = $("loginPassword").value;
+  if(!email || !pass) return showMsg("Entrez email et mot de passe, puis réessayez.", "error");
+  registrationInProgress = true;
+  try{
+    const cred = await auth.signInWithEmailAndPassword(email, pass);
+    await cred.user.sendEmailVerification();
+    await auth.signOut();
+    showMsg("Email de vérification renvoyé.", "success");
+  }catch(e){ showMsg(firebaseError(e), "error"); }
+  registrationInProgress = false;
+}
+async function logout(){ await auth.signOut(); }
+
+auth.onAuthStateChanged(async u => {
+  if(registrationInProgress) return;
+  currentUser = u; profile = null;
+  if(!u){
+    $("appView").classList.add("hidden"); $("authView").classList.remove("hidden");
+    return;
+  }
+  try{
+    if(!u.emailVerified){
+      await auth.signOut();
+      return showMsg("Vérifiez votre email avant de vous connecter (utilisez « Renvoyer l'email » si besoin).", "error");
+    }
+    if(isAdminEmail(u.email)){
+      // Crée ou met à jour le profil professeur (autorisé par les règles seulement si email vérifié).
+      await db.collection("users").doc(u.uid).set({
+        firstName: "Samir", lastName: "Prof", email: u.email,
+        role: "teacher", approved: true, verified: true, updatedAt: TS()
+      }, {merge: true});
+      profile = {id: u.uid, firstName: "Samir", lastName: "Prof", email: u.email, role: "teacher", approved: true, groupIds: []};
+    }else{
+      const snap = await db.collection("users").doc(u.uid).get();
+      if(!snap.exists){ await auth.signOut(); return showMsg("Profil introuvable. Recréez le compte ou contactez le professeur.", "error"); }
+      profile = {id: u.uid, ...snap.data()};
+      if(profile.role === "student" && !profile.approved){
+        await auth.signOut();
+        return showMsg("Votre compte est en attente d'approbation par le professeur.", "error");
+      }
+      if(!profile.verified){ // marque l'email comme vérifié (champ protégé: seul le prof peut le changer, donc on ne l'écrit pas)
+        profile.verified = true;
+      }
+    }
+    $("authView").classList.add("hidden"); $("appView").classList.remove("hidden");
+    await startApp();
+  }catch(e){
+    console.error(e);
+    showMsg(firebaseError(e), "error");
+  }
+});
+
+</script>
+<script>
+/* ===== js/contents.js ===== */
+/* FICHIER 5 — Contenus (cours, exercices, vidéos, examens), j'aime, commentaires, favoris, progression. */
+let allContents = [];
+const accessible = c => {
+  if(profile.role === "teacher") return true;
+  if(c.accessType === "public") return true;
+  if(c.accessType === "approved") return !!profile.approved;
+  if(c.accessType === "group") return (c.allowedGroups || []).some(g => (profile.groupIds || []).includes(g));
+  if(c.accessType === "users") return (c.allowedUsers || []).includes(profile.id);
+  return false;
+};
+
+// IMPORTANT: les règles Firestore ne filtrent pas. Une requête qui pourrait renvoyer un document
+// interdit est refusée en entier. Un élève fait donc une requête par type d'accès, comme les règles.
+async function loadContents(){
+  const col = db.collection("contents");
+  let docs = [];
+  if(profile.role === "teacher"){
+    docs = (await col.get()).docs;
+  }else{
+    const queries = [col.where("accessType", "in", ["public", "approved"]).get()];
+    (profile.groupIds || []).slice(0, 10).forEach(g =>
+      queries.push(col.where("accessType", "==", "group").where("allowedGroups", "array-contains", g).get()));
+    queries.push(col.where("accessType", "==", "users").where("allowedUsers", "array-contains", profile.id).get());
+    const results = await Promise.allSettled(queries);
+    results.forEach((r, i) => {
+      if(r.status === "fulfilled") docs = docs.concat(r.value.docs);
+      else console.warn("Requête contenus refusée/échouée (#" + i + ")", r.reason);
+    });
+  }
+  const seen = new Set();
+  allContents = docs.map(d => ({id: d.id, ...d.data()})).filter(c => !seen.has(c.id) && seen.add(c.id));
+  allContents.sort((a, b) => ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0));
+}
+
+function contentCard(c){
+  const lock = !accessible(c);
+  return '<div class="card"><h3>' + (lock ? "🔒 " : "") + esc(c.title) + '</h3>' +
+    '<p><span class="badge">' + esc(c.level || "") + '</span><span class="badge">' + esc(c.subject || "") + '</span>' +
+    '<span class="badge ' + diffBadge(c.difficulty) + '">' + esc(c.difficulty || "") + '</span></p>' +
+    (c.chapter ? '<p>' + esc(c.chapter) + '</p>' : '') +
+    '<div class="actions"><button class="btn primary" onclick="openContent(\'' + esc(c.id) + '\')">Ouvrir</button></div></div>';
+}
+
+function renderTypeView(view, type, title){
+  const items = allContents.filter(c => c.type === type);
+  $(view).innerHTML = '<div class="section-title"><h2>' + esc(title) + '</h2></div>' +
+    '<div class="toolbar"><input class="search" id="' + view + 'Search" placeholder="🔍 Rechercher..." oninput="filterView(\'' + view + '\',\'' + type + '\')">' +
+    '<select id="' + view + 'Subject" onchange="filterView(\'' + view + '\',\'' + type + '\')"><option value="">Matière</option><option>Physique</option><option>Chimie</option></select></div>' +
+    '<div class="grid" id="' + view + 'Grid">' + (items.length ? items.map(contentCard).join("") : '<div class="empty">Aucun contenu.</div>') + '</div>';
+}
+function filterView(view, type){
+  const q = ($(view + "Search").value || "").toLowerCase(), s = $(view + "Subject").value;
+  const data = allContents.filter(c => c.type === type && (!s || c.subject === s) &&
+    (c.title + " " + (c.description || "") + " " + (c.chapter || "")).toLowerCase().includes(q));
+  $(view + "Grid").innerHTML = data.length ? data.map(contentCard).join("") : '<div class="empty">Aucun résultat.</div>';
+}
+
+async function openContent(id){
+  const c = allContents.find(x => x.id === id); if(!c) return;
+  if(!accessible(c)){
+    return openModal('<div class="lockbox"><div style="font-size:40px">🔒</div><h2>Contenu verrouillé</h2><p>Accès : ' + esc(lockLabel(c)) + '</p></div>');
+  }
+  let likes = 0, liked = false, fav = false;
+  try{
+    const ls = await db.collection("contents").doc(id).collection("likes").get();
+    likes = ls.size; liked = ls.docs.some(d => d.id === profile.id);
+  }catch(e){ console.warn("likes", e); }
+  try{ fav = (await db.collection("users").doc(profile.id).collection("favorites").doc(id).get()).exists; }catch(e){}
+  const drive = safeUrl(c.driveUrl || c.fileUrl || c.pdfUrl || c.link);
+  const video = safeUrl(c.videoUrl);
+  let body = '<div class="modalhead"><h2>' + esc(c.title) + '</h2><button class="close" onclick="closeModal()">×</button></div>' +
+    '<p><span class="badge">' + esc(c.level || "") + '</span><span class="badge">' + esc(c.subject || "") + '</span></p>';
+  if(c.description) body += '<p>' + esc(c.description) + '</p>';
+  if(video) body += '<iframe class="video" src="' + esc(video) + '" allowfullscreen></iframe>';
+  if(drive) body += '<div class="card" style="margin-top:12px"><p>📁 <b>Document</b></p><div class="actions"><a class="btn primary" href="' + esc(drive) + '" target="_blank" rel="noopener">📂 Ouvrir le document</a></div></div>';
+  if(c.body) body += '<div class="content-body">' + esc(c.body) + '</div>';
+  body += '<div class="actions"><button class="btn light" onclick="toggleLike(\'' + esc(id) + '\')">' + (liked ? "❤️" : "🤍") + ' ' + likes + '</button>' +
+    '<button class="btn light" onclick="toggleFavorite(\'' + esc(id) + '\')">' + (fav ? "🔖 Retirer" : "🔖 Favori") + '</button>' +
+    '<button class="btn success" onclick="markDone(\'' + esc(id) + '\')">✅ Terminé</button></div><hr>' +
+    '<h3>💬 Commentaires</h3><div id="commentList"></div>' +
+    '<div class="field"><textarea id="commentInput" rows="2" maxlength="3000" placeholder="Votre commentaire"></textarea></div>' +
+    '<button class="btn primary" onclick="addComment(\'' + esc(id) + '\')">Envoyer</button>';
+  openModal(body);
+  renderComments(id);
+}
+
+async function renderComments(cid){
+  try{
+    const s = await db.collection("contents").doc(cid).collection("comments").get();
+    const docs = s.docs.sort((a, b) => ((b.data().createdAt && b.data().createdAt.seconds) || 0) - ((a.data().createdAt && a.data().createdAt.seconds) || 0)).slice(0, 50);
+    $("commentList").innerHTML = docs.length ? docs.map(d => {
+      const x = d.data();
+      return '<div class="comment"><b>' + esc(x.name || "Élève") + '</b><p>' + esc(x.text) + '</p>' +
+        (profile.role === "teacher" ? '<button class="btn danger" onclick="deleteComment(\'' + esc(cid) + '\',\'' + esc(d.id) + '\')">Supprimer</button>' : '') + '</div>';
+    }).join("") : '<p class="muted">Aucun commentaire.</p>';
+  }catch(e){ $("commentList").innerHTML = msg(firebaseError(e), "error"); }
+}
+async function addComment(cid){
+  const text = $("commentInput").value.trim(); if(!text) return;
+  try{
+    await db.collection("contents").doc(cid).collection("comments").add({
+      uid: profile.id, name: (profile.firstName || "") + " " + (profile.lastName || ""), text, createdAt: TS()
+    });
+    $("commentInput").value = ""; renderComments(cid);
+  }catch(e){ alert("❌ " + firebaseError(e)); }
+}
+async function deleteComment(cid, id){
+  if(!confirm("Supprimer ce commentaire ?")) return;
+  await db.collection("contents").doc(cid).collection("comments").doc(id).delete(); renderComments(cid);
+}
+// J'aime: un document likes/{uid}. Plus de compteur à mettre à jour (les règles interdisent aux élèves de modifier un contenu).
+async function toggleLike(cid){
+  const ref = db.collection("contents").doc(cid).collection("likes").doc(profile.id);
+  try{
+    if((await ref.get()).exists) await ref.delete(); else await ref.set({uid: profile.id, createdAt: TS()});
+    openContent(cid);
+  }catch(e){ alert("❌ " + firebaseError(e)); }
+}
+async function toggleFavorite(cid){
+  const ref = db.collection("users").doc(profile.id).collection("favorites").doc(cid);
+  try{
+    if((await ref.get()).exists) await ref.delete(); else await ref.set({contentId: cid, createdAt: TS()});
+    openContent(cid);
+  }catch(e){ alert("❌ " + firebaseError(e)); }
+}
+async function markDone(cid){
+  try{
+    await db.collection("users").doc(profile.id).collection("progress").doc(cid).set({completed: true, completedAt: TS()});
+    closeModal(); renderProgress();
+  }catch(e){ alert("❌ " + firebaseError(e)); }
+}
+async function renderProgress(){
+  let done = 0, favs = [];
+  try{ done = (await db.collection("users").doc(profile.id).collection("progress").get()).size; }catch(e){ console.warn(e); }
+  try{
+    const s = await db.collection("users").doc(profile.id).collection("favorites").get();
+    favs = s.docs.map(d => allContents.find(c => c.id === d.id)).filter(Boolean);
+  }catch(e){ console.warn(e); }
+  const total = allContents.length;
+  $("progress").innerHTML = '<div class="section-title"><h2>📊 Ma progression</h2></div><div class="statgrid">' +
+    '<div class="stat"><b>' + done + '</b><span class="muted">Contenus terminés</span></div>' +
+    '<div class="stat"><b>' + (total ? Math.round(done / total * 100) : 0) + '%</b><span class="muted">Progression globale</span></div></div>' +
+    '<div class="section-title"><h2>🔖 Favoris</h2></div><div class="grid">' +
+    (favs.length ? favs.map(contentCard).join("") : '<div class="empty">Aucun favori.</div>') + '</div>';
+}
+
+</script>
+<script>
+/* ===== js/pack.js ===== */
+/* FICHIER 6 — Pack: contenus en attente / approuvés, stockés dans Firestore (collection packContents).
+   (Avant: localStorage, donc invisible pour les élèves.) */
+let packItems = [];
+
+async function loadPack(){
+  const col = db.collection("packContents");
+  try{
+    const snap = profile.role === "teacher"
+      ? await col.get()
+      : await col.where("status", "==", "approved").where("accessType", "in", ["public", "approved"]).get();
+    packItems = snap.docs.map(d => ({id: d.id, ...d.data()}));
+  }catch(e){ console.warn("packContents", e); packItems = []; }
+  packItems.sort((a, b) => ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0));
+}
+const typeLabel = id => (CONTENT_TYPES.find(t => t.id === id) || {label: id}).label;
+const packName = id => (PACK_CATALOG.find(p => p.id === id) || {name: id}).name;
+
+function renderPacks(){
+  const approved = packItems.filter(x => x.status === "approved");
+  const byChapter = {};
+  approved.forEach(x => { const k = x.chapter || "Autres"; (byChapter[k] = byChapter[k] || []).push(x); });
+  const keys = Object.keys(byChapter);
+  $("packs").innerHTML = '<div class="hero"><h1>📦 Pack Prof Samir</h1><p>Contenus approuvés par le professeur.</p></div>' +
+    (profile.role === "teacher" ? packAdminHtml() : "") +
+    (keys.length ? keys.map(k => '<div class="section-title"><h2>' + esc(k) + '</h2></div><div class="grid">' +
+      byChapter[k].map(packCard).join("") + '</div>').join("") : '<div class="empty">Aucun contenu approuvé pour le moment.</div>');
+}
+function packCard(x){
+  const link = safeUrl(x.link);
+  return '<div class="pack-card"><h3>' + esc(x.title) + '</h3><div class="meta">' + esc(typeLabel(x.contentType)) + ' • ' + esc(x.subject || "") + '</div>' +
+    (x.description ? '<p>' + esc(x.description) + '</p>' : '') +
+    '<div class="pack-actions">' + (link ? '<a class="btn primary" href="' + esc(link) + '" target="_blank" rel="noopener">Ouvrir</a>' : '') +
+    (x.body ? '<button class="btn light" onclick="openPackBody(\'' + esc(x.id) + '\')">Lire</button>' : '') + '</div></div>';
+}
+function openPackBody(id){
+  const x = packItems.find(v => v.id === id); if(!x) return;
+  openModal('<div class="modalhead"><h2>' + esc(x.title) + '</h2><button class="close" onclick="closeModal()">×</button></div><div class="content-body">' + esc(x.body) + '</div>');
+}
+
+/* ---- Partie professeur ---- */
+function packAdminHtml(){
+  const packs = PACK_CATALOG.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join("");
+  const types = CONTENT_TYPES.map(t => '<option value="' + t.id + '">' + esc(t.label) + '</option>').join("");
+  const pending = packItems.filter(x => x.status !== "approved");
+  return '<div class="pack-workflow"><h3>➕ Ajouter au Pack</h3><div class="pack-grid">' +
+    '<label>Pack</label><select id="pa_pack">' + packs + '</select>' +
+    '<label>Matière</label><select id="pa_subject" onchange="packSubjectChanged()"><option>Physique</option><option>Chimie</option></select>' +
+    '<label>Chapitre</label><select id="pa_chapter">' + chapterOptions("Physique") + '</select>' +
+    '<label>Type</label><select id="pa_type">' + types + '</select>' +
+    '<label>Titre</label><input id="pa_title" maxlength="180">' +
+    '<label>Description</label><input id="pa_desc">' +
+    '<label>Lien (Drive, PDF, vidéo)</label><input id="pa_link" type="url" placeholder="https://...">' +
+    '<label><input id="pa_publish" type="checkbox" checked style="width:auto;min-height:0"> Publier directement</label>' +
+    '<button class="btn primary" onclick="packAdd()">Enregistrer</button></div></div>' +
+    '<div class="pack-workflow"><h3>🔐 Approbation (' + pending.length + ' en attente)</h3>' +
+    (packItems.length ? packItems.map(packAdminRow).join("") : '<p class="muted">Aucun contenu.</p>') + '</div>';
+}
+function chapterOptions(subject){
+  return CHAPTERS_2BAC_PC.filter(c => c[1] === subject).map(c => '<option value="' + esc(c[2]) + '">' + c[0] + ' — ' + esc(c[2]) + '</option>').join("");
+}
+function packSubjectChanged(){ $("pa_chapter").innerHTML = chapterOptions($("pa_subject").value); }
+function packAdminRow(x){
+  const st = x.status || "pending";
+  return '<div class="pack-card"><b>' + esc(x.title) + '</b> <span class="pack-status pack-' + esc(st) + '">' + esc(st) + '</span>' +
+    '<div class="meta">' + esc(packName(x.packId)) + ' • ' + esc(x.chapter || "") + ' • ' + esc(typeLabel(x.contentType)) + '</div>' +
+    '<div class="pack-actions"><button class="btn-approve" onclick="packSetStatus(\'' + esc(x.id) + '\',\'approved\')">Approuver</button>' +
+    '<button class="btn-reject" onclick="packSetStatus(\'' + esc(x.id) + '\',\'rejected\')">Refuser</button>' +
+    '<button class="btn-reject" onclick="packDelete(\'' + esc(x.id) + '\')">Supprimer</button></div></div>';
+}
+async function packAdd(){
+  const title = $("pa_title").value.trim();
+  if(!title) return alert("Le titre est obligatoire.");
+  const item = {
+    packId: $("pa_pack").value, subject: $("pa_subject").value, chapter: $("pa_chapter").value,
+    contentType: $("pa_type").value, title, description: $("pa_desc").value.trim(), link: $("pa_link").value.trim(),
+    status: $("pa_publish").checked ? "approved" : "pending",
+    accessType: "approved", allowedGroups: [], allowedUsers: [],
+    createdBy: currentUser.uid, createdAt: TS()
+  };
+  try{ await db.collection("packContents").add(item); await loadPack(); renderPacks(); }
+  catch(e){ alert("❌ " + firebaseError(e)); }
+}
+async function packSetStatus(id, status){
+  try{ await db.collection("packContents").doc(id).update({status, updatedAt: TS()}); await loadPack(); renderPacks(); }
+  catch(e){ alert("❌ " + firebaseError(e)); }
+}
+async function packDelete(id){
+  if(!confirm("Supprimer ce contenu du Pack ?")) return;
+  try{ await db.collection("packContents").doc(id).delete(); await loadPack(); renderPacks(); }
+  catch(e){ alert("❌ " + firebaseError(e)); }
+}
+
+/* ---- Import EduGen: colle le JSON exporté par EduGen. Tout arrive "pending" (à approuver). ----
+   Format attendu: {"source":"edugen","items":[{"subject":"Physique","chapter":"Dipôle RC","contentType":"exercice",
+   "title":"...","description":"...","body":"texte","link":"https://..."}]}  (aussi accepté: simple tableau) */
+function openEdugenImport(){
+  openModal('<div class="modalhead"><h2>📥 Import EduGen</h2><button class="close" onclick="closeModal()">×</button></div>' +
+    '<div class="notice">Colle le JSON exporté par EduGen. Les contenus arrivent « en attente »: tu les approuves ensuite dans l\'onglet Pack.</div>' +
+    '<div class="field"><textarea id="edugenJson" rows="10" placeholder="{&quot;items&quot;:[...]}"></textarea></div>' +
+    '<div id="edugenMsg"></div><button class="btn primary full" onclick="importEdugen()">Importer</button>');
+}
+async function importEdugen(){
+  const out = $("edugenMsg");
+  let data;
+  try{ data = JSON.parse($("edugenJson").value); }catch(e){ out.innerHTML = msg("JSON invalide.", "error"); return; }
+  const items = Array.isArray(data) ? data : (data && data.items);
+  if(!Array.isArray(items) || !items.length){ out.innerHTML = msg("Aucun élément dans 'items'.", "error"); return; }
+  const validChapters = CHAPTERS_2BAC_PC.map(c => slug(c[2]));
+  const types = CONTENT_TYPES.map(t => t.id);
+  const batch = db.batch(); let n = 0, warn = [];
+  items.slice(0, 400).forEach((it, i) => {
+    const title = String((it && it.title) || "").trim().slice(0, 180);
+    if(!title){ warn.push("#" + (i + 1) + " sans titre, ignoré"); return; }
+    const chapter = String(it.chapter || "").trim();
+    const found = CHAPTERS_2BAC_PC.find(c => slug(c[2]) === slug(chapter));
+    if(!found) warn.push("#" + (i + 1) + " chapitre inconnu: classé « Autres »");
+    const link = String(it.link || "").trim();
+    const ref = db.collection("packContents").doc();
+    batch.set(ref, {
+      packId: PACK_CATALOG.some(p => p.id === it.packId) ? it.packId : "pack-2bac-pc",
+      subject: found ? found[1] : (it.subject === "Chimie" ? "Chimie" : "Physique"),
+      chapter: found ? found[2] : "",
+      contentType: types.includes(it.contentType) ? it.contentType : "cours",
+      title, description: String(it.description || "").slice(0, 500), body: String(it.body || "").slice(0, 200000),
+      link: /^https?:\/\//i.test(link) ? link.slice(0, 2048) : "",
+      status: "pending", accessType: "approved", allowedGroups: [], allowedUsers: [],
+      source: "edugen", createdBy: currentUser.uid, createdAt: TS()
+    });
+    n++;
+  });
+  try{
+    await batch.commit(); await loadPack(); renderPacks();
+    out.innerHTML = msg(n + " contenu(s) importé(s) en attente." + (warn.length ? " Avertissements: " + warn.slice(0, 5).join("; ") : ""), "success");
+  }catch(e){ out.innerHTML = msg(firebaseError(e), "error"); }
+}
+
+</script>
+<script>
+/* ===== js/groups.js ===== */
+/* FICHIER 7 — Groupes (professeur seulement: les règles refusent la lecture aux élèves).
+   Le lien d'un élève avec un groupe est stocké à 2 endroits: groups.memberIds et users.groupIds. On met les deux à jour dans un même batch. */
+let allGroups = [], allStudents = [];
+
+async function loadGroups(){
+  if(profile.role !== "teacher"){ allGroups = []; return; }
+  try{ allGroups = (await db.collection("groups").get()).docs.map(d => ({id: d.id, ...d.data()})); }
+  catch(e){ console.warn("groups", e); allGroups = []; }
+}
+async function loadStudents(){
+  const s = await db.collection("users").where("role", "==", "student").get();
+  allStudents = s.docs.map(d => ({id: d.id, ...d.data()}));
+}
+function groupForm(){
+  openModal('<div class="modalhead"><h2>Nouveau groupe</h2><button class="close" onclick="closeModal()">×</button></div>' +
+    '<div class="field"><label>Nom du groupe</label><input id="groupName"></div><button class="btn primary full" onclick="saveGroup()">Créer</button>');
+}
+async function saveGroup(){
+  const name = $("groupName").value.trim(); if(!name) return alert("Nom obligatoire.");
+  try{
+    await db.collection("groups").add({name, createdBy: currentUser.uid, memberIds: [], createdAt: TS(), updatedAt: TS()});
+    closeModal(); await loadGroups(); await renderTeacher();
+  }catch(e){ alert("❌ " + firebaseError(e)); }
+}
+function membersForm(gid){
+  const g = allGroups.find(x => x.id === gid); if(!g) return;
+  const set = new Set(g.memberIds || []);
+  const rows = allStudents.map(u => '<label style="display:block;margin:6px 0"><input type="checkbox" class="memberChk" value="' + esc(u.id) + '" ' + (set.has(u.id) ? "checked" : "") + '> ' +
+    esc((u.firstName || "") + " " + (u.lastName || "")) + ' <span class="muted">' + esc(u.email || "") + '</span></label>').join("");
+  openModal('<div class="modalhead"><h2>Membres: ' + esc(g.name) + '</h2><button class="close" onclick="closeModal()">×</button></div>' +
+    (rows || '<div class="empty">Aucun élève.</div>') + '<button class="btn primary full" onclick="saveMembers(\'' + esc(gid) + '\')">Enregistrer</button>');
+}
+async function saveMembers(gid){
+  const g = allGroups.find(x => x.id === gid); if(!g) return;
+  const now = Array.from(document.querySelectorAll(".memberChk:checked")).map(c => c.value);
+  const before = g.memberIds || [];
+  const batch = db.batch();
+  batch.update(db.collection("groups").doc(gid), {memberIds: now, updatedAt: TS()});
+  now.filter(x => !before.includes(x)).forEach(uid => batch.update(db.collection("users").doc(uid), {groupIds: firebase.firestore.FieldValue.arrayUnion(gid)}));
+  before.filter(x => !now.includes(x)).forEach(uid => batch.update(db.collection("users").doc(uid), {groupIds: firebase.firestore.FieldValue.arrayRemove(gid)}));
+  try{ await batch.commit(); closeModal(); await loadGroups(); await loadStudents(); await renderTeacher(); }
+  catch(e){ alert("❌ " + firebaseError(e)); }
+}
+async function deleteGroup(gid){
+  const g = allGroups.find(x => x.id === gid); if(!g) return;
+  if(!confirm("Supprimer le groupe « " + g.name + " » ?")) return;
+  const batch = db.batch();
+  (g.memberIds || []).forEach(uid => batch.update(db.collection("users").doc(uid), {groupIds: firebase.firestore.FieldValue.arrayRemove(gid)}));
+  batch.delete(db.collection("groups").doc(gid));
+  try{ await batch.commit(); await loadGroups(); await loadStudents(); await renderTeacher(); }
+  catch(e){ alert("❌ " + firebaseError(e)); }
+}
+
+</script>
+<script>
+/* ===== js/teacher.js ===== */
+/* FICHIER 8 — Espace professeur: élèves, groupes, contenus. */
+async function renderTeacher(){
+  if(!profile || profile.role !== "teacher"){ $("teacher").innerHTML = msg("Accès réservé au professeur.", "error"); return; }
+  try{ await loadStudents(); }catch(e){ console.warn(e); }
+  const students = allStudents.map(u => '<div class="card"><h3>' + esc((u.firstName || "") + " " + (u.lastName || "")) + '</h3><p>' + esc(u.email || "") + '</p>' +
+    '<p><span class="pill">' + (u.approved ? "✅ Approuvé" : "⏳ En attente") + '</span></p>' +
+    (u.approved ? '<button class="btn light" onclick="setApproved(\'' + esc(u.id) + '\',false)">Suspendre</button>' : '<button class="btn success" onclick="setApproved(\'' + esc(u.id) + '\',true)">✅ Approuver</button>') + '</div>').join("");
+  const groups = allGroups.map(g => '<div class="card"><h3>👥 ' + esc(g.name) + '</h3><p>' + (g.memberIds || []).length + ' élève(s)</p><div class="actions">' +
+    '<button class="btn light" onclick="membersForm(\'' + esc(g.id) + '\')">Membres</button><button class="btn danger" onclick="deleteGroup(\'' + esc(g.id) + '\')">🗑️</button></div></div>').join("");
+  const contents = allContents.map(c => '<div class="card"><h3>' + esc(c.title) + '</h3><p>' + esc(c.type) + ' • ' + esc(lockLabel(c)) + '</p><div class="actions">' +
+    '<button class="btn light" onclick="contentForm(\'' + esc(c.id) + '\')">✏️ Modifier</button><button class="btn danger" onclick="deleteContent(\'' + esc(c.id) + '\')">🗑️</button></div></div>').join("");
+  $("teacher").innerHTML = '<div class="section-title"><h2>👨‍🏫 Gestion professeur</h2></div>' +
+    '<div class="statgrid"><div class="stat"><b>' + allStudents.length + '</b><span class="muted">Élèves</span></div><div class="stat"><b>' + allGroups.length + '</b><span class="muted">Groupes</span></div><div class="stat"><b>' + allContents.length + '</b><span class="muted">Contenus</span></div></div>' +
+    '<div class="actions"><button class="btn primary" onclick="contentForm()">➕ Contenu</button><button class="btn gold" onclick="groupForm()">➕ Groupe</button><button class="btn light" onclick="openEdugenImport()">📥 Import EduGen</button></div>' +
+    '<div class="section-title"><h2>Élèves</h2></div><div class="grid">' + (students || '<div class="empty">Aucun élève inscrit.</div>') + '</div>' +
+    '<div class="section-title"><h2>Groupes</h2></div><div class="grid">' + (groups || '<div class="empty">Aucun groupe.</div>') + '</div>' +
+    '<div class="section-title"><h2>Contenus</h2></div><div class="grid">' + (contents || '<div class="empty">Aucun contenu.</div>') + '</div>';
+}
+async function setApproved(uid, value){
+  try{ await db.collection("users").doc(uid).update({approved: value}); await renderTeacher(); }
+  catch(e){ alert("❌ " + firebaseError(e)); }
+}
+
+function contentForm(id){
+  const c = id ? (allContents.find(x => x.id === id) || {}) : {};
+  const sel = (v, cur) => v === cur ? "selected" : "";
+  const subject = c.subject || "Physique";
+  const types = [["course","Cours"],["video","Vidéo"],["exercise","Exercice"],["exam","Examen"]]
+    .map(t => '<option value="' + t[0] + '" ' + sel(t[0], c.type) + '>' + t[1] + '</option>').join("");
+  const access = ACCESS_TYPES.map(a => '<option value="' + a.id + '" ' + sel(a.id, c.accessType || "public") + '>' + esc(a.label) + '</option>').join("");
+  const chapters = CHAPTERS_2BAC_PC.filter(x => x[1] === subject).map(x => '<option value="' + esc(x[2]) + '" ' + sel(x[2], c.chapter) + '>' + x[0] + ' — ' + esc(x[2]) + '</option>').join("");
+  const groups = allGroups.map(g => '<option value="' + esc(g.id) + '" ' + ((c.allowedGroups || []).includes(g.id) ? "selected" : "") + '>' + esc(g.name) + '</option>').join("");
+  const users = allStudents.map(u => '<option value="' + esc(u.id) + '" ' + ((c.allowedUsers || []).includes(u.id) ? "selected" : "") + '>' + esc((u.firstName || "") + " " + (u.lastName || "") + " — " + (u.email || "")) + '</option>').join("");
+  openModal('<div class="modalhead"><h2>' + (id ? "Modifier" : "Nouveau") + ' contenu</h2><button class="close" onclick="closeModal()">×</button></div>' +
+    '<div class="row"><div class="field"><label>Titre</label><input id="ctTitle" value="' + esc(c.title || "") + '"></div>' +
+    '<div class="field"><label>Type</label><select id="ctType">' + types + '</select></div></div>' +
+    '<div class="row"><div class="field"><label>Matière</label><select id="ctSubject" onchange="updateChapterList()"><option ' + sel("Physique", subject) + '>Physique</option><option ' + sel("Chimie", subject) + '>Chimie</option></select></div>' +
+    '<div class="field"><label>Chapitre</label><select id="ctChapter">' + chapters + '</select></div></div>' +
+    '<div class="row"><div class="field"><label>Difficulté</label><select id="ctDiff"><option ' + sel("Facile", c.difficulty) + '>Facile</option><option ' + sel("Moyen", c.difficulty) + '>Moyen</option><option ' + sel("Difficile", c.difficulty) + '>Difficile</option></select></div>' +
+    '<div class="field"><label>Accès</label><select id="ctAccess" onchange="toggleAccessLists()">' + access + '</select></div></div>' +
+    '<div class="field" id="ctGroupField"><label>Groupes</label><select id="ctGroups" multiple>' + groups + '</select></div>' +
+    '<div class="field" id="ctUserField"><label>Élèves</label><select id="ctUsers" multiple>' + users + '</select></div>' +
+    '<div class="field"><label>Description</label><textarea id="ctDesc" rows="2">' + esc(c.description || "") + '</textarea></div>' +
+    '<div class="field"><label>Texte du cours</label><textarea id="ctBody" rows="6">' + esc(c.body || "") + '</textarea></div>' +
+    '<div class="field"><label>URL vidéo (embed)</label><input id="ctVideo" value="' + esc(c.videoUrl || "") + '"></div>' +
+    '<div class="field"><label>📁 Lien Google Drive</label><input id="ctDrive" type="url" value="' + esc(c.driveUrl || c.fileUrl || "") + '"><small class="muted">Drive: Partager, Toute personne disposant du lien, Lecteur.</small></div>' +
+    '<button class="btn primary full" onclick="saveContent(\'' + esc(id || "") + '\')">💾 Enregistrer</button>');
+  toggleAccessLists();
+}
+function updateChapterList(){
+  const subject = $("ctSubject").value;
+  $("ctChapter").innerHTML = CHAPTERS_2BAC_PC.filter(x => x[1] === subject).map(x => '<option value="' + esc(x[2]) + '">' + x[0] + ' — ' + esc(x[2]) + '</option>').join("");
+}
+function toggleAccessLists(){
+  const m = $("ctAccess").value;
+  $("ctGroupField").style.display = m === "group" ? "block" : "none";
+  $("ctUserField").style.display = m === "users" ? "block" : "none";
+}
+async function saveContent(id){
+  const title = $("ctTitle").value.trim(); if(!title) return alert("Titre obligatoire.");
+  const data = {
+    title, type: $("ctType").value, subject: $("ctSubject").value, chapter: $("ctChapter").value, level: "2BAC",
+    difficulty: $("ctDiff").value, accessType: $("ctAccess").value,
+    allowedGroups: Array.from($("ctGroups").selectedOptions).map(o => o.value),
+    allowedUsers: Array.from($("ctUsers").selectedOptions).map(o => o.value),
+    description: $("ctDesc").value.trim(), body: $("ctBody").value, videoUrl: $("ctVideo").value.trim(),
+    driveUrl: $("ctDrive").value.trim(), updatedAt: TS()
+  };
+  try{
+    if(id) await db.collection("contents").doc(id).set(data, {merge: true});
+    else await db.collection("contents").add({...data, createdBy: currentUser.uid, createdAt: TS()});
+    closeModal(); await loadContents(); renderAll(); await renderTeacher();
+  }catch(e){ alert("❌ " + firebaseError(e)); }
+}
+async function deleteContent(id){
+  if(!confirm("Supprimer ce contenu ?")) return;
+  try{ await db.collection("contents").doc(id).delete(); await loadContents(); renderAll(); await renderTeacher(); }
+  catch(e){ alert("❌ " + firebaseError(e)); }
+}
+
+</script>
+<script>
+/* ===== js/app.js ===== */
+/* FICHIER 9 — Démarrage, navigation, pages principales. */
+async function startApp(){
+  $("teacherNavBtn").classList.toggle("hidden", profile.role !== "teacher");
+  await Promise.all([loadContents(), loadPack(), loadGroups()]);
+  renderAll(); go("home");
+}
+function renderAll(){
+  renderHome();
+  renderCourses();
+  renderPacks();
+  renderTypeView("exercises", "exercise", "📝 Exercices");
+  renderTypeView("videos", "video", "🎥 Vidéos");
+  renderTypeView("exams", "exam", "📑 Examens");
+  renderProfile();
+}
+function go(view){
+  if(view === "teacher" && (!profile || profile.role !== "teacher")) return alert("Page réservée au professeur.");
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.querySelectorAll(".navbtn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+  $(view).classList.add("active");
+  if(view === "progress") renderProgress();
+  if(view === "teacher") renderTeacher();
+  window.scrollTo(0, 0);
+}
+function renderHome(){
+  $("home").innerHTML = '<div class="hero"><h1>Bonjour ' + esc(profile.firstName) + ' 👋</h1><p>Bienvenue sur EduSmart: cours, exercices et progression.</p></div>' +
+    '<div class="section-title"><h2>Derniers contenus</h2></div><div class="grid">' +
+    (allContents.length ? allContents.slice(0, 6).map(contentCard).join("") : '<div class="empty">Aucun contenu pour le moment.</div>') + '</div>';
+}
+// Cours: par chapitre. Les contenus sans chapitre vont dans « Autres ».
+function renderCourses(){
+  const items = allContents.filter(c => c.type === "course");
+  const groups = {};
+  items.forEach(c => { const k = (c.subject || "Physique") + " — " + (c.chapter || "Autres"); (groups[k] = groups[k] || []).push(c); });
+  const keys = Object.keys(groups);
+  $("courses").innerHTML = '<div class="section-title"><h2>📚 Cours 2BAC PC</h2></div>' +
+    (keys.length ? keys.map(k => '<div class="section-title"><h3>' + esc(k) + '</h3></div><div class="grid">' + groups[k].map(contentCard).join("") + '</div>').join("") : '<div class="empty">Aucun cours.</div>');
+}
+function renderProfile(){
+  $("profile").innerHTML = '<div class="section-title"><h2>👤 Profil</h2></div><div class="card"><h3>' + esc(profile.firstName) + ' ' + esc(profile.lastName) + '</h3><p>' + esc(profile.email) + '</p>' +
+    '<p><span class="pill">' + (profile.role === "teacher" ? "👨‍🏫 Professeur" : "👨‍🎓 Élève") + '</span></p>' +
+    '<div class="actions"><button class="btn danger" onclick="logout()">Déconnexion</button></div></div>';
+}
+
 </script>
 </body>
 </html>
