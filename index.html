@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b3b82">
+<title>Prof Samir — Physique &amp; Chimie</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="authView" class="auth">
+  <div class="authbox">
+    <div class="center"><div class="logoMark">🎓</div><h1>Prof Samir</h1><p class="muted">Physique &amp; Chimie • 2BAC PC</p></div>
+    <div class="tabs"><button id="loginTab" class="active" onclick="showAuthTab('login')">Connexion</button><button id="registerTab" onclick="showAuthTab('register')">Créer un compte</button></div>
+    <div id="authMsg"></div>
+    <div id="loginForm">
+      <div class="field"><label>Email</label><input id="loginEmail" type="email" autocomplete="email"></div>
+      <div class="field"><label>Mot de passe</label><input id="loginPassword" type="password" autocomplete="current-password"></div>
+      <button class="btn primary full" onclick="login()">Se connecter</button>
+      <button class="btn light full" style="margin-top:8px" onclick="resetPassword()">Mot de passe oublié</button>
+      <button class="btn light full" style="margin-top:8px" onclick="resendVerification()">Renvoyer l'email de vérification</button>
+    </div>
+    <div id="registerForm" class="hidden">
+      <div class="field"><label>Prénom</label><input id="regFirst"></div>
+      <div class="field"><label>Nom</label><input id="regLast"></div>
+      <div class="field"><label>Email</label><input id="regEmail" type="email"></div>
+      <div class="field"><label>Mot de passe (6 caractères minimum)</label><input id="regPassword" type="password"></div>
+      <div class="notice">Après inscription, un email de vérification est envoyé. Les élèves restent en attente jusqu'à l'approbation du professeur.</div>
+      <button class="btn primary full" onclick="register()">Créer le compte</button>
+    </div>
+  </div>
+</div>
+
+<div id="appView" class="app hidden">
+  <header class="topbar">
+    <div class="brand">Prof Samir <small>Physique &amp; Chimie • 2BAC PC</small></div>
+    <div class="top-actions"><button class="iconbtn" onclick="logout()">↪</button></div>
+  </header>
+  <main class="container">
+    <section id="home" class="view active"></section>
+    <section id="courses" class="view"></section>
+    <section id="packs" class="view"></section>
+    <section id="exercises" class="view"></section>
+    <section id="videos" class="view"></section>
+    <section id="exams" class="view"></section>
+    <section id="progress" class="view"></section>
+    <section id="profile" class="view"></section>
+    <section id="teacher" class="view"></section>
+  </main>
+  <nav class="bottomnav">
+    <button class="navbtn active" data-view="home" onclick="go('home')"><span>🏠</span>Accueil</button>
+    <button class="navbtn" data-view="courses" onclick="go('courses')"><span>📚</span>Cours</button>
+    <button class="navbtn" data-view="packs" onclick="go('packs')"><span>📦</span>Pack</button>
+    <button class="navbtn" data-view="exercises" onclick="go('exercises')"><span>📝</span>Exercices</button>
+    <button class="navbtn" data-view="videos" onclick="go('videos')"><span>🎥</span>Vidéos</button>
+    <button class="navbtn" data-view="exams" onclick="go('exams')"><span>📑</span>Examens</button>
+    <button class="navbtn" data-view="progress" onclick="go('progress')"><span>📊</span>Progrès</button>
+    <button class="navbtn" data-view="profile" onclick="go('profile')"><span>👤</span>Profil</button>
+    <button id="teacherNavBtn" class="navbtn hidden" data-view="teacher" onclick="go('teacher')"><span>👨‍🏫</span>Prof</button>
+  </nav>
+</div>
+
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()"><div id="modalBox" class="modalbox"></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<!-- Files de l'application, dans l'ordre -->
+<script src="js/firebase-config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/util.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/contents.js"></script>
+<script src="js/pack.js"></script>
+<script src="js/groups.js"></script>
+<script src="js/teacher.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

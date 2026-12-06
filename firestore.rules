@@ -1,0 +1,164 @@
+rules_version = '2';
+// Règles actuelles d'EduSmart, retranscrites depuis tes captures (vérifie avec la console avant de publier).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'samirbachkar11@gmail.com';
+    }
+
+    function userPath(uid) { return /databases/$(database)/documents/users/$(uid); }
+    function profileExists(uid) { return exists(userPath(uid)); }
+    function myProfile() {
+      return profileExists(request.auth.uid) ? get(userPath(request.auth.uid)).data : {};
+    }
+    function isApprovedStudent() {
+      return signedIn()
+        && profileExists(request.auth.uid)
+        && myProfile().role == 'student'
+        && myProfile().approved == true;
+    }
+
+    function canReadContent(data) {
+      return isAdmin()
+        || (signedIn() && (
+          data.accessType == 'public'
+          || (data.accessType == 'approved' && isApprovedStudent())
+          || (data.accessType == 'group' && isApprovedStudent()
+              && data.allowedGroups is list && myProfile().groupIds is list
+              && data.allowedGroups.hasAny(myProfile().groupIds))
+          || (data.accessType == 'users' && isApprovedStudent()
+              && data.allowedUsers is list && request.auth.uid in data.allowedUsers)
+        ));
+    }
+
+    function canReadPack(data) {
+      return isAdmin()
+        || (isApprovedStudent() && data.status == 'approved' && (
+          data.accessType == 'public'
+          || data.accessType == 'approved'
+          || (data.accessType == 'group' && data.allowedGroups is list && myProfile().groupIds is list
+              && data.allowedGroups.hasAny(myProfile().groupIds))
+          || (data.accessType == 'users' && data.allowedUsers is list && request.auth.uid in data.allowedUsers)
+        ));
+    }
+
+    // PROFILS UTILISATEURS
+    match /users/{uid} {
+      allow get: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow list: if isAdmin();
+
+      // Un utilisateur peut créer uniquement son profil élève en attente.
+      allow create: if isAdmin()
+        || (signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.role == 'student'
+          && request.resource.data.approved == false
+          && request.resource.data.verified == false
+          && request.resource.data.groupIds == []
+          && request.resource.data.email == request.auth.token.email
+          && request.resource.data.firstName is string
+          && request.resource.data.lastName is string);
+
+      // Un élève ne peut pas changer son rôle, son approbation ni ses groupes.
+      allow update: if isAdmin()
+        || (signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['firstName', 'lastName', 'updatedAt'])
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.approved == resource.data.approved
+          && request.resource.data.verified == resource.data.verified
+          && request.resource.data.groupIds == resource.data.groupIds);
+
+      allow delete: if isAdmin();
+
+      match /favorites/{contentId} {
+        allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+        allow create, update: if signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.contentId == contentId
+          && exists(/databases/$(database)/documents/contents/$(contentId))
+          && canReadContent(get(/databases/$(database)/documents/contents/$(contentId)).data);
+        allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      }
+
+      match /progress/{contentId} {
+        allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+        allow create, update: if signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.completed == true
+          && exists(/databases/$(database)/documents/contents/$(contentId))
+          && canReadContent(get(/databases/$(database)/documents/contents/$(contentId)).data);
+        allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      }
+    }
+
+    // COURS, EXERCICES, VIDÉOS, EXAMENS ET DEVOIRS
+    match /contents/{contentId} {
+      allow get, list: if canReadContent(resource.data);
+      allow create, update, delete: if isAdmin();
+
+      // COMMENTAIRES
+      match /comments/{commentId} {
+        allow read: if isAdmin()
+          || (exists(/databases/$(database)/documents/contents/$(contentId))
+              && canReadContent(get(/databases/$(database)/documents/contents/$(contentId)).data));
+        allow create: if signedIn()
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 3000
+          && exists(/databases/$(database)/documents/contents/$(contentId))
+          && canReadContent(get(/databases/$(database)/documents/contents/$(contentId)).data);
+        allow update: if false;
+        allow delete: if isAdmin();
+      }
+
+      // MENTIONS J'AIME
+      match /likes/{uid} {
+        allow read: if isAdmin()
+          || (exists(/databases/$(database)/documents/contents/$(contentId))
+              && canReadContent(get(/databases/$(database)/documents/contents/$(contentId)).data));
+        allow create: if signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.uid == request.auth.uid
+          && exists(/databases/$(database)/documents/contents/$(contentId))
+          && canReadContent(get(/databases/$(database)/documents/contents/$(contentId)).data);
+        allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
+        allow update: if false;
+      }
+    }
+
+    // CONTENUS DU PACK ET APPROBATION
+    match /packContents/{packContentId} {
+      allow get, list: if canReadPack(resource.data);
+
+      allow create: if isAdmin()
+        && request.resource.data.status in ['pending', 'approved', 'rejected']
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 180
+        && request.resource.data.link is string
+        && request.resource.data.link.size() <= 2048
+        && request.resource.data.accessType in ['public', 'approved', 'group', 'users']
+        && request.resource.data.allowedGroups is list
+        && request.resource.data.allowedUsers is list;
+
+      // Seul l'administrateur peut approuver, refuser ou modifier.
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // GROUPES
+    match /groups/{groupId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    // Toute autre collection est refusée par défaut.
+  }
+}
