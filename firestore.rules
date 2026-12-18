@@ -133,6 +133,13 @@ service cloud.firestore {
       }
     }
 
+    // VIDEO ET FIGURES D'UN CONTENU PACK (documents separes: la liste Pack reste legere)
+    match /packAssets/{id} {
+      // Lecture par identifiant seulement, jamais en liste, et seulement si l'eleve peut lire le contenu parent.
+      allow get: if isAdmin() || (exists(/databases/$(database)/documents/packContents/$(id)) && canReadPack(get(/databases/$(database)/documents/packContents/$(id)).data));
+      allow create, update, delete: if isAdmin();
+    }
+
     // CONTENUS DU PACK ET APPROBATION
     match /packContents/{packContentId} {
       allow get, list: if canReadPack(resource.data);
@@ -152,6 +159,36 @@ service cloud.firestore {
       // Seul l'administrateur peut approuver, refuser ou modifier.
       allow update: if isAdmin();
       allow delete: if isAdmin();
+
+      // COMMENTAIRES D'UN CONTENU DU PACK
+      match /comments/{commentId} {
+        allow read: if isAdmin()
+          || (exists(/databases/$(database)/documents/packContents/$(packContentId))
+              && canReadPack(get(/databases/$(database)/documents/packContents/$(packContentId)).data));
+        allow create: if signedIn()
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 3000
+          && exists(/databases/$(database)/documents/packContents/$(packContentId))
+          && canReadPack(get(/databases/$(database)/documents/packContents/$(packContentId)).data);
+        allow update: if false;
+        allow delete: if isAdmin();
+      }
+
+      // MENTIONS J'AIME D'UN CONTENU DU PACK
+      match /likes/{uid} {
+        allow read: if isAdmin()
+          || (exists(/databases/$(database)/documents/packContents/$(packContentId))
+              && canReadPack(get(/databases/$(database)/documents/packContents/$(packContentId)).data));
+        allow create: if signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.uid == request.auth.uid
+          && exists(/databases/$(database)/documents/packContents/$(packContentId))
+          && canReadPack(get(/databases/$(database)/documents/packContents/$(packContentId)).data);
+        allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
+        allow update: if false;
+      }
     }
 
     // GROUPES
