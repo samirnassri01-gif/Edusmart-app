@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths: ["www/**", "capacitor.config.json", "package.json", ".github/workflows/build.yml"]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -61,14 +64,43 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Build APK
+      - name: Decode signing keystore
         run: |
+          set -e
+          if [ -z "${{ secrets.KEYSTORE_BASE64 }}" ]; then echo "::error::Secret KEYSTORE_BASE64 absent"; exit 1; fi
+          printf '%s' "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/edusmart-release.jks
+          ls -l android/app/edusmart-release.jks
+
+      - name: Build signed release APK
+        run: |
+          set -e
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file="$PWD/app/edusmart-release.jks" \
+            -Pandroid.injected.signing.store.password="${{ secrets.KEYSTORE_PASSWORD }}" \
+            -Pandroid.injected.signing.key.alias="${{ secrets.KEY_ALIAS }}" \
+            -Pandroid.injected.signing.key.password="${{ secrets.KEY_PASSWORD }}"
+
+      - name: Collect APK
+        run: |
+          set -e
+          cd android/app/build/outputs/apk/release
+          ls -l
+          APK=$(ls app-release.apk 2>/dev/null || ls app-release-unsigned.apk)
+          cp "$APK" /tmp/EduSmart.apk
+          ls -l /tmp/EduSmart.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: EduSmart build ${{ github.run_number }}
+          body: "APK signé avec la clé stable EduSmart (alias edusmart)."
+          files: /tmp/EduSmart.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: EduSmart-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: /tmp/EduSmart.apk
