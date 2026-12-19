@@ -455,7 +455,56 @@ const CHAPTERS_1BAC = [
  ["23","Chimie","Les groupes caractéristiques en chimie organique"],
  ["24","Chimie","La réactivité des alcools"]
 ];
-const CHAPTERS_BY_LEVEL = {"2BAC": CHAPTERS_2BAC_PC, "1BAC": CHAPTERS_1BAC, "TCS": CHAPTERS_TCS, "3AC": CHAPTERS_3AC};
+/* Chapitres 1AC et 2AC du college, dans l'ordre du programme.
+   1AC (22): 13 unites de matiere puis 9 d'electricite. Sources: guide du manuel Parcours 1AC
+     (dyrassa, conforme au programme officiel) et listes de manuels 2025-2026 (dyrassa, edumaroc,
+     mathfjib, learnwithamso).
+   2AC (15): 7 unites de matiere, 6 de lumiere, 2 d'electricite. Sources: guides du manuel
+     Etincelle 2AC (dyrassa, conforme aux orientations de mars 2015) et listes 2025-2026
+     (dyrassa, mathfjib, skwilti, profelhamdaoui). */
+const CHAPTERS_1AC = [
+  ["01","Chimie","Le cycle de l'eau"],
+  ["02","Chimie","Les états physiques de la matière"],
+  ["03","Chimie","Mesure de volume des solides et des liquides"],
+  ["04","Chimie","Mesure de la masse des solides et des liquides"],
+  ["05","Chimie","La masse volumique"],
+  ["06","Chimie","La pression et la pression atmosphérique"],
+  ["07","Chimie","Le modèle particulaire"],
+  ["08","Chimie","La chaleur et les changements d'état physique de la matière"],
+  ["09","Chimie","Les mélanges"],
+  ["10","Chimie","La dissolution dans l'eau"],
+  ["11","Chimie","La séparation des constituants d'un mélange"],
+  ["12","Chimie","Le corps pur et ses caractéristiques"],
+  ["13","Chimie","Traitement des eaux"],
+  ["14","Physique","L'électricité qui nous entoure"],
+  ["15","Physique","Le circuit électrique simple"],
+  ["16","Physique","Les conducteurs et les isolants"],
+  ["17","Physique","Montage en série et montage en parallèle"],
+  ["18","Physique","Le courant électrique continu"],
+  ["19","Physique","La tension électrique"],
+  ["20","Physique","La résistance électrique"],
+  ["21","Physique","La loi des nœuds - La loi d'additivité des tensions"],
+  ["22","Physique","Prévention des dangers du courant électrique"]
+];
+
+const CHAPTERS_2AC = [
+  ["01","Chimie","L'air qui nous entoure"],
+  ["02","Chimie","Quelques propriétés de l'air et ses constituants"],
+  ["03","Chimie","Les molécules et les atomes"],
+  ["04","Chimie","Notion de réaction chimique"],
+  ["05","Chimie","Les lois de la réaction chimique - équation de la réaction chimique"],
+  ["06","Chimie","Matières naturelles et synthétiques"],
+  ["07","Chimie","La pollution de l'air"],
+  ["08","Physique","Sources et récepteurs de la lumière - la lumière qui nous entoure"],
+  ["09","Physique","Lumière et couleurs : la dispersion de la lumière"],
+  ["10","Physique","La propagation de la lumière"],
+  ["11","Physique","Applications de la propagation rectiligne de la lumière"],
+  ["12","Physique","Les lentilles minces - L'image formée par une lentille mince convergente"],
+  ["13","Physique","Applications : étude de quelques instruments optiques"],
+  ["14","Physique","Le courant électrique alternatif sinusoïdal"],
+  ["15","Physique","Installation électrique domestique"]
+];
+const CHAPTERS_BY_LEVEL = {"2BAC": CHAPTERS_2BAC_PC, "1BAC": CHAPTERS_1BAC, "TCS": CHAPTERS_TCS, "3AC": CHAPTERS_3AC, "2AC": CHAPTERS_2AC, "1AC": CHAPTERS_1AC};
 const CHAPTER_LEVEL_ORDER = ["2BAC", "1BAC", "TCS", "3AC"];
 // Niveau sans table (1AC, 2AC pour l'instant): liste vide, donc chapitre vide et classement dans « Autres ».
 function chapterTable(level){ return CHAPTERS_BY_LEVEL[level] || []; }
