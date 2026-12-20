@@ -167,6 +167,32 @@ hr{border:0;border-top:1px solid var(--border);margin:16px 0}
 .pwhen.soon{color:#b45309}
 .pwhen.closed{color:#b91c1c}
 .prow.locked .ptitle,.prow.locked .psub{color:#94a3b8}
+/* ---- Lecteur en feuilles A4: le contenu se lit comme du papier, pas comme une page web. ---- */
+.a4wrap{display:flex;flex-direction:column;gap:14px;padding:10px 8px 16px;background:#e8ecf3;border-radius:14px;margin:6px 0 10px}
+.sheet{position:relative;width:100%;background:#fff;border-radius:4px;box-shadow:0 2px 10px rgba(15,23,42,.16);
+ padding:20px 18px 26px;box-sizing:border-box;overflow:hidden;
+ font-family:Verdana,"DejaVu Sans",Arial,Helvetica,sans-serif;font-size:12.5px;font-weight:600;line-height:1.45;color:#0f172a}
+.sheet.tall{height:auto !important}
+.sheet-run{font-size:9.5px;font-weight:700;letter-spacing:.02em;color:#94a3b8;text-transform:uppercase;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:5px;border-bottom:1px solid #e2e8f0;margin-bottom:10px}
+.sheet-body{position:relative;height:calc(100% - 24px);overflow:hidden}
+.sheet-no{position:absolute;right:16px;bottom:9px;font-size:10.5px;font-weight:700;color:#64748b}
+.sheet .rich{margin-top:0;font-size:12.5px;line-height:1.45;font-weight:600;color:#0f172a;overflow-wrap:anywhere}
+.sheet .rich h2{font-size:14.5px;margin:9px 0 4px;color:#0b3b82;font-weight:800;line-height:1.25}
+.sheet .rich h3{font-size:13.5px;margin:8px 0 3px;color:#0b3b82;font-weight:800;line-height:1.25}
+.sheet .rich h4,.sheet .rich h5,.sheet .rich h6{font-size:12.5px;margin:8px 0 3px;color:#0b3b82;font-weight:800}
+.sheet .rich p{margin:4px 0}
+.sheet .rich ul,.sheet .rich ol{margin:4px 0;padding-left:16px}
+.sheet .rich li{margin:3px 0}
+.sheet .rich .tablewrap{overflow:visible;border:0;border-radius:0;margin:7px 0}
+.sheet .rich table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px}
+.sheet .rich th,.sheet .rich td{padding:4px 6px;border:1px solid #94a3b8;min-width:0;word-wrap:break-word;overflow-wrap:anywhere;vertical-align:top}
+.sheet .rich th{background:#e2e8f0;font-weight:800}
+.sheet .rich figure.fig{margin:7px 0;padding:6px;border-radius:8px}
+.sheet .rich blockquote{margin:8px 0;padding:8px 10px;border-radius:8px}
+.sheet .rich .fbox{margin:7px 0;padding:4px 6px}
+.sheet .rich hr{margin:10px 0}
+.a4meta{font-size:11.5px;color:var(--muted);font-weight:700;margin:2px 0 0 2px}
 .pack-admin{margin:10px 0 6px}
 .pack-admin>summary{cursor:pointer;font-weight:800;font-size:14px;padding:11px 14px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);list-style:none;display:flex;align-items:center;gap:8px}
 .pack-admin>summary::-webkit-details-marker{display:none}
@@ -234,7 +260,21 @@ i[data-i=x]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/
 .vfig .figtog{margin:0;padding:0;border:0;background:none}
 
 .expbtns{display:flex;gap:8px;margin:10px 0}.expbtns .btn{flex:1}
-#exphost{position:fixed;left:-10000px;top:0;width:680px;padding:24px 36px;box-sizing:border-box;background:#fff;color:#0f172a;line-height:1.6}
+#exphost{position:fixed;left:-10000px;top:0;width:680px;padding:24px 36px;box-sizing:border-box;background:#fff;color:#0f172a;line-height:1.55;
+ font-family:Verdana,"DejaVu Sans",Arial,Helvetica,sans-serif;font-size:15px;font-weight:600}
+#exphost h1,#exphost h2,#exphost h3,#exphost strong,#exphost b{font-weight:800}
+#exphost h1,#exphost h2,#exphost h3{color:#0b3b82;margin:14px 0 6px}
+#exphost .exptitle{font-size:23px;line-height:1.25;color:#0f172a;margin:8px 0 14px;font-weight:800}
+#exphost .expmeta{font-size:12px;color:#475569;font-weight:700}
+#exphost table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13.5px;font-weight:600}
+#exphost table th,#exphost table td{word-wrap:break-word;overflow-wrap:anywhere;padding:6px 8px;border:1px solid #94a3b8}
+#exphost table th{background:#e2e8f0;font-weight:800}
+#exphost figure,#exphost .tablewrap,#exphost blockquote{break-inside:avoid}
+#exphost p{margin:6px 0}
+#exphost ol,#exphost ul{margin:6px 0 6px 18px;padding:0}
+/* Exercices et controles: de la place pour ecrire sous chaque question. */
+#exphost.exwrite .rich > ol > li{min-height:74px;padding-bottom:10px;border-bottom:1px dashed #a9b8c9;margin-bottom:12px}
+#exphost.exwrite .rich > ol > li > ol > li,#exphost.exwrite .rich > ol > li > ul > li{min-height:0;border-bottom:0;margin-bottom:2px;padding-bottom:0}
 .exphead{border:2px solid #1e40af;border-radius:12px;background:#eef4ff;padding:12px 16px;margin-bottom:14px}
 .expbrand{font-size:22px;font-weight:800;color:#1e40af}.expmeta{font-size:13px;color:#475569}
 .exptitle{font-size:26px;margin:6px 0 10px}
@@ -1692,15 +1732,23 @@ function expToast(t){
 }
 const expSlug = s => String(s || "document").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "document";
 async function expSource(src, id){
-  if(src === "pack"){ const x = packItems.find(v => v.id === id); if(!x) return null; let figs = {}; try{ const a = await packAssets(x); figs = a.figuresJson ? JSON.parse(a.figuresJson) : {}; }catch(err){} return {title: x.title, body: x.body || x.description || "", figs, sub: x.chapter || ""}; }
+  if(src === "pack"){
+    const x = packItems.find(v => v.id === id); if(!x) return null;
+    let figs = {}; try{ const a = await packAssets(x); figs = a.figuresJson ? JSON.parse(a.figuresJson) : {}; }catch(err){}
+    // En-tete du document: niveau, chapitre, et le type pour savoir s'il faut de la place pour ecrire.
+    return {title: x.title, body: x.body || x.description || "", figs, sub: [x.level, x.chapter].filter(Boolean).join(" · "),
+      level: x.level || "", chapter: x.chapter || "", kind: x.contentType || "cours"};
+  }
   const c = (typeof allContents !== "undefined" ? allContents : []).find(v => v.id === id);
-  return c && {title: c.title, body: c.body || c.description || "", figs: {}, sub: [c.subject, c.chapter].filter(Boolean).join(" · ")};
+  return c && {title: c.title, body: c.body || c.description || "", figs: {}, sub: [c.level, c.subject, c.chapter].filter(Boolean).join(" · "),
+    level: c.level || "", chapter: c.chapter || "", kind: c.type === "exercise" ? "exercice" : (c.type === "exam" ? "controle" : "cours")};
 }
 /* Rend le contenu dans un bloc caché (même rendu que le lecteur) et remplace les SVG par des images PNG. */
 async function expBuildHost(d){
   await (document.fonts && document.fonts.ready);
   const host = document.createElement("div");
   host.id = "exphost";
+  if(d.kind === "exercice" || d.kind === "controle") host.className = "exwrite";
   host.innerHTML = '<div class="exphead"><div class="expbrand">EduSmart</div><div class="expmeta">Physique &amp; Chimie' + (d.sub ? " · " + esc(d.sub) : "") + '</div></div><h1 class="exptitle">' + esc(d.title) + '</h1>' + renderRich(d.body, false, d.figs);
   document.body.appendChild(host);
   for(const f of host.querySelectorAll("figure.fig")){
@@ -1760,7 +1808,7 @@ async function exportDoc(kind, src, id){
 }
 /* ---------- PDF: pages A4 découpées par blocs (jamais au milieu d'une formule ou d'une figure) ---------- */
 async function expPdf(host, d){
-  const PW = 680, PH = Math.floor(PW * 297 / 210), TOP = 40, BOT = 44, AVAIL = PH - TOP - BOT;
+  const PW = 680, PH = Math.floor(PW * 297 / 210), TOP = 72, BOT = 44, AVAIL = PH - TOP - BOT;
   const blocks = [];
   Array.from(host.children).forEach(ch => { if(ch.classList.contains("rich")) Array.from(ch.children).forEach(c => blocks.push(c)); else blocks.push(ch); });
   const pages = []; let cur = [], h = 0;
@@ -1771,6 +1819,7 @@ async function expPdf(host, d){
   });
   if(cur.length) pages.push(cur);
   const pdf = new window.jspdf.jsPDF("p", "mm", "a4");
+  const hdr = [d.level, d.chapter].filter(Boolean).join(" · ") || "Physique & Chimie";
   for(let i = 0; i < pages.length; i++){
     const pg = document.createElement("div"); pg.className = "exppage";
     pg.style.cssText = "position:fixed;left:-10000px;top:0;width:" + PW + "px;padding:0 36px;box-sizing:border-box;background:#fff";
@@ -1782,6 +1831,13 @@ async function expPdf(host, d){
     if(i) pdf.addPage();
     let hh = cv.height / 2, w = PW; if(hh > AVAIL){ w = PW * AVAIL / hh; hh = AVAIL; }
     pdf.addImage(cv.toDataURL("image/jpeg", 0.92), "JPEG", (210 - w * 210 / PW) / 2, TOP * 210 / PW, w * 210 / PW, hh * 210 / PW);
+    // En-tete de page: niveau et chapitre a gauche, EduSmart a droite, un filet en dessous.
+    pdf.setFont("helvetica", "bold"); pdf.setFontSize(9); pdf.setTextColor(40);
+    pdf.text(String(hdr).slice(0, 70), 14, 13);
+    pdf.setFont("helvetica", "normal"); pdf.setFontSize(8); pdf.setTextColor(120);
+    pdf.text("EduSmart", 196, 13, {align: "right"});
+    pdf.setDrawColor(180); pdf.setLineWidth(0.3); pdf.line(14, 15.5, 196, 15.5);
+    // Pied de page: titre et numero.
     pdf.setFontSize(8); pdf.setTextColor(120);
     pdf.text("EduSmart · " + String(d.title).slice(0, 70), 14, 290); pdf.text((i + 1) + " / " + pages.length, 196, 290, {align: "right"});
   }
@@ -1845,7 +1901,8 @@ async function expDocx(host, d){
     }
     return o;
   };
-  const para = (inner, o) => { o = o || {}; return '<w:p><w:pPr>' + (o.style ? '<w:pStyle w:val="' + o.style + '"/>' : '') + (o.box ? '<w:pBdr><w:top w:val="single" w:sz="6" w:space="4" w:color="' + o.box + '"/><w:left w:val="single" w:sz="6" w:space="4" w:color="' + o.box + '"/><w:bottom w:val="single" w:sz="6" w:space="4" w:color="' + o.box + '"/><w:right w:val="single" w:sz="6" w:space="4" w:color="' + o.box + '"/></w:pBdr>' : '') + (o.fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + o.fill + '"/>' : '') + (o.ind ? '<w:ind w:left="' + o.ind + '" w:hanging="260"/>' : '') + (o.center ? '<w:jc w:val="center"/>' : '') + '<w:keepLines/></w:pPr>' + inner + '</w:p>'; };
+  const write = d.kind === "exercice" || d.kind === "controle";
+  const para = (inner, o) => { o = o || {}; return '<w:p><w:pPr>' + (o.style ? '<w:pStyle w:val="' + o.style + '"/>' : '') + (o.after ? '<w:spacing w:after="' + o.after + '"/>' : '') + (o.box ? '<w:pBdr><w:top w:val="single" w:sz="6" w:space="4" w:color="' + o.box + '"/><w:left w:val="single" w:sz="6" w:space="4" w:color="' + o.box + '"/><w:bottom w:val="single" w:sz="6" w:space="4" w:color="' + o.box + '"/><w:right w:val="single" w:sz="6" w:space="4" w:color="' + o.box + '"/></w:pBdr>' : '') + (o.fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + o.fill + '"/>' : '') + (o.ind ? '<w:ind w:left="' + o.ind + '" w:hanging="260"/>' : '') + (o.center ? '<w:jc w:val="center"/>' : '') + '<w:keepLines/></w:pPr>' + inner + '</w:p>'; };
   let body = "";
   // En-tête
   const meta = host.querySelector(".expmeta").textContent;
@@ -1865,7 +1922,7 @@ async function expDocx(host, d){
     const t = el.tagName;
     if(/^H[1-6]$/.test(t)){ body += para(await runs(el, {}), {style: "Heading" + Math.min(Math.max(+t[1] - 1, 1), 3)}); }
     else if(t === "P"){ body += para(await runs(el, {})); }
-    else if(t === "UL" || t === "OL"){ let n = 0; for(const li of Array.from(el.children)){ n++; body += para('<w:r><w:t xml:space="preserve">' + (t === "UL" ? "• " : n + ". ") + '</w:t></w:r>' + await runs(li, {}), {ind: 520}); } }
+    else if(t === "UL" || t === "OL"){ let n = 0; for(const li of Array.from(el.children)){ n++; body += para('<w:r><w:t xml:space="preserve">' + (t === "UL" ? "• " : n + ". ") + '</w:t></w:r>' + await runs(li, {}), {ind: 520, after: write ? 420 : 0}); } }
     else if(t === "BLOCKQUOTE"){ body += para(await runs(el, {}), {box: "C9A227", fill: "FFF7CC"}); }
     else if(t === "PRE"){ for(const l of el.textContent.split("\n")) body += para('<w:r><w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/></w:rPr><w:t xml:space="preserve">' + expX(l) + '</w:t></w:r>', {fill: "F1F5F9"}); }
     else if(t === "HR"){ body += para(""); }
@@ -1875,15 +1932,20 @@ async function expDocx(host, d){
     else { body += para(await runs(el, {})); }
   }
   const ns = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
-  const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ' + ns + '><w:body>' + body + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ' + ns + '><w:body>' + body + '<w:sectPr><w:headerReference w:type="default" r:id="rIdHdr"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>';
   const hd = (id, sz, col) => '<w:style w:type="paragraph" w:styleId="' + id + '"><w:name w:val="' + id + '"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="280" w:after="100"/></w:pPr><w:rPr><w:b/><w:color w:val="' + col + '"/><w:sz w:val="' + sz + '"/></w:rPr></w:style>';
-  const sty = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Arial"/><w:sz w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="100" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>' +
-    hd("Title", 40, "0F172A") + hd("Heading1", 32, "1E40AF") + hd("Heading2", 28, "0F172A") + hd("Heading3", 24, "334155") + '</w:styles>';
-  const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+  const sty = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Arial"/><w:sz w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>' +
+    hd("Title", 36, "0F172A") + hd("Heading1", 30, "1E40AF") + hd("Heading2", 26, "0F172A") + hd("Heading3", 23, "334155") + '</w:styles>';
+  // En-tete Word: niveau et chapitre sur chaque page, avec un filet.
+  const hdrTxt = expX([d.level, d.chapter].filter(Boolean).join(" · ") || "Physique & Chimie");
+  const hdr = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="4" w:color="94A3B8"/></w:pBdr><w:jc w:val="right"/></w:pPr>' +
+    '<w:r><w:rPr><w:rFonts w:ascii="Verdana" w:hAnsi="Verdana"/><w:b/><w:color w:val="475569"/><w:sz w:val="16"/></w:rPr><w:t xml:space="preserve">' + hdrTxt + '</w:t></w:r></w:p></w:hdr>';
+  const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rIdHdr" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>' +
     media.map((m, i) => '<Relationship Id="rId' + (101 + i) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/' + m[0] + '"/>').join("") + '</Relationships>';
-  const ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  const ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/></Types>';
   const root = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
-  return expZip([["[Content_Types].xml", ct], ["_rels/.rels", root], ["word/document.xml", doc], ["word/styles.xml", sty], ["word/_rels/document.xml.rels", rels]].concat(media.map(m => ["word/media/" + m[0], m[1]])));
+  return expZip([["[Content_Types].xml", ct], ["_rels/.rels", root], ["word/document.xml", doc], ["word/styles.xml", sty], ["word/header1.xml", hdr], ["word/_rels/document.xml.rels", rels]].concat(media.map(m => ["word/media/" + m[0], m[1]])));
 }
 
 </script>
@@ -2469,6 +2531,158 @@ async function saveQuizAttempt(itemId, score, answered, first){
   }catch(e){ console.warn("quiz", e); }
 }
 
+/* ---- Lecteur A4: on decoupe le contenu en feuilles de la proportion d'une page A4.
+   Un bloc (titre, paragraphe, tableau, figure, question) n'est jamais coupe; un titre reste avec la suite. ---- */
+function a4Sheet(){
+  const s = document.createElement("div");
+  s.className = "sheet";
+  s.innerHTML = '<div class="sheet-run"></div><div class="sheet-body"></div><div class="sheet-no"></div>';
+  return s;
+}
+function a4Height(s){ s.style.height = Math.round(s.clientWidth * 297 / 210) + "px"; }
+function a4TextPos(root, n){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  let acc = 0, node;
+  while((node = w.nextNode())){
+    const len = node.nodeValue.length;
+    if(acc + len >= n) return {node: node, off: Math.max(0, n - acc)};
+    acc += len;
+  }
+  return null;
+}
+/* Coupe un paragraphe a une fin de ligne: la premiere partie reste sur la page, la seconde passe a la suivante.
+   Les tableaux, figures et questions ne sont jamais coupes. */
+function a4Split(p, maxH, lineH){
+  if(!p.lastChild) return null;
+  const total = p.textContent.length;
+  if(total < 60) return null;
+  const top = p.getBoundingClientRect().top;
+  const r = document.createRange();
+  const heightAt = function(n){
+    const pos = a4TextPos(p, n);
+    if(!pos) return 1e9;
+    try{ r.setStart(p, 0); r.setEnd(pos.node, pos.off); }catch(e){ return 1e9; }
+    const rects = r.getClientRects();
+    if(!rects.length) return 0;
+    let b = 0;
+    for(let k = 0; k < rects.length; k++){ const v = rects[k].bottom - top; if(v > b) b = v; }
+    return b;
+  };
+  // On garde au moins deux lignes pour la page suivante: pas de mot orphelin en haut de page.
+  const ph = p.getBoundingClientRect().height;
+  const lim = Math.min(maxH, ph - 2 * lineH);
+  if(lim < lineH * 2.2) return null;
+  let lo = 0, hi = total, best = 0;
+  while(lo <= hi){
+    const mid = (lo + hi) >> 1;
+    if(heightAt(mid) <= lim){ best = mid; lo = mid + 1; } else hi = mid - 1;
+  }
+  if(best < 40 || heightAt(best) < lineH * 1.9) return null;
+  const txt = p.textContent;
+  let cut = best;
+  const sp = txt.lastIndexOf(" ", cut);
+  if(sp > 40) cut = sp;
+  const pos = a4TextPos(p, cut);
+  if(!pos) return null;
+  const r2 = document.createRange();
+  r2.setStart(pos.node, pos.off);
+  r2.setEndAfter(p.lastChild);
+  const frag = r2.extractContents();
+  const p2 = document.createElement(p.tagName);
+  if(p.className) p2.className = p.className;
+  p2.appendChild(frag);
+  while(p2.firstChild && p2.firstChild.nodeType === 3 && !p2.firstChild.nodeValue.trim()) p2.removeChild(p2.firstChild);
+  if(p2.firstChild && p2.firstChild.nodeType === 3) p2.firstChild.nodeValue = p2.firstChild.nodeValue.replace(/^\s+/, "");
+  if(p.lastChild && p.lastChild.nodeType === 3) p.lastChild.nodeValue = p.lastChild.nodeValue.replace(/\s+$/, "");
+  if(!p2.textContent.trim()) return null;
+  p.parentNode.insertBefore(p2, p.nextSibling);
+  return p2;
+}
+function a4Build(host, html, run, forceW){
+  host.innerHTML = "";
+  const wrap = document.createElement("div"); wrap.className = "a4wrap"; host.appendChild(wrap);
+  const probe = a4Sheet(); probe.style.visibility = "hidden"; wrap.appendChild(probe); a4Height(probe);
+  const probeBody = probe.querySelector(".sheet-body");
+  const bodyW = forceW || probeBody.clientWidth;
+  const pageH = forceW ? Math.round(forceW * 297 / 210) - 70 : probeBody.clientHeight;
+  const meas = document.createElement("div");
+  meas.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;width:" + bodyW + "px";
+  meas.innerHTML = html; probeBody.appendChild(meas);
+  // renderRich sort tout dans un seul <div class="rich">: ce sont ses enfants qu'on repartit.
+  let root = meas;
+  while(root.children.length === 1 && root.firstElementChild.tagName === "DIV") root = root.firstElementChild;
+  const lineH = parseFloat(getComputedStyle(root).lineHeight) || 18;
+  const gap = 6;
+  // Unite de pagination: un bloc entier, ou un seul item de liste (une question ne se coupe pas).
+  const units = [];
+  Array.from(root.children).forEach(el => {
+    if((el.tagName === "UL" || el.tagName === "OL") && el.children.length > 1){
+      Array.from(el.children).forEach((li, k) => units.push({el: el, li: li, idx: k}));
+    } else {
+      units.push({el: el, li: null, idx: 0});
+    }
+  });
+  const hOf = u => ((u.li || u.el).getBoundingClientRect().height + gap);
+  const pages = []; let cur = [], used = 0;
+  const flushPage = function(){ pages.push(cur); cur = []; used = 0; };
+  const queue = units.slice();
+  let guard = 0;
+  while(queue.length && guard++ < 4000){
+    const u = queue[0];
+    const node = u.li || u.el;
+    const h = hOf(u);
+    const avail = pageH - used;
+    const isHead = !u.li && /^H[1-6]$/.test(node.tagName);
+    const nextH = (isHead && queue[1]) ? hOf(queue[1]) : 0;
+    if(h + nextH <= avail){ queue.shift(); cur.push(u); used += h; continue; }
+    if(isHead && cur.length){ flushPage(); continue; }
+    const splittable = !u.li && (node.tagName === "P" || node.tagName === "BLOCKQUOTE");
+    if(splittable && avail > lineH * 3){
+      const rest = a4Split(node, avail - gap - 4, lineH);
+      if(rest){ queue.shift(); cur.push(u); used = pageH; flushPage(); queue.unshift({el: rest, li: null, idx: 0}); continue; }
+    }
+    if(!cur.length){ queue.shift(); cur.push(u); used = h; flushPage(); continue; }
+    flushPage();
+  }
+  if(cur.length) flushPage();
+  pages.forEach((list, idx) => {
+    const s = a4Sheet(); wrap.appendChild(s); a4Height(s);
+    const body = s.querySelector(".sheet-body");
+    const rich = document.createElement("div"); rich.className = "rich"; body.appendChild(rich);
+    let lastEl = null, target = null, one = 0;
+    list.forEach(u => {
+      if(u.li){
+        if(u.el !== lastEl){
+          target = document.createElement(u.el.tagName);
+          if(u.el.className) target.className = u.el.className;
+          if(u.el.tagName === "OL" && u.idx > 0) target.start = u.idx + 1;
+          rich.appendChild(target); lastEl = u.el;
+        }
+        target.appendChild(u.li);
+      } else { rich.appendChild(u.el); lastEl = null; }
+    });
+    Array.from(rich.children).forEach(c => { one += c.getBoundingClientRect().height; });
+    s.querySelector(".sheet-run").textContent = run || "";
+    s.querySelector(".sheet-no").textContent = (idx + 1) + " / " + pages.length;
+    // Un seul bloc plus haut qu'une page (un long tableau): la feuille s'allonge au lieu de couper.
+    if(list.length === 1 && !list[0].li && one > body.clientHeight + 4) s.classList.add("tall");
+  });
+  probe.remove();
+  const first = wrap.querySelector(".sheet-body");
+  return {pages: pages.length, bodyW: first ? first.clientWidth : bodyW, usedW: bodyW};
+}
+/* La largeur utile peut changer quand la barre de defilement apparait: on refait la mise en page
+   une fois avec la largeur reelle, pour que la feuille garde exactement la proportion A4. */
+function a4Layout(host, html, run){
+  let forceW = 0, out = null;
+  for(let k = 0; k < 3; k++){
+    out = a4Build(host, html, run, forceW);
+    if(Math.abs(out.bodyW - out.usedW) <= 1) break;
+    forceW = out.bodyW;
+  }
+  window.__a4 = {usedW: out.usedW, bodyW: out.bodyW, pages: out.pages};
+  return out.pages;
+}
 async function openPackBody(id){
   const x = packItems.find(v => v.id === id); if(!x) return;
   if(profile.role !== "teacher" && packLocked(x)) return;
@@ -2503,8 +2717,7 @@ async function openPackBody(id){
     ((x.contentType === "video" && x.link) ? videoHtml(x.link, "video") : '') +
     (hasV ? '<button class="btn primary full" onclick="closeModal();openVideo(\'' + esc(x.id) + '\')"><i data-i=video></i> Voir la vidéo</button>' : '') +
     ((x.body || x.description) ? '<div class="expbtns"><button class="btn light" onclick="exportDoc(\'pdf\',\'pack\',\'' + esc(x.id) + '\')"><i data-i=file></i> PDF</button><button class="btn light" onclick="exportDoc(\'docx\',\'pack\',\'' + esc(x.id) + '\')"><i data-i=download></i> Word</button></div>' : '') +
-    renderRich(x.body, false, figs) +
-    (x.contentType === "carte" ? extraFigures(x.body, figs) : '') +
+    '<div id="a4host"></div>' +
     (quiz ? quizHtml(x, quiz, figs, prog) : '') +
     '<hr><div class="actions">' +
       '<button class="btn light" onclick="toggleLike(\'' + esc(x.id) + '\',\'pack\')">' + (liked ? "<i data-i=heart></i>" : "<i data-i=heart-o></i>") + ' ' + likes + '</button>' +
@@ -2514,6 +2727,19 @@ async function openPackBody(id){
     '<h3><i data-i=chat></i> Commentaires</h3><div id="commentList"></div>' +
     '<div class="field"><textarea id="commentInput" rows="2" maxlength="3000" placeholder="Votre commentaire"></textarea></div>' +
     '<button class="btn primary" onclick="addComment(\'' + esc(x.id) + '\',\'pack\')">Envoyer</button>';
+  // Le contenu va dans des feuilles A4; si la mise en page echoue, on retombe sur le rendu simple.
+  const a4host = $("a4host");
+  if(a4host){
+    const html = renderRich(x.body, false, figs) + (x.contentType === "carte" ? extraFigures(x.body, figs) : "");
+    const run = [x.level, x.chapter].filter(Boolean).join(" · ");
+    try{
+      const n = a4Layout(a4host, html, run);
+      const note = document.createElement("div");
+      note.className = "a4meta";
+      note.textContent = n + (n > 1 ? " pages" : " page") + " · format A4";
+      a4host.insertBefore(note, a4host.firstChild);
+    }catch(e){ a4host.innerHTML = html; }
+  }
   renderComments(id, "pack");
 }
 
