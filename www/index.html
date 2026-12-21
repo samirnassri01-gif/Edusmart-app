@@ -2264,6 +2264,8 @@ async function renderProgress(){
 /* FICHIER 6 — Pack: contenus en attente / approuvés, stockés dans Firestore (collection packContents).
    (Avant: localStorage, donc invisible pour les élèves.) */
 let packItems = [];
+/* Reglage par niveau: ce niveau est-il vendu comme un pack ? Un document par niveau dans packContents. */
+let levelPackFlags = {};
 
 async function loadPack(){
   const col = db.collection("packContents");
@@ -2271,7 +2273,13 @@ async function loadPack(){
     const snap = profile.role === "teacher"
       ? await col.get()
       : await col.where("status", "==", "approved").where("accessType", "in", ["public", "approved"]).get();
-    packItems = snap.docs.map(d => ({id: d.id, ...d.data()}));
+    const cfg = {}, items = [];
+    snap.docs.forEach(d => { const v = d.data() || {};
+      if(v.contentType === "config" && v.kind === "levelpack"){ cfg[normalizeLevel(v.level) || String(v.level || "")] = !!v.pack; }
+      else items.push({id: d.id, ...v});
+    });
+    levelPackFlags = cfg;
+    packItems = items;
   }catch(e){ console.warn("packContents", e); packItems = []; }
   // Un eleve ne voit que son niveau. Le professeur voit tout.
   const myLv = myLevel();
@@ -2283,6 +2291,53 @@ async function loadPack(){
   const cand = [];
   Object.keys(byKey).forEach(k => { if(byKey[k].length > 1) byKey[k].forEach(x => { cand.push(x); }); });
   if(cand.length){ try{ await packFillFp(cand); }catch(e){} }
+}
+/* ---- Pack par niveau: reglage professeur, un document par niveau, independant des autres. ---- */
+const LEVEL_PACK_LIST = ["1AC","2AC","3AC","TCS","1BAC","2BAC"];
+const levelIsPack = lv => !!levelPackFlags[normalizeLevel(lv) || lv || ""];
+function levelPackGate(x){
+  if(!profile || profile.role === "teacher") return false;
+  return levelIsPack(levelOf(x)) && !profile.approved;
+}
+async function levelPackSet(lv, on){
+  if(!profile || profile.role !== "teacher") return;
+  const L = normalizeLevel(lv) || lv;
+  try{
+    await db.collection("packContents").doc("levelpack-" + L).set({
+      contentType: "config", kind: "levelpack", level: L, pack: !!on, status: "approved",
+      accessType: "public", allowedGroups: [], allowedUsers: [], title: "Pack " + L,
+      description: "Reglage: ce niveau est vendu comme un pack.", updatedAt: TS(), createdBy: currentUser.uid
+    }, {merge: true});
+    levelPackFlags[L] = !!on;
+    await loadPack();
+    renderPacks();
+    if($("teacher") && profile.role === "teacher") renderTeacher();
+  }catch(e){ alert("" + firebaseError(e)); }
+}
+function levelPackModal(x){
+  const L = levelOf(x);
+  openModal('<div class="modalhead"><h2>' + esc(x.title) + '</h2><button class="close" onclick="closeModal()">×</button></div>' +
+    '<div class="lockbox"><div style="font-size:40px"><i data-i=lock></i></div>' +
+    '<h2>Pack ' + esc(L) + '</h2>' +
+    '<p>Ce contenu fait partie du pack ' + esc(L) + ', reserve aux eleves inscrits. Demande au professeur de t\'approuver pour y acceder.</p></div>');
+  return true;
+}
+function packLevelsBanner(){
+  const lv = [];
+  packItems.forEach(x => { const l = levelOf(x); if(l && lv.indexOf(l) < 0) lv.push(l); });
+  lv.sort();
+  if(!lv.length) return "";
+  return '<div class="chips">' + lv.map(l => {
+    const on = levelIsPack(l);
+    return '<span class="chip' + (on ? ' on' : '') + '">' + esc(l) + ' · ' + (on ? "Pack" : "Contenu libre") + '</span>';
+  }).join("") + '</div>';
+}
+function levelPackAdminHtml(){
+  return '<div class="grid">' + LEVEL_PACK_LIST.map(l => {
+    const on = levelIsPack(l);
+    return '<div class="card"><h3>' + esc(l) + '</h3><p>' + (on ? '<span class="pill"><i data-i=box></i> Pack — acces reserve</span>' : '<span class="pill"><i data-i=book></i> Contenu libre</span>') + '</p>' +
+      '<button class="btn ' + (on ? 'light' : 'primary') + '" onclick="levelPackSet(\'' + esc(l) + '\',' + (on ? 'false' : 'true') + ')">' + (on ? 'Repasser en contenu libre' : 'Passer en pack') + '</button></div>';
+  }).join("") + '</div>';
 }
 /* Les parties lourdes (vidéo, figures) sont dans la collection "packAssets" (un document par contenu), chargées seulement à l'ouverture.
    Anciens contenus: elles restent dans le document lui-même (champs videoJson / figuresJson). */
@@ -2355,7 +2410,7 @@ function renderPacks(){
       '<div class="chap-body">' + list.map(packRow).join("") + '</div></div>';
   }).join("");
   $("packs").innerHTML = '<div class="hero"><h1><i data-i=box></i> Pack EduSmart</h1><p>Contenus approuvés par le professeur.</p></div>' +
-    (profile.role === "teacher" ? packAdminHtml() : "") + chips + typeChips +
+    (profile.role === "teacher" ? packAdminHtml() : "") + packLevelsBanner() + chips + typeChips +
     (keys.length ? chapterHtml + (shown.length !== approved.length ? '<p class="muted" style="font-size:12.5px;margin:8px 2px">' + shown.length + ' contenus sur ' + approved.length + ' (filtre actif).</p>' : '')
       : '<div class="empty">' + (all.length && profile.role !== "teacher" ? "Rien à ouvrir pour le moment: le professeur programme les prochains contenus." : "Aucun contenu approuvé pour le moment.") + '</div>');
 }
@@ -2368,11 +2423,13 @@ function packRow(x){
   const when = w.state === "soon" ? '<div class="pwhen soon"><i data-i=clock></i> Ouvre le ' + esc(packDateTxt(w.at)) + '</div>'
     : w.state === "closed" ? '<div class="pwhen closed"><i data-i=lock></i> Fermé le ' + esc(packDateTxt(w.at)) + '</div>' : '';
   const teacherHint = (profile.role === "teacher" && w.state !== "open") ? when : '';
-  return '<div class="prow' + (w.state === "closed" ? ' locked' : '') + '" onclick="packOpen(\'' + esc(x.id) + '\')">' +
+  const gate = levelPackGate(x);
+  const gateHtml = gate ? '<div class="pwhen closed"><i data-i=lock></i> Pack ' + esc(levelOf(x)) + ' — acces reserve</div>' : '';
+  return '<div class="prow' + (w.state === "closed" || gate ? ' locked' : '') + '" onclick="packOpen(\'' + esc(x.id) + '\')">' +
     '<div class="pmain"><div class="pkick">' + kick + '</div>' +
     '<div class="ptitle">' + esc(x.title) + '</div>' +
     (d && !same ? '<div class="psub">' + esc(d) + '</div>' : '') +
-    (profile.role === "teacher" ? teacherHint : when) +
+    (profile.role === "teacher" ? teacherHint : when) + gateHtml +
     '</div><span class="pgo">' + (w.state === "closed" ? '<i data-i=lock></i>' : '›') + '</span></div>';
 }
 // Un appui sur la ligne ouvre la lecture; un contenu qui n'est qu'un lien s'ouvre dehors.
@@ -2388,6 +2445,7 @@ function packLocked(x){
 }
 function packOpen(id){
   const x = packItems.find(v => v.id === id); if(!x) return;
+  if(levelPackGate(x)) return levelPackModal(x);
   if(profile.role !== "teacher" && packLocked(x)) return;
   const link = safeUrl(x.link);
   const hasBody = !!(x.body || x.hasQuiz || x.hasAssets || x.hasVideo || x.hasFigures || (x.videoJson || "") || (x.figuresJson || "") || (x.quizJson || ""));
@@ -2685,6 +2743,7 @@ function a4Layout(host, html, run){
 }
 async function openPackBody(id){
   const x = packItems.find(v => v.id === id); if(!x) return;
+  if(levelPackGate(x)) return levelPackModal(x);
   if(profile.role !== "teacher" && packLocked(x)) return;
   const head = '<div class="modalhead"><h2>' + esc(x.title) + '</h2><button class="close" onclick="closeModal()">×</button></div>';
   const hasV = !!(x.videoJson || x.hasVideo);
@@ -3435,6 +3494,7 @@ async function renderTeacher(){
     '<div class="actions"><button class="btn primary" onclick="contentForm()"><i data-i=plus></i> Contenu</button><button class="btn gold" onclick="groupForm()"><i data-i=plus></i> Groupe</button><button class="btn light" onclick="openEdugenImport()"><i data-i=download></i> Import EduGen</button></div>' +
     '<div class="section-title"><h2>Élèves</h2></div><div class="grid">' + (students || '<div class="empty">Aucun élève inscrit.</div>') + '</div>' +
     '<div class="section-title"><h2>Groupes</h2></div><div class="grid">' + (groups || '<div class="empty">Aucun groupe.</div>') + '</div>' +
+    '<div class="section-title"><h2>Packs par niveau</h2></div>' + levelPackAdminHtml() +
     '<div class="section-title"><h2>Contenus</h2></div><div class="grid">' + (contents || '<div class="empty">Aucun contenu.</div>') + '</div>';
 }
 async function setApproved(uid, value){
