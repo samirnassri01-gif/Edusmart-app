@@ -2303,11 +2303,19 @@ async function levelPackSet(lv, on){
   if(!profile || profile.role !== "teacher") return;
   const L = normalizeLevel(lv) || lv;
   try{
-    await db.collection("packContents").doc("levelpack-" + L).set({
-      contentType: "config", kind: "levelpack", level: L, pack: !!on, status: "approved",
-      accessType: "public", allowedGroups: [], allowedUsers: [], title: "Pack " + L,
-      description: "Reglage: ce niveau est vendu comme un pack.", updatedAt: TS(), createdBy: currentUser.uid
-    }, {merge: true});
+    // Meme forme de document qu'un import EduGen: les regles Firestore exigent ces champs.
+    const data = {
+      packId: (LEVEL_TO_PACK[L] || "pack-2bac-pc"), level: L, subject: "Physique", chapter: "",
+      contentType: "config", title: "Pack " + L,
+      description: "Reglage: ce niveau est vendu comme un pack.",
+      body: "", link: "", status: "approved", accessType: "approved",
+      allowedGroups: [], allowedUsers: [], source: "edugen",
+      createdBy: currentUser.uid, createdAt: TS(),
+      kind: "levelpack", pack: !!on, updatedAt: TS()
+    };
+    const b = db.batch();
+    b.set(db.collection("packContents").doc("levelpack-" + L), data);
+    await b.commit();
     levelPackFlags[L] = !!on;
     await loadPack();
     renderPacks();
