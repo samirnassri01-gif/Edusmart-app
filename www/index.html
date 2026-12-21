@@ -345,6 +345,15 @@ i[data-i=x]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/
 .ptitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:15px;line-height:1.28;color:var(--tx)}
 .psub{display:block;margin-top:1px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pbadge{flex:0 0 auto;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:#fdeaea;color:#b91c1c;white-space:nowrap}
+.pack-filter{margin:8px 0 0;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
+.pack-filter>summary{display:flex;align-items:center;gap:9px;padding:13px 12px;font-weight:700;font-size:14.5px;cursor:pointer;list-style:none;min-height:50px}
+.pack-filter>summary::-webkit-details-marker{display:none}
+.pack-filter>summary .fval{margin-left:auto;font-weight:800;color:#0b3b82;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pack-filter>summary .fchev{color:#94a3b8;font-size:20px;line-height:1;transform:rotate(90deg);transition:transform .15s}
+.pack-filter[open]>summary .fchev{transform:rotate(-90deg)}
+.fopts{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px}
+.fopt{border:1px solid var(--border);background:#f8fafc;border-radius:999px;padding:9px 13px;font-size:13.5px;font-weight:700;color:#334155;min-height:38px}
+.fopt.on{background:#0b3b82;color:#fff;border-color:#0b3b82}
 </style>
 </head>
 <body>
@@ -2385,7 +2394,10 @@ async function packAssets(x){
 const typeLabel = id => (CONTENT_TYPES.find(t => t.id === id) || {label: id}).label;
 const packName = id => (PACK_CATALOG.find(p => p.id === id) || {name: id}).name;
 
-let packLevelFilter = "", packTypeFilter = "";
+let packLevelFilter = "", packTypeFilter = "", packFilterOpen = "";
+function packFilterToggle(which){ packFilterOpen = (packFilterOpen === which) ? "" : which; renderPacks(); }
+function packPickLevel(l){ packLevelFilter = l || ""; packFilterOpen = ""; renderPacks(); }
+function packPickType(t){ packTypeFilter = t || ""; packFilterOpen = ""; renderPacks(); }
 function setPackLevel(l){ packLevelFilter = l || ""; renderPacks(); }
 function setPackType(t){ packTypeFilter = t || ""; renderPacks(); }
 // Numero du chapitre dans le programme de son niveau (champ 0 de la table): "06" pour Dipole RC.
@@ -2414,13 +2426,15 @@ function renderPacks(){
   approved.forEach(x => { const l = x.level || ""; if(l && levels.indexOf(l) < 0) levels.push(l); });
   levels.sort();
   // Filtre affiche seulement si le Pack contient plus d'un niveau. « Tous » par defaut: rien ne disparait.
-  const chips = levels.length > 1 ? '<div class="chips">' +
-    ['', ...levels].map(l => '<button class="chip' + ((packLevelFilter || "") === l ? ' on' : '') + '" onclick="setPackLevel(\'' + esc(l) + '\')">' + (l ? esc(l) : "Tous") + '</button>').join("") + '</div>' : '';
+  const levelRow = levels.length > 1 ? '<details class="pack-filter"' + (packFilterOpen === "level" ? ' open' : '') + ' ontoggle="if(this.open){packFilterOpen=\'level\'}">' +
+    '<summary><i data-i=folder></i> Niveau <span class="fval">' + (packLevelFilter ? esc(packLevelFilter) : "Tous les niveaux") + '</span><span class="fchev">\u203a</span></summary>' +
+    '<div class="fopts">' + ['', ...levels].map(l => '<button class="fopt' + ((packLevelFilter || "") === l ? ' on' : '') + '" onclick="packPickLevel(\'' + esc(l) + '\')">' + (l ? esc(l) : "Tous les niveaux") + '</button>').join("") + '</div></details>' : '';
   const types = [];
   approved.forEach(x => { const t = x.contentType || "cours"; if(types.indexOf(t) < 0) types.push(t); });
   types.sort((a, b) => PACK_TYPE_ORDER.indexOf(a) - PACK_TYPE_ORDER.indexOf(b));
-  const typeChips = types.length > 1 ? '<div class="chips xscroll">' +
-    ['', ...types].map(t => '<button class="chip' + ((packTypeFilter || "") === t ? ' on' : '') + '" onclick="setPackType(\'' + esc(t) + '\')">' + (t ? esc(typeLabel(t)) : "Tous types") + '</button>').join("") + '</div>' : '';
+  const typeRow = types.length > 1 ? '<details class="pack-filter"' + (packFilterOpen === "type" ? ' open' : '') + ' ontoggle="if(this.open){packFilterOpen=\'type\'}">' +
+    '<summary><i data-i=file></i> Type de contenu <span class="fval">' + (packTypeFilter ? esc(typeLabel(packTypeFilter)) : "Tous les types") + '</span><span class="fchev">\u203a</span></summary>' +
+    '<div class="fopts">' + ['', ...types].map(t => '<button class="fopt' + ((packTypeFilter || "") === t ? ' on' : '') + '" onclick="packPickType(\'' + esc(t) + '\')">' + (t ? esc(typeLabel(t)) : "Tous les types") + '</button>').join("") + '</div></details>' : '';
   const shown = approved
     .filter(x => !packLevelFilter || (x.level || "") === packLevelFilter)
     .filter(x => !packTypeFilter || (x.contentType || "cours") === packTypeFilter);
@@ -2455,7 +2469,7 @@ function renderPacks(){
     return '<div class="chap"><div class="chap-head"><h2>' + (no ? esc(no) + ' · ' : '') + esc(k) + '</h2><span class="chap-meta">' + esc(meta) + '</span></div>' + sections + '</div>';
   }).join("");
   $("packs").innerHTML = '<div class="hero"><h1><i data-i=box></i> Pack EduSmart</h1><p>Contenus approuvés par le professeur.</p></div>' +
-    (profile.role === "teacher" ? packAdminHtml() : "") + packLevelsBanner() + chips + typeChips +
+    (profile.role === "teacher" ? packAdminHtml() : "") + levelRow + typeRow +
     (keys.length ? chapterHtml + (shown.length !== approved.length ? '<p class="muted" style="font-size:12.5px;margin:8px 2px">' + shown.length + ' contenus sur ' + approved.length + ' (filtre actif).</p>' : '')
       : '<div class="empty">' + (all.length && profile.role !== "teacher" ? "Rien à ouvrir pour le moment: le professeur programme les prochains contenus." : "Aucun contenu approuvé pour le moment.") + '</div>');
 }
