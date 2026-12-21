@@ -322,6 +322,30 @@ i[data-i=more]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/20
 i[data-i=clock]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M12 7v5l3 2%22/%3E%3C/svg%3E")}
 i[data-i=x]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M18 6 6 18M6 6l12 12%22/%3E%3C/svg%3E")}
 </style>
+<style>
+/* ---- Pack: une section par type de contenu, une couleur et une icone par type ---- */
+.pgroup{margin:14px 0 0}
+.pgroup-head{display:flex;align-items:center;gap:8px;padding:2px 4px 7px;font-size:12.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#334155}
+.pgroup-head .pico{width:26px;height:26px;border-radius:9px;background:var(--ptc-soft);color:var(--ptc);display:inline-flex;align-items:center;justify-content:center}
+.pgroup-head .pico i{width:16px;height:16px}
+.pcount{margin-left:auto;min-width:22px;text-align:center;font-size:12px;font-weight:800;color:#fff;background:var(--ptc);border-radius:999px;padding:1px 7px}
+.pitems{display:none;background:#fff;border:1px solid var(--border);border-left:4px solid var(--ptc);border-radius:14px;padding:0 12px;box-shadow:var(--shadow)}
+.pgroup.open .pitems{display:block}
+.pgroup{width:100%;box-sizing:border-box}
+.pgroup-head{box-sizing:border-box;width:100%;max-width:100%;display:flex;align-items:center;gap:8px;border:0;background:#fff;border:1px solid var(--border);border-left:4px solid var(--ptc);border-radius:14px;padding:10px 12px;min-height:52px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.pgroup-head .plabel{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgroup.open .pgroup-head{border-radius:14px 14px 0 0;border-bottom-color:#eef2f7}
+.pgroup-head .pchev{flex:0 0 auto;color:#94a3b8;font-size:20px;line-height:1;transition:transform .15s;transform:rotate(90deg)}
+.pgroup.open .pgroup-head .pchev{transform:rotate(-90deg)}
+.prow{padding:12px 0;min-height:56px;align-items:flex-start}
+.prow .pico{margin-top:1px}
+.prow .pgo{margin-top:2px}
+.prow .pico{flex:0 0 auto;width:32px;height:32px;border-radius:10px;background:var(--ptc-soft);color:var(--ptc);display:flex;align-items:center;justify-content:center}
+.prow .pico i{width:17px;height:17px}
+.ptitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:15px;line-height:1.28;color:var(--tx)}
+.psub{display:block;margin-top:1px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbadge{flex:0 0 auto;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:#fdeaea;color:#b91c1c;white-space:nowrap}
+</style>
 </head>
 <body>
 <div id="authView" class="auth">
@@ -2405,7 +2429,8 @@ function renderPacks(){
   // Chapitres dans l'ordre du programme; les inconnus ensuite, « Autres » en dernier.
   const keys = Object.keys(byChapter).sort((a, b) => chapterRank(a) - chapterRank(b) || a.localeCompare(b, "fr"));
   const ai = keys.indexOf("Autres"); if(ai >= 0){ keys.splice(ai, 1); keys.push("Autres"); }
-  const chapterHtml = keys.map(k => {
+  const chapterHtml = keys.map(k0 => {
+    const k = k0;
     const list = orderChapter(byChapter[k]);
     const lv = [], subj = [];
     list.forEach(x => {
@@ -2414,16 +2439,83 @@ function renderPacks(){
     });
     const meta = [subj.join(" · "), lv.join(" · "), list.length + (list.length > 1 ? " contenus" : " contenu")].filter(Boolean).join(" · ");
     const no = chapterNo(k);
-    return '<div class="chap"><div class="chap-head"><h2>' + (no ? esc(no) + ' · ' : '') + esc(k) + '</h2><span class="chap-meta">' + esc(meta) + '</span></div>' +
-      '<div class="chap-body">' + list.map(packRow).join("") + '</div></div>';
+    const byType = {};
+    list.forEach(x => { const ty = x.contentType || "cours"; (byType[ty] = byType[ty] || []).push(x); });
+    const order = PACK_SECTION_ORDER.filter(ty => byType[ty]).concat(Object.keys(byType).filter(ty => PACK_SECTION_ORDER.indexOf(ty) < 0));
+    const lvlOfChapter = (list[0] && levelOf(list[0])) || "";
+    const sections = order.map(ty => {
+      const st = packTypeStyle(ty);
+      const k = packGroupKey(lvlOfChapter, k0, ty), open = packGroupIsOpen(k);
+      return '<section class="pgroup' + (open ? ' open' : '') + '" style="--ptc:' + st.c + ';--ptc-soft:' + st.soft + '">' +
+        '<button class="pgroup-head" aria-expanded="' + (open ? 'true' : 'false') + '" onclick="packGroupToggle(this, \'' + esc(k) + '\')">' +
+        '<span class="pico"><i data-i=' + st.icon + '></i></span><span class="plabel">' + esc(st.label) + '</span>' +
+        '<span class="pcount">' + byType[ty].length + '</span><span class="pchev">\u203a</span></button>' +
+        '<div class="pitems">' + byType[ty].map(x => packRow(x, ty)).join("") + '</div></section>';
+    }).join("");
+    return '<div class="chap"><div class="chap-head"><h2>' + (no ? esc(no) + ' · ' : '') + esc(k) + '</h2><span class="chap-meta">' + esc(meta) + '</span></div>' + sections + '</div>';
   }).join("");
   $("packs").innerHTML = '<div class="hero"><h1><i data-i=box></i> Pack EduSmart</h1><p>Contenus approuvés par le professeur.</p></div>' +
     (profile.role === "teacher" ? packAdminHtml() : "") + packLevelsBanner() + chips + typeChips +
     (keys.length ? chapterHtml + (shown.length !== approved.length ? '<p class="muted" style="font-size:12.5px;margin:8px 2px">' + shown.length + ' contenus sur ' + approved.length + ' (filtre actif).</p>' : '')
       : '<div class="empty">' + (all.length && profile.role !== "teacher" ? "Rien à ouvrir pour le moment: le professeur programme les prochains contenus." : "Aucun contenu approuvé pour le moment.") + '</div>');
 }
-// Une ligne par contenu: le type en petit, le titre, la description seulement si elle dit autre chose que le titre.
-function packRow(x){
+// Ordre des sections dans un chapitre, et style unique par type (meme couleur et meme icone partout).
+const PACK_SECTION_ORDER = ["cours","resume","carte","video","exercice","controle","national","correction"];
+const PACK_TYPE_STYLE = {
+  cours:      {c:"#0b3b82", soft:"#e8effc", icon:"book",     label:"Cours"},
+  resume:     {c:"#0f766e", soft:"#e3f4f2", icon:"bookmark", label:"Résumé"},
+  carte:      {c:"#6d28d9", soft:"#efe9fd", icon:"bulb",     label:"Carte mentale"},
+  video:      {c:"#0369a1", soft:"#e4f1fa", icon:"video",    label:"Vidéo"},
+  exercice:   {c:"#b45309", soft:"#fcf0e2", icon:"edit",     label:"Exercices"},
+  controle:   {c:"#b91c1c", soft:"#fcecec", icon:"file",     label:"Contrôle"},
+  national:   {c:"#7c2d12", soft:"#fbeae4", icon:"trophy",   label:"Examen national"},
+  correction: {c:"#475569", soft:"#eef2f7", icon:"check",    label:"Corrections"}
+};
+// Etat ouvert/ferme de chaque groupe, garde par chapitre et par type (memoire de l'appareil).
+function packGroupsState(){ try{ return JSON.parse(localStorage.getItem("packGroups") || "{}"); }catch(e){ return {}; } }
+function packGroupKey(level, chapter, type){ return [level || "", chapter || "", type || "cours"].join("|"); }
+function packGroupIsOpen(k){ return !!packGroupsState()[k]; }
+function packGroupToggle(btn, k){
+  const sec = btn.parentNode, open = !sec.classList.contains("open");
+  const st = packGroupsState();
+  if(open) st[k] = true; else delete st[k];
+  try{ localStorage.setItem("packGroups", JSON.stringify(st)); }catch(e){}
+  sec.classList.toggle("open", open);
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+function packTypeStyle(t){ return PACK_TYPE_STYLE[t] || {c:"#0b3b82", soft:"#e8effc", icon:"file", label:typeLabel(t)}; }
+// Coupe sur un mot entier, jamais au milieu.
+function cutWords(s, n){
+  s = String(s || "").replace(/\s+/g, " ").trim();
+  if(s.length <= n) return s;
+  const cut = s.slice(0, n), i = cut.lastIndexOf(" ");
+  return ((i > n * 0.55) ? cut.slice(0, i) : cut).replace(/[\s,;:.\u2013\u2014-]+$/, "") + "…";
+}
+// Le type est deja dit par la section: on l'enleve du titre. « Exercice 1 » reste.
+function packItemTitle(x){
+  const t = String(x.title || "").trim();
+  const stripped = t.replace(/\s+[\u2013\u2014-]\s*(cours|résumé|resume|carte mentale|vidéo|video|contrôle|controle|examen national|correction)\s*$/i, "").trim();
+  return stripped.length >= 6 ? stripped : t;
+}
+function packRow(x, type){
+  const t = type || x.contentType || "cours";
+  const st = packTypeStyle(t);
+  const d = String(x.description || "").trim();
+  const same = d && d.toLowerCase().replace(/\s+/g, " ") === String(x.title || "").toLowerCase().replace(/\s+/g, " ");
+  const w = packWhen(x);
+  const gate = levelPackGate(x);
+  const badge = w.state === "soon" ? '<span class="pbadge">Ouvre le ' + esc(packDateTxt(w.at)) + '</span>'
+    : w.state === "closed" ? '<span class="pbadge">Fermé</span>'
+    : gate ? '<span class="pbadge">Pack ' + esc(levelOf(x)) + '</span>' : '';
+  const sub = (d && !same) ? cutWords(d, 56) : "";
+  return '<div class="prow' + ((w.state === "closed" || gate) ? ' locked' : '') + '" onclick="packOpen(\'' + esc(x.id) + '\')">' +
+    '<span class="pico"><i data-i=' + st.icon + '></i></span>' +
+    '<span class="pmain"><span class="ptitle">' + esc(cutWords(packItemTitle(x), 96)) + '</span>' +
+    (sub ? '<span class="psub">' + esc(sub) + '</span>' : '') + '</span>' + badge +
+    '<span class="pgo">' + ((w.state === "closed" || gate) ? '<i data-i=lock></i>' : '\u203a') + '</span></div>';
+}
+// (ancien packRow remplace)
+function packRowLegacy(x){
   const kick = esc(typeLabel(x.contentType || "cours")) + (x.hasQuiz ? ' · <b>quiz</b>' : '');
   const d = String(x.description || "").trim();
   const same = d && d.toLowerCase().replace(/\s+/g, " ") === String(x.title || "").toLowerCase().replace(/\s+/g, " ");
