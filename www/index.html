@@ -2264,7 +2264,7 @@ async function renderProgress(){
 /* FICHIER 6 — Pack: contenus en attente / approuvés, stockés dans Firestore (collection packContents).
    (Avant: localStorage, donc invisible pour les élèves.) */
 let packItems = [];
-/* Reglage par niveau: ce niveau est-il vendu comme un pack ? Un document par niveau dans packContents. */
+/* Réglage par niveau: ce niveau est-il vendu comme un pack ? Un document par niveau dans packContents. */
 let levelPackFlags = {};
 
 async function loadPack(){
@@ -2292,7 +2292,7 @@ async function loadPack(){
   Object.keys(byKey).forEach(k => { if(byKey[k].length > 1) byKey[k].forEach(x => { cand.push(x); }); });
   if(cand.length){ try{ await packFillFp(cand); }catch(e){} }
 }
-/* ---- Pack par niveau: reglage professeur, un document par niveau, independant des autres. ---- */
+/* ---- Pack par niveau : réglage professeur, un document par niveau, independant des autres. ---- */
 const LEVEL_PACK_LIST = ["1AC","2AC","3AC","TCS","1BAC","2BAC"];
 const levelIsPack = lv => !!levelPackFlags[normalizeLevel(lv) || lv || ""];
 function levelPackGate(x){
@@ -2307,7 +2307,7 @@ async function levelPackSet(lv, on){
     const data = {
       packId: (LEVEL_TO_PACK[L] || "pack-2bac-pc"), level: L, subject: "Physique", chapter: "",
       contentType: "config", title: "Pack " + L,
-      description: "Reglage: ce niveau est vendu comme un pack.",
+      description: "Réglage : ce niveau est vendu comme un pack.",
       body: "", link: "", status: "approved", accessType: "approved",
       allowedGroups: [], allowedUsers: [], source: "edugen",
       createdBy: currentUser.uid, createdAt: TS(),
@@ -2327,7 +2327,7 @@ function levelPackModal(x){
   openModal('<div class="modalhead"><h2>' + esc(x.title) + '</h2><button class="close" onclick="closeModal()">×</button></div>' +
     '<div class="lockbox"><div style="font-size:40px"><i data-i=lock></i></div>' +
     '<h2>Pack ' + esc(L) + '</h2>' +
-    '<p>Ce contenu fait partie du pack ' + esc(L) + ', reserve aux eleves inscrits. Demande au professeur de t\'approuver pour y acceder.</p></div>');
+    '<p>Ce contenu fait partie du pack ' + esc(L) + ', réservé aux élèves inscrits. Demande au professeur de t\'approuver pour y accéder.</p></div>');
   return true;
 }
 function packLevelsBanner(){
@@ -2343,7 +2343,7 @@ function packLevelsBanner(){
 function levelPackAdminHtml(){
   return '<div class="grid">' + LEVEL_PACK_LIST.map(l => {
     const on = levelIsPack(l);
-    return '<div class="card"><h3>' + esc(l) + '</h3><p>' + (on ? '<span class="pill"><i data-i=box></i> Pack — acces reserve</span>' : '<span class="pill"><i data-i=book></i> Contenu libre</span>') + '</p>' +
+    return '<div class="card"><h3>' + esc(l) + '</h3><p>' + (on ? '<span class="pill"><i data-i=box></i> Pack — accès réservé</span>' : '<span class="pill"><i data-i=book></i> Contenu libre</span>') + '</p>' +
       '<button class="btn ' + (on ? 'light' : 'primary') + '" onclick="levelPackSet(\'' + esc(l) + '\',' + (on ? 'false' : 'true') + ')">' + (on ? 'Repasser en contenu libre' : 'Passer en pack') + '</button></div>';
   }).join("") + '</div>';
 }
@@ -2432,7 +2432,7 @@ function packRow(x){
     : w.state === "closed" ? '<div class="pwhen closed"><i data-i=lock></i> Fermé le ' + esc(packDateTxt(w.at)) + '</div>' : '';
   const teacherHint = (profile.role === "teacher" && w.state !== "open") ? when : '';
   const gate = levelPackGate(x);
-  const gateHtml = gate ? '<div class="pwhen closed"><i data-i=lock></i> Pack ' + esc(levelOf(x)) + ' — acces reserve</div>' : '';
+  const gateHtml = gate ? '<div class="pwhen closed"><i data-i=lock></i> Pack ' + esc(levelOf(x)) + ' — accès réservé</div>' : '';
   return '<div class="prow' + (w.state === "closed" || gate ? ' locked' : '') + '" onclick="packOpen(\'' + esc(x.id) + '\')">' +
     '<div class="pmain"><div class="pkick">' + kick + '</div>' +
     '<div class="ptitle">' + esc(x.title) + '</div>' +
