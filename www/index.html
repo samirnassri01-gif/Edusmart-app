@@ -3734,9 +3734,17 @@ function hclSimEntry(){
 function renderLabo(){
   const box = $("labo"); if(!box) return;
   box.innerHTML = '<div class="hero"><h1><i data-i=bulb></i> Laboratoire</h1><p>Expériences interactives de physique-chimie.</p></div><div id="laboHost"></div>';
-  const host = $("laboHost"), e = hclSimEntry();
-  if(!host) return;
-  if(!e){ host.innerHTML = '<div class="empty">La simulation n\'est pas disponible dans cette version.</div>'; return; }
+  mountLaboTry(0);
+}
+// Le module s'enregistre au chargement de la page : on retente 2,4 s avant de dire qu'il manque.
+function mountLaboTry(n){
+  const host = $("laboHost"); if(!host) return;
+  const e = hclSimEntry();
+  if(!e){
+    if(n < 12){ setTimeout(function(){ mountLaboTry(n + 1); }, 200); return; }
+    host.innerHTML = '<div class="empty">La simulation n\'est pas disponible dans cette version.</div>';
+    return;
+  }
   try{ e.build(host); }catch(err){ host.innerHTML = '<div class="empty">La simulation n\'a pas pu démarrer.</div>'; return; }
   // Le film de l'experience (10 Mo) n'est pas livre dans EduSmart : on retire son bouton plutot que d'afficher un bouton mort.
   const film = host.querySelector('button[onclick="hxFilm()"]');
