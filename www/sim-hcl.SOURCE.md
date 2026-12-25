@@ -32,5 +32,6 @@ Puis remplacer `www/sim-hcl.js` dans le dépôt et vérifier que l'empreinte a c
 - `laboCard()` : la carte posée dans le chapitre 3AC « Réactions de quelques métaux avec les solutions
   acides et basiques » et l'entrée « Laboratoire » du menu Plus ;
 - une feuille de style `#laboHost` pour les classes `card`, `cardh`, `mu`, `sec`, `btn` du module ;
-- le retrait du bouton « Voir le film de l'expérience » : le film (`hcl-film.mp4`, 10,2 Mo) n'est pas livré
-  dans EduSmart.
+- le film de l'expérience est livré dans `www/hcl-film.mp4` (10 255 919 octets, sha256
+  `575c5d0b3b4c1dd22e2f9e7448e9ded228e9c30ec11c5c3535d6dcb56959d950`), identique à celui du build 246
+  d'EduGen ; le bouton « Voir le film de l'expérience » du module le lit en relatif.

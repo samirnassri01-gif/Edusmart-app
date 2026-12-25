@@ -3745,10 +3745,7 @@ function mountLaboTry(n){
     host.innerHTML = '<div class="empty">La simulation n\'est pas disponible dans cette version.</div>';
     return;
   }
-  try{ e.build(host); }catch(err){ host.innerHTML = '<div class="empty">La simulation n\'a pas pu démarrer.</div>'; return; }
-  // Le film de l'experience (10 Mo) n'est pas livre dans EduSmart : on retire son bouton plutot que d'afficher un bouton mort.
-  const film = host.querySelector('button[onclick="hxFilm()"]');
-  if(film && film.parentNode) film.parentNode.removeChild(film);
+  try{ e.build(host); }catch(err){ host.innerHTML = '<div class="empty">La simulation n\'a pas pu démarrer.</div>'; }
 }
 function laboCard(){
   return '<button class="labo-card" onclick="go(\'labo\')">' +
