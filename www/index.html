@@ -2487,7 +2487,7 @@ function renderPacks(){
         '<div class="pitems">' + byType[ty].map(x => packRow(x, ty)).join("") + '</div></section>';
     }).join("");
     // Le chapitre des metaux en 3AC porte aussi la simulation interactive (module partage avec EduGen).
-    const simHere = list.some(x => x.level === "3AC" && (x.chapter || "") === "Réaction de quelques métaux avec les solutions acides et basiques");
+    const simHere = list.some(x => x.level === "3AC" && /^R[ée]actions? de quelques m[ée]taux/i.test(x.chapter || ""));
     return '<div class="chap"><div class="chap-head"><h2>' + (no ? esc(no) + ' · ' : '') + esc(k) + '</h2><span class="chap-meta">' + esc(meta) + '</span></div>' + (simHere ? laboCard() : '') + sections + '</div>';
   }).join("");
   $("packs").innerHTML = '<div class="hero"><h1><i data-i=box></i> Pack EduSmart</h1><p>Contenus approuvés par le professeur.</p></div>' +
