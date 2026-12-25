@@ -395,10 +395,30 @@ i[data-i=x]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/
     <section id="videos" class="view"></section>
     <section id="exams" class="view"></section>
     <section id="progress" class="view"></section>
+    <section id="labo" class="view"></section>
     <section id="profile" class="view"></section>
     <section id="teacher" class="view"></section>
   </main>
   <nav class="bottomnav">
+<style>
+/* Laboratoire : la simulation garde son rendu d'origine (classes card/cardh/mu/sec/btn). */
+#laboHost .card{margin:0 0 10px;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+#laboHost .cardh{font-weight:800;font-size:15px;margin:0 0 6px}
+#laboHost .mu{color:var(--muted);font-size:13px;line-height:1.45}
+#laboHost .sec{display:block;padding:8px 0;border-top:1px solid var(--border)}
+#laboHost .sec:first-child{border-top:0}
+#laboHost .btn{background:#eef2f9;color:#1e293b;border-radius:12px;font-weight:700;font-size:14px;padding:11px 16px;border:0}
+#laboHost .btn.sm{padding:9px 12px;font-size:13px}
+#laboHost .btn.sec{background:#eef2f9;color:#1e293b}
+#laboHost .btn[disabled]{opacity:.5}
+#laboHost svg{max-width:100%;height:auto}
+.labo-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(135deg,#eef4ff,#e6f0ff);border:1px solid #d3e0f7;border-radius:16px;padding:12px 14px;margin:0 0 10px;color:#0b3b82}
+.labo-card .labo-ico{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none;font-size:19px}
+.labo-card .labo-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.labo-card .labo-txt b{font-size:14px}
+.labo-card .labo-txt span{font-size:12px;color:#475569;line-height:1.35}
+.labo-card .labo-go{font-size:12px;font-weight:800;color:#1d4ed8;flex:none}
+</style>
     <button class="navbtn active" data-view="home" onclick="go('home')"><i data-i=home></i><span>Accueil</span></button>
     <button class="navbtn" data-view="courses" onclick="go('courses')"><i data-i=book></i><span>Cours</span></button>
     <button class="navbtn" data-view="packs" onclick="go('packs')"><i data-i=box></i><span>Pack</span></button>
@@ -2466,7 +2486,9 @@ function renderPacks(){
         '<span class="pcount">' + byType[ty].length + '</span><span class="pchev">\u203a</span></button>' +
         '<div class="pitems">' + byType[ty].map(x => packRow(x, ty)).join("") + '</div></section>';
     }).join("");
-    return '<div class="chap"><div class="chap-head"><h2>' + (no ? esc(no) + ' · ' : '') + esc(k) + '</h2><span class="chap-meta">' + esc(meta) + '</span></div>' + sections + '</div>';
+    // Le chapitre des metaux en 3AC porte aussi la simulation interactive (module partage avec EduGen).
+    const simHere = list.some(x => x.level === "3AC" && /^R[ée]actions? de quelques m[ée]taux/i.test(x.chapter || ""));
+    return '<div class="chap"><div class="chap-head"><h2>' + (no ? esc(no) + ' · ' : '') + esc(k) + '</h2><span class="chap-meta">' + esc(meta) + '</span></div>' + (simHere ? laboCard() : '') + sections + '</div>';
   }).join("");
   $("packs").innerHTML = '<div class="hero"><h1><i data-i=box></i> Pack EduSmart</h1><p>Contenus approuvés par le professeur.</p></div>' +
     (profile.role === "teacher" ? packAdminHtml() : "") + levelRow + typeRow +
@@ -3702,6 +3724,36 @@ function renderAll(){
   renderTypeView("exams", "exam", "<i data-i=file></i> Examens");
   renderProfile();
 }
+/* ---- Laboratoire : experience HCl + metaux, module partage avec EduGen (www/sim-hcl.js). ---- */
+window.__egSims = window.__egSims || {list: [], open: function(){}, inject: function(){}};
+function hclSimEntry(){
+  const l = (window.__egSims && window.__egSims.list) || [];
+  for(let i = 0; i < l.length; i++){ if(l[i] && l[i].key === "hcl" && typeof l[i].build === "function") return l[i]; }
+  return null;
+}
+function renderLabo(){
+  const box = $("labo"); if(!box) return;
+  box.innerHTML = '<div class="hero"><h1><i data-i=bulb></i> Laboratoire</h1><p>Expériences interactives de physique-chimie.</p></div><div id="laboHost"></div>';
+  mountLaboTry(0);
+}
+// Le module s'enregistre au chargement de la page : on retente 2,4 s avant de dire qu'il manque.
+function mountLaboTry(n){
+  const host = $("laboHost"); if(!host) return;
+  const e = hclSimEntry();
+  if(!e){
+    if(n < 12){ setTimeout(function(){ mountLaboTry(n + 1); }, 200); return; }
+    host.innerHTML = '<div class="empty">La simulation n\'est pas disponible dans cette version.</div>';
+    return;
+  }
+  try{ e.build(host); }catch(err){ host.innerHTML = '<div class="empty">La simulation n\'a pas pu démarrer.</div>'; }
+}
+function laboCard(){
+  return '<button class="labo-card" onclick="go(\'labo\')">' +
+    '<span class="labo-ico"><i data-i=bulb></i></span>' +
+    '<span class="labo-txt"><b>Simulation : acide chlorhydrique et métaux</b>' +
+    '<span>Quatre tubes, un seul geste : verse l\'acide et regarde chaque métal.</span></span>' +
+    '<span class="labo-go">Ouvrir \u203a</span></button>';
+}
 function go(view){
   if(view === "teacher" && (!profile || profile.role !== "teacher")) return alert("Page réservée au professeur.");
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
@@ -3710,6 +3762,8 @@ function go(view){
   $(view).classList.add("active");
   if(view === "progress") renderProgress();
   if(view === "teacher") renderTeacher();
+  if(view === "labo") renderLabo();
+  else { const lb = $("labo"); if(lb) lb.innerHTML = ""; }
   window.scrollTo(0, 0);
 }
 function renderHome(){
@@ -3756,12 +3810,13 @@ async function saveName(){
 
 // Menu « Plus »: vues secondaires (pas de nouvelle logique de données).
 function openMore(){
-  const items = [["videos","video","Vidéos"],["exams","file","Examens"],["progress","chart","Progression"]];
+  const items = [["labo","bulb","Laboratoire"],["videos","video","Vidéos"],["exams","file","Examens"],["progress","chart","Progression"]];
   if(profile && profile.role === "teacher") items.push(["teacher","shield","Gestion professeur"]);
   openModal('<div class="modalhead"><h2>Plus</h2><button class="close" onclick="closeModal()"><i data-i=x></i></button></div><div class="menulist">' +
     items.map(i => '<button class="menuitem" onclick="closeModal();go(\'' + i[0] + '\')"><span class="tile"><i data-i=' + i[1] + '></i></span>' + i[2] + '</button>').join("") + '</div>');
 }
 
 </script>
+<script src="sim-hcl.js"></script>
 </body>
 </html>
