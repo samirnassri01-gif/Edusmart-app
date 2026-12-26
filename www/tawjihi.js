@@ -154,7 +154,7 @@
     if(!r) return '';
     var out = '<div class="egtw-rec">'
       + '<div><span class="egtw-pill ' + recTone(r.status) + '">' + esc(recStatusLabel(r.status)) + '</span>'
-      + (r.valid_until ? '<span style="font-size:12px;color:#475569">valable jusqu\'à <b>' + esc(r.valid_until) + '</b></span>' : '<span style="font-size:12px;color:#475569">aucune échéance au tableau</span>')
+      + '<span style="font-size:12px;color:#475569"> · ' + (r.valid_until ? 'valable jusqu\'à <b>' + esc(r.valid_until) + '</b>' : 'aucune échéance au tableau') + '</span>'
       + '</div>'
       + (r.decree ? '<div class="egtw-src">Décret ' + esc(r.decree) + '</div>' : '')
       + (r.note ? '<div class="egtw-warnbox">' + esc(r.note) + '</div>' : '')
