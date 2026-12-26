@@ -1,5 +1,9 @@
 # Séries d'exercices (PDF) — provenance et mode d'emploi
 
+> Les pages « ordre de correction » ne sont pas ici : elles sont réservées au professeur et ne
+> passent ni par le dépôt public ni par l'APK. Ce dossier ne contient que les énoncés que
+> l'élève peut voir.
+
 ## Ce que contient ce dossier
 
 - `series.json` : la liste des séries affichées dans la section « Séries d'exercices » de l'app.
@@ -12,8 +16,7 @@
 ## Les PDF
 
 Les fichiers sont ici, tels quels, sans recompression : `rc-16-exercices.pdf`,
-`rc-ordre-correction.pdf`, `rl-16-exercices.pdf`, `rl-ordre-correction.pdf`.
-L'app les affiche avec pdf.js : dans l'APK ils sont lus depuis l'app (hors ligne), et pour une
+`rl-16-exercices.pdf`, `ondes-16-exercices.pdf`. L'app les affiche avec pdf.js : dans l'APK ils sont lus depuis l'app (hors ligne), et pour une
 série ajoutée après l'installation, depuis la même adresse sur `main`
 (`https://raw.githubusercontent.com/samirnassri01-gif/Edusmart-app/main/www/series/<fichier>`).
 Une copie de secours existe aussi sur Google Drive (partage « toute personne disposant du lien »).
@@ -21,11 +24,10 @@ Une copie de secours existe aussi sur Google Drive (partage « toute personne di
 | Série | Fichier d'origine | Taille | md5 | ID Drive |
 | --- | --- | --- | --- | --- |
 | RC, 16 exercices | `serie_RC_16_exercices.pdf` | 1 468 739 | `44532b897b569555077d905a83ccdca6` | `1R3bTGWT-eKSqzWwQVu-jRD_CZ6pyx8g_` |
-| RC, ordre de correction | `ordre_correction.pdf` | 83 457 | `020d7c0501b600220a3bd4afc885b95a` | `1IV_OjSB3PNbvU7k_fD-E2lCpe8iWyYzC` |
 | RL, 16 exercices | `serie_RL_16_exercices.pdf` | 1 445 626 | `fe7c46c54d370980f20333e5dc3c8904` | `1_dGEKXjyjD-gg5l07oKUaXKrEV_IKmq5` |
-| RL, ordre de correction | `rl_ordre_correction_dipole_rl.pdf` | 66 463 | `bfd5a9ac84699ad27f9f166dbe550b94` | `1F5TNL38pqk37IPfaMY4SJ6iTbwDpg-8s` |
+| Ondes, 16 exercices | `serie_Ondes_16_exercices.pdf` | 1 296 818 | `cc3eabe7235fa90621ac4cb306fc0108` | (déposée directement dans le dépôt) |
 
-Les quatre PDF ont été téléchargés depuis Drive après dépôt et comparés octet par octet aux originaux :
+Les PDF ont été téléchargés depuis Drive après dépôt et comparés octet par octet aux originaux :
 md5 identiques. Aucune recompression, aucune retouche.
 
 ## Ajouter une série (sans toucher au code)
@@ -44,10 +46,7 @@ md5 identiques. Aucune recompression, aucune retouche.
   "chapter": "Oscillations libres — RLC",
   "pages": 12,
   "pdfUrl": "https://drive.usercontent.google.com/download?id=<ID serie>&export=download",
-  "driveUrl": "https://drive.google.com/file/d/<ID serie>/view",
-  "fixUrl": "https://drive.usercontent.google.com/download?id=<ID correction>&export=download",
-  "fixDriveUrl": "https://drive.google.com/file/d/<ID correction>/view",
-  "fixPages": 1
+  "driveUrl": "https://drive.google.com/file/d/<ID serie>/view"
 }
 ```
 
@@ -58,4 +57,3 @@ md5 identiques. Aucune recompression, aucune retouche.
 À éviter pour `pdfUrl` : un lien Drive `drive.usercontent.google.com/download?...&export=download`
 renvoie `Content-Disposition: attachment`, que le navigateur refuse de lire en fetch (testé : échec
 CORS côté page). Un lien Drive `/view` ne s'affiche pas non plus dans le lecteur intégré : il ne
-sert que de secours « Ouvrir dans Drive » (`driveUrl` / `fixDriveUrl`).
