@@ -396,6 +396,7 @@ i[data-i=x]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/
     <section id="exams" class="view"></section>
     <section id="progress" class="view"></section>
     <section id="labo" class="view"></section>
+    <section id="series" class="view"></section>
     <section id="profile" class="view"></section>
     <section id="teacher" class="view"></section>
   </main>
@@ -3720,6 +3721,7 @@ function renderAll(){
   renderCourses();
   renderPacks();
   renderTypeView("exercises", "exercise", "<i data-i=edit></i> Exercices");
+  if(window.EdusmartSeries) EdusmartSeries.entry();
   renderTypeView("videos", "video", "<i data-i=video></i> Vidéos");
   renderTypeView("exams", "exam", "<i data-i=file></i> Examens");
   renderProfile();
@@ -3764,6 +3766,8 @@ function go(view){
   if(view === "teacher") renderTeacher();
   if(view === "labo") renderLabo();
   else { const lb = $("labo"); if(lb) lb.innerHTML = ""; }
+  if(view === "series"){ if(window.EdusmartSeries) EdusmartSeries.render(); }
+  else { const sr = $("series"); if(sr) sr.innerHTML = ""; }
   window.scrollTo(0, 0);
 }
 function renderHome(){
@@ -3810,7 +3814,7 @@ async function saveName(){
 
 // Menu « Plus »: vues secondaires (pas de nouvelle logique de données).
 function openMore(){
-  const items = [["labo","bulb","Laboratoire"],["videos","video","Vidéos"],["exams","file","Examens"],["progress","chart","Progression"]];
+  const items = [["labo","bulb","Laboratoire"],["series","file","Séries d'exercices"],["videos","video","Vidéos"],["exams","file","Examens"],["progress","chart","Progression"]];
   if(profile && profile.role === "teacher") items.push(["teacher","shield","Gestion professeur"]);
   openModal('<div class="modalhead"><h2>Plus</h2><button class="close" onclick="closeModal()"><i data-i=x></i></button></div><div class="menulist">' +
     items.map(i => '<button class="menuitem" onclick="closeModal();go(\'' + i[0] + '\')"><span class="tile"><i data-i=' + i[1] + '></i></span>' + i[2] + '</button>').join("") + '</div>');
@@ -3818,5 +3822,6 @@ function openMore(){
 
 </script>
 <script src="sim-hcl.js"></script>
+<script src="series.js"></script>
 </body>
 </html>
