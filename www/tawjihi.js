@@ -296,14 +296,14 @@
   function sourcesLegend(){
     var srcs = DATA.sources || {};
     var ids = Object.keys(srcs).sort();
-    return '<div id="egtwSrcs"><div class="egtw-sec">Sources des seuils</div><div class="egtw-card"><table class="egtw-tbl">'
+    return '<details id="egtwSrcs"><summary class="egtw-sec" style="cursor:pointer">Sources des seuils (' + ids.length + ')</summary><div class="egtw-card"><table class="egtw-tbl">'
       + ids.map(function(id){
           var s = srcs[id] || {};
           return '<tr><td style="white-space:nowrap;font-weight:700">' + esc(id) + '</td><td>' + esc(s.publisher || '') + ' — ' + esc(s.title || '')
             + (s.url ? '<br><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url.replace(/^https?:\/\//,'').slice(0,60)) + '</a>' : '')
             + (s.date ? ' <span style="color:#94a3b8">(' + esc(s.date) + ')</span>' : '') + '</td></tr>';
         }).join('')
-      + '</table></div></div>';
+      + '</table></div></details>';
   }
 
   /* ---------- fiche école ---------- */

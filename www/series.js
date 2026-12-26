@@ -131,7 +131,7 @@
     var box = $('series'); if(!box) return;
     var list = manifest || [];
     box.innerHTML = '<div class="hero"><h1><i data-i=edit></i> Séries d\'exercices</h1>'
-      + '<p>Fiches à imprimer, en PDF, avec la page d\'ordre de correction.</p></div>'
+      + '<p>Fiches à imprimer, en PDF, seize exercices par série.</p></div>'
       + '<p class="egsr-lead">Ouvre une série, elle s\'affiche en entier. Le PDF reste tel quel, prêt à imprimer.</p>'
       + (list.length
           ? '<div class="grid">' + list.map(seriesCard).join('') + '</div>'
@@ -157,7 +157,7 @@
       el.id = 'egsrEntry';
       el.innerHTML = '<button class="egsr-entry" onclick="EdusmartSeries.go()">'
         + '<span class="tile"><i data-i=file></i></span>'
-        + '<span><b>Séries d\'exercices (PDF)</b><span>' + esc(names) + ' · avec l\'ordre de correction</span></span>'
+        + '<span><b>Séries d\'exercices (PDF)</b><span>' + esc(names) + '</span></span>'
         + '<span class="go">Ouvrir ›</span></button>';
       view.insertBefore(el, view.firstChild);
       injectStyle();
