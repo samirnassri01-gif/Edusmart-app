@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "note": "Séries d'exercices PDF (énoncés seuls). Les pages d'ordre de correction ne sont pas ici : elles sont réservées au professeur. Pour ajouter une série : déposer les deux PDF dans www/series/ puis ajouter un objet dans 'series'. Aucun code à modifier.",
+  "series": [
+    {
+      "id": "rc",
+      "title": "Série RC",
+      "subtitle": "16 exercices",
+      "level": "2BAC",
+      "subject": "Physique",
+      "chapter": "Dipôle RC",
+      "pages": 16,
+      "pdf": "rc-16-exercices.pdf",
+      "pdfUrl": "https://raw.githubusercontent.com/samirnassri01-gif/Edusmart-app/main/www/series/rc-16-exercices.pdf",
+      "driveUrl": "https://drive.google.com/file/d/1R3bTGWT-eKSqzWwQVu-jRD_CZ6pyx8g_/view"
+    },
+    {
+      "id": "rl",
+      "title": "Série RL",
+      "subtitle": "16 exercices",
+      "level": "2BAC",
+      "subject": "Physique",
+      "chapter": "Dipôle RL",
+      "pages": 16,
+      "pdf": "rl-16-exercices.pdf",
+      "pdfUrl": "https://raw.githubusercontent.com/samirnassri01-gif/Edusmart-app/main/www/series/rl-16-exercices.pdf",
+      "driveUrl": "https://drive.google.com/file/d/1_dGEKXjyjD-gg5l07oKUaXKrEV_IKmq5/view"
+    },
+    {
+      "id": "ondes",
+      "title": "Série Ondes",
+      "subtitle": "16 exercices",
+      "level": "2BAC",
+      "subject": "Physique",
+      "chapter": "Ondes",
+      "pages": 16,
+      "pdf": "ondes-16-exercices.pdf",
+      "pdfUrl": "https://raw.githubusercontent.com/samirnassri01-gif/Edusmart-app/main/www/series/ondes-16-exercices.pdf"
+    }
+  ]
+}
