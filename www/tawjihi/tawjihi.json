@@ -1,0 +1,870 @@
+{
+  "meta": {
+    "version": "1.0",
+    "updated_at": "2026-12-26",
+    "language": "fr",
+    "campaign_reference": "2026",
+    "campaign_reference_label": "rentrée 2026-2027",
+    "campaign_next": "2027",
+    "next_dates_available_from": "2027-06",
+    "currency": "MAD",
+    "scale": 20,
+    "default_filiere": "PC",
+    "filiere_label": "Sciences physiques (PC), option française",
+    "disclaimer": "Chaque seuil porte son année et sa source. Un seuil est une note de présélection : il donne le droit de passer le concours, pas l'admission. Là où rien n'est publié, le champ vaut null et la raison est écrite dans threshold_note.",
+    "confidence_levels": {
+      "official": "Publié par l'établissement ou le ministère, lu sur le document d'origine.",
+      "official_relayed": "Texte officiel non consulté directement, mais relayé à l'identique par plusieurs sources convergentes.",
+      "relayed": "Relayé par des sites d'orientation, sans document officiel consultable. À recouper.",
+      "unverified": "Non vérifié. Ne pas afficher comme un fait."
+    }
+  },
+
+  "inputs": {
+    "N": {
+      "id": "N",
+      "label": "Moyenne de l'examen national (2e année du bac)",
+      "short_label": "National",
+      "scale": 20,
+      "decimals": 2,
+      "help": "La moyenne générale de l'examen national de 2e année, sur 20."
+    },
+    "R": {
+      "id": "R",
+      "label": "Moyenne de l'examen régional (1re année du bac)",
+      "short_label": "Régional",
+      "scale": 20,
+      "decimals": 2,
+      "help": "La moyenne générale de l'examen régional de 1re année, sur 20."
+    },
+    "CC": {
+      "id": "CC",
+      "label": "Moyenne du contrôle continu (2e année du bac)",
+      "short_label": "Contrôle continu",
+      "scale": 20,
+      "decimals": 2,
+      "help": "La moyenne annuelle du contrôle continu de 2e année, sur 20."
+    }
+  },
+
+  "formulas": {
+    "F1": {
+      "id": "F1",
+      "label": "Note de présélection",
+      "expression": "0.75 * N + 0.25 * R",
+      "inputs": ["N", "R"],
+      "explanation": "C'est la formule utilisée par la plupart des écoles sélectives. Le contrôle continu n'entre pas dans le calcul.",
+      "used_by": ["ensa", "ensam", "encg", "iscae", "medecine", "ispits", "uic", "upm"]
+    },
+    "F2": {
+      "id": "F2",
+      "label": "Moyenne du baccalauréat",
+      "expression": "0.5 * N + 0.25 * R + 0.25 * CC",
+      "inputs": ["N", "R", "CC"],
+      "explanation": "C'est la moyenne du diplôme. Elle sert pour l'université à accès ouvert et pour se situer, pas pour la présélection des écoles.",
+      "used_by": ["fac_acces_ouvert"]
+    },
+    "F3": {
+      "id": "F3",
+      "label": "Présélection puis coefficient",
+      "expression": "(0.75 * N + 0.25 * R) * k",
+      "inputs": ["N", "R"],
+      "params": ["k"],
+      "status": "coefficient_non_publie",
+      "explanation": "L'EST applique un coefficient qui dépend de la série du bac et du parcours demandé. Le coefficient n'est pas publié dans une table unique : le calculateur affiche la note de présélection sans coefficient et le dit.",
+      "used_by": ["est"]
+    }
+  },
+
+  "schools": [
+    {
+      "id": "cpge",
+      "name": "Classes préparatoires aux grandes écoles (CPGE)",
+      "short_name": "CPGE",
+      "type": "publique",
+      "access": "regule",
+      "family": "ingenieur",
+      "network": "29 centres publics, 297 classes (2025-2026)",
+      "programs_pc": ["MP (maths-physique)", "PSI (physique et sciences de l'ingénieur)"],
+      "duration_years": 2,
+      "diploma": "Aucun diplôme : deux ans de préparation au Concours National Commun (CNC)",
+      "fees": {
+        "published": false,
+        "note": "Lycée public : pas de frais de scolarité de type privé. Montant des droits annuels non vérifié."
+      },
+      "thresholds": [],
+      "threshold_note": "Pas de seuil chiffré. Condition : baccalauréat marocain de l'année avec la mention assez bien au minimum (les bacs SM, STE et STM en sont dispensés), et 21 ans au plus au 31 décembre.",
+      "formula_id": null,
+      "admission": {
+        "mode": "dossier",
+        "platform": "cpge.ac.ma (portail e-CPGE)",
+        "steps": [
+          "Remplir le formulaire en ligne avec le compte du lycée",
+          "Classer les centres et les filières par préférence (l'ordre engage)",
+          "Valider puis imprimer le formulaire définitif",
+          "Déposer le dossier au centre indiqué"
+        ],
+        "reference_year": 2026,
+        "dates": {
+          "candidature": "2026-06-06/2026-06-18",
+          "confirmation": "jusqu'au 2026-06-22",
+          "depot_dossier": "2026-06-22",
+          "resultats": "affichage sur le portail et dans les centres"
+        }
+      },
+      "sources": ["S1", "S2", "S3"],
+      "caveats": ["Les dates 2027 seront publiées par la note ministérielle de juin 2027."]
+    },
+
+    {
+      "id": "ensa",
+      "name": "Écoles Nationales des Sciences Appliquées (ENSA)",
+      "short_name": "ENSA",
+      "type": "publique",
+      "access": "regule",
+      "family": "ingenieur",
+      "network": "13 écoles : Tanger, Agadir, Oujda, Marrakech, Safi, Fès, Khouribga, Kénitra, Tétouan, El Jadida, Al Hoceima, Berrechid, Beni Mellal",
+      "programs_pc": ["Cycle ingénieur, 2 ans de préparation intégrée puis 3 ans de spécialité"],
+      "duration_years": 5,
+      "diploma": "Diplôme d'ingénieur d'État",
+      "places": {"value": 4520, "year": 2026, "note": "4 390 en 2025"},
+      "fees": {
+        "published": false,
+        "note": "Établissement public. Droits d'inscription annuels, montant non vérifié pour 2026-2027."
+      },
+      "thresholds": [
+        {"filiere": "PC", "value": 14.5, "year": 2026, "stage": "preselection", "confidence": "official_relayed", "source_id": "S21", "note": "14,50 selon deux relais de la liste officielle (farmaroc, cursussup.net), 14,00 selon un troisième (concoursradar). Liste officielle sur cursussup.gov.ma."},
+        {"filiere": "SM", "value": 13.5, "year": 2026, "stage": "preselection", "confidence": "official_relayed", "source_id": "S21"},
+        {"filiere": "SVT", "value": 15.5, "year": 2026, "stage": "preselection", "confidence": "official_relayed", "source_id": "S21"},
+        {"filiere": "TECH", "value": 14.0, "year": 2026, "stage": "preselection", "confidence": "official_relayed", "source_id": "S21"},
+        {"filiere": "PC", "value": 14.0, "year": 2025, "stage": "preselection", "confidence": "official_relayed", "source_id": "S21"}
+      ],
+      "formula_id": "F1",
+      "admission": {
+        "mode": "concours",
+        "platform": "cursussup.gov.ma",
+        "steps": [
+          "Candidater et classer les écoles selon la répartition géographique proposée",
+          "Présélection sur 75 % national + 25 % régional",
+          "Épreuve écrite nationale commune (QCM)",
+          "Affectation selon le classement, les vœux et les places"
+        ],
+        "reference_year": 2026,
+        "dates": {
+          "candidature": "2026-06-19/2026-07-10",
+          "preselection": "2026-07-16",
+          "ecrit": "2026-07-22",
+          "resultats": "2026-07-25",
+          "inscription": "2026-07-28/2026-07-31",
+          "listes_attente": "a partir du 2026-08-04"
+        }
+      },
+      "sources": ["S4", "S21"],
+      "caveats": [
+        "Le seuil 2026 en PC est contesté entre les relais. Afficher la fourchette 14,00 à 14,50 et renvoyer à la liste officielle.",
+        "Passerelle possible en 3e ou 4e année pour les titulaires d'un bac+2, selon les conditions de chaque école."
+      ]
+    },
+
+    {
+      "id": "ensam",
+      "name": "Écoles Nationales Supérieures d'Arts et Métiers (ENSAM)",
+      "short_name": "ENSAM",
+      "type": "publique",
+      "access": "regule",
+      "family": "ingenieur",
+      "network": "3 écoles : Casablanca, Meknès, Rabat",
+      "programs_pc": ["Génie mécanique, électrique, industriel"],
+      "duration_years": 5,
+      "diploma": "Diplôme d'ingénieur d'État",
+      "places": {"value": 1080, "year": 2026, "note": "Meknès 500, Rabat 300, Casablanca 280"},
+      "fees": {
+        "published": false,
+        "note": "Établissement public. Droits d'inscription annuels, montant non vérifié."
+      },
+      "thresholds": [
+        {"filiere": "PC", "value": 16.17, "year": 2025, "stage": "preselection", "confidence": "relayed", "source_id": "S21", "note": "16,25 en 2023, 16,17 en 2024 et 2025. Le seuil 2026 n'est pas fiable : les sources divergent, il n'est pas affiché."},
+        {"filiere": "SM", "value": 12.25, "year": 2025, "stage": "preselection", "confidence": "relayed", "source_id": "S21"},
+        {"filiere": "TECH", "value": 12.25, "year": 2025, "stage": "preselection", "confidence": "relayed", "source_id": "S21"}
+      ],
+      "formula_id": "F1",
+      "admission": {
+        "mode": "concours",
+        "platform": "cursussup.gov.ma",
+        "steps": [
+          "Candidater et classer les trois écoles",
+          "Présélection sur 75 % national + 25 % régional",
+          "QCM commun de mathématiques et de physique : 60 questions, 3 h 30, +2 par bonne réponse et -1 par mauvaise réponse"
+        ],
+        "reference_year": 2026,
+        "dates": {
+          "candidature": "2026-06-19/2026-07-10",
+          "ecrit": "2026-07-24"
+        }
+      },
+      "sources": ["S5", "S21"],
+      "caveats": ["Le seuil PC est très élevé : l'ENSAM est bien plus sélective pour un élève de PC que pour un élève de SM."]
+    },
+
+    {
+      "id": "fst",
+      "name": "Facultés des Sciences et Techniques (FST)",
+      "short_name": "FST",
+      "type": "publique",
+      "access": "regule",
+      "family": "ingenieur",
+      "network": "Réseau national de FST",
+      "programs_pc": ["Génie informatique", "Mathématiques et sciences des données", "Génie biologique", "Génie chimique", "Génie physique", "Génie électrique et systèmes embarqués", "Génie mécanique et systèmes industriels", "Génie de l'environnement et géosciences"],
+      "duration_years": 3,
+      "diploma": "Licence en sciences et techniques (puis master, ou cycle ingénieur quand il existe)",
+      "fees": {
+        "published": false,
+        "note": "Établissement public. Droits d'inscription annuels, montant non vérifié."
+      },
+      "thresholds": [],
+      "threshold_note": "Pas de seuil national unique. Chaque FST publie ses listes, avec une moyenne pondérée qui donne plus de poids aux matières scientifiques du parcours demandé.",
+      "formula_id": null,
+      "admission": {
+        "mode": "dossier",
+        "platform": "cursussup.gov.ma",
+        "steps": [
+          "Candidater sur Cursussup",
+          "Sélection sur dossier selon la moyenne pondérée et les places",
+          "Inscription administrative dans la faculté"
+        ],
+        "reference_year": 2026,
+        "dates": {
+          "candidature": "2026-07-31/2026-08-23",
+          "listes_attente": "2026-09-08/2026-09-10"
+        }
+      },
+      "sources": ["S19", "S18", "S21"],
+      "caveats": ["Les coefficients par parcours ne sont pas publiés dans une table nationale unique."]
+    },
+
+    {
+      "id": "est",
+      "name": "Écoles Supérieures de Technologie (EST)",
+      "short_name": "EST",
+      "type": "publique",
+      "access": "regule",
+      "family": "court_professionnel",
+      "network": "Réseau national d'EST",
+      "programs_pc": ["DUT : génie informatique, génie électrique, génie mécanique, génie des procédés, techniques de management selon les écoles"],
+      "duration_years": 2,
+      "diploma": "Diplôme Universitaire de Technologie (bac+2)",
+      "places": {"value": 14015, "year": 2026},
+      "fees": {
+        "published": false,
+        "note": "Établissement public. Droits d'inscription annuels, montant non vérifié."
+      },
+      "thresholds": [],
+      "threshold_note": "Pas de seuil national unique. La note de présélection est multipliée par un coefficient qui dépend de la série du bac et du parcours demandé. Les seuils varient par école, par spécialité et par année.",
+      "formula_id": "F3",
+      "admission": {
+        "mode": "dossier",
+        "platform": "cursussup.gov.ma",
+        "steps": [
+          "Candidater et classer jusqu'à 10 filières dans les différentes EST",
+          "Sélection sur note de présélection pondérée",
+          "Inscription administrative dans l'école obtenue"
+        ],
+        "reference_year": 2026,
+        "dates": {
+          "candidature": "2026-07-31/2026-08-23",
+          "resultats": "au plus tard 2026-08-31",
+          "inscription": "2026-09-02/2026-09-04",
+          "cloture_definitive": "2026-09-10"
+        }
+      },
+      "sources": ["S18"],
+      "caveats": ["Le coefficient k n'est pas publié dans une table unique : ne jamais afficher une note pondérée inventée."]
+    },
+
+    {
+      "id": "encg",
+      "name": "Écoles Nationales de Commerce et de Gestion (ENCG)",
+      "short_name": "ENCG",
+      "type": "publique",
+      "access": "regule",
+      "family": "commerce",
+      "network": "13 ENCG",
+      "programs_pc": ["Programme Grande École en commerce et gestion, 5 ans"],
+      "duration_years": 5,
+      "diploma": "Diplôme de l'ENCG (bac+5)",
+      "places": {"value": 7080, "year": 2026, "note": "dont 5 100 en première année"},
+      "fees": {
+        "published": false,
+        "note": "Établissement public. Droits d'inscription annuels, montant non vérifié."
+      },
+      "thresholds": [
+        {"filiere": "PC", "value": 14.0, "year": 2026, "stage": "preselection", "confidence": "relayed", "source_id": "S21", "note": "14,00 stable de 2023 à 2026 selon les relais."},
+        {"filiere": "SM", "value": 12.0, "year": 2026, "stage": "preselection", "confidence": "relayed", "source_id": "S21"},
+        {"filiere": "SVT", "value": 14.0, "year": 2026, "stage": "preselection", "confidence": "relayed", "source_id": "S21"},
+        {"filiere": "ECO", "value": 12.0, "year": 2026, "stage": "preselection", "confidence": "relayed", "source_id": "S21"}
+      ],
+      "formula_id": "F1",
+      "admission": {
+        "mode": "concours",
+        "platform": "cursussup.gov.ma",
+        "steps": [
+          "Candidater dans l'espace TAFEM et choisir la langue du concours",
+          "Présélection sur 75 % national + 25 % régional",
+          "TAFEM : épreuve écrite de type QCM, le même jour dans toutes les ENCG"
+        ],
+        "reference_year": 2026,
+        "dates": {
+          "candidature": "2026-06-19/2026-07-10",
+          "preselection": "2026-07-14",
+          "ecrit": "2026-07-20",
+          "resultats": "2026-07-23",
+          "inscription": "2026-07-28/2026-07-31"
+        }
+      },
+      "sources": ["S6", "S21"],
+      "caveats": ["Plusieurs vagues de listes d'attente jusqu'en septembre."]
+    },
+
+    {
+      "id": "iscae",
+      "name": "Groupe ISCAE, Licence en Gestion",
+      "short_name": "ISCAE",
+      "type": "publique",
+      "access": "regule",
+      "family": "commerce",
+      "network": "Casablanca et Rabat",
+      "programs_pc": ["Licence fondamentale en Gestion (bac+3), diplôme national"],
+      "duration_years": 3,
+      "diploma": "Licence fondamentale en Gestion",
+      "fees": {
+        "published": true,
+        "amount_mad_per_year": null,
+        "note": "Établissement public. Frais de concours : 500 DH (2026), non remboursables. Frais de scolarité annuels non vérifiés.",
+        "concours_fee_mad": 500,
+        "year": 2026
+      },
+      "thresholds": [
+        {"filiere": "PC", "value": 18.7, "year": 2026, "stage": "preselection", "confidence": "official", "source_id": "S12", "note": "Moyenne minimale des présélectionnés, filière Physique Chimie, session 2026."},
+        {"filiere": "SVT", "value": 18.1, "year": 2026, "stage": "preselection", "confidence": "official", "source_id": "S12"},
+        {"filiere": "SM", "value": 17.66, "year": 2026, "stage": "preselection", "confidence": "official", "source_id": "S12"},
+        {"filiere": "TECH", "value": 18.46, "year": 2026, "stage": "preselection", "confidence": "official", "source_id": "S12", "note": "Sciences et Technologie."},
+        {"filiere": "ECO", "value": 17.24, "year": 2026, "stage": "preselection", "confidence": "official", "source_id": "S12"},
+        {"filiere": "SGC", "value": 17.08, "year": 2026, "stage": "preselection", "confidence": "official", "source_id": "S12"},
+        {"filiere": "ETRANGER", "value": 16.79, "year": 2026, "stage": "preselection", "confidence": "official", "source_id": "S12"}
+      ],
+      "formula_id": "F1",
+      "admission": {
+        "mode": "concours",
+        "platform": "Plateforme du Groupe ISCAE",
+        "steps": [
+          "Préinscription en ligne et impression de la fiche",
+          "Présélection sur 75 % national + 25 % régional (bac marocain) ou moyenne générale (bac étranger)",
+          "Confirmation de participation par email et paiement des frais de concours",
+          "Épreuves écrites : mathématiques 2 h, anglais 1 h, culture générale en français 1 h 30",
+          "Épreuves orales"
+        ],
+        "reference_year": 2026,
+        "dates": {
+          "preinscription": "2026-06-03/2026-06-22",
+          "preselection": "2026-07-08",
+          "ecrit": "2026-07-13"
+        }
+      },
+      "sources": ["S12"],
+      "caveats": ["Seuil très élevé en PC : ne pas le confondre avec une erreur. 698 présélectionnés au total pour le bac marocain."]
+    },
+
+    {
+      "id": "medecine",
+      "name": "Facultés de médecine, de pharmacie et de médecine dentaire (FMP et FMD)",
+      "short_name": "Médecine",
+      "type": "publique",
+      "access": "regule",
+      "family": "sante",
+      "network": "12 établissements",
+      "programs_pc": ["Médecine", "Pharmacie", "Médecine dentaire"],
+      "duration_years": 6,
+      "diploma": "Doctorat en médecine (6 ans), puis résidanat de 4 à 5 ans pour une spécialité. Pharmacie et médecine dentaire : 6 ans.",
+      "places": {"value": 7340, "year": 2026},
+      "fees": {
+        "published": false,
+        "note": "Établissement public. Droits d'inscription annuels, montant non vérifié."
+      },
+      "thresholds": [
+        {"filiere": "PC", "value": 12.0, "year": 2026, "stage": "preselection", "confidence": "official_relayed", "source_id": "S22", "note": "Seuil national unique, identique pour toutes les séries scientifiques et tous les établissements, publics et privés. 13,00 en 2024, 12,00 en 2025."},
+        {"filiere": "SVT", "value": 12.0, "year": 2026, "stage": "preselection", "confidence": "official_relayed", "source_id": "S22"},
+        {"filiere": "SM", "value": 12.0, "year": 2026, "stage": "preselection", "confidence": "official_relayed", "source_id": "S22"}
+      ],
+      "formula_id": "F1",
+      "admission": {
+        "mode": "concours",
+        "platform": "cursussup.gov.ma",
+        "steps": [
+          "Candidater et classer les trois filières par préférence (l'affectation annule les choix suivants)",
+          "Choisir la langue de l'épreuve : arabe, français ou anglais",
+          "Présélection sur 75 % national + 25 % régional",
+          "Épreuve écrite de 2 h : SVT, physique, chimie, mathématiques, à coefficient égal"
+        ],
+        "reference_year": 2026,
+        "dates": {
+          "candidature": "2026-06-19/2026-07-10",
+          "ecrit": "2026-07-18"
+        }
+      },
+      "sources": ["S22", "S23"],
+      "caveats": ["La durée totale réelle (6 ans + résidanat) doit être dite clairement à l'élève."]
+    },
+
+    {
+      "id": "ispits",
+      "name": "Instituts Supérieurs des Professions Infirmières et Techniques de Santé (ISPITS)",
+      "short_name": "ISPITS",
+      "type": "publique",
+      "access": "regule",
+      "family": "sante",
+      "network": "12 instituts et leurs annexes",
+      "programs_pc": ["Soins infirmiers", "Techniques de santé (laboratoire, radiologie, anesthésie, réanimation)"],
+      "duration_years": 3,
+      "diploma": "Licence en professions infirmières ou techniques de santé",
+      "places": {"value": 4985, "year": 2026},
+      "fees": {
+        "published": false,
+        "note": "Établissement public. Droits d'inscription annuels, montant non vérifié."
+      },
+      "thresholds": [],
+      "threshold_note": "Le ministère de la Santé ne publie pas de seuil : présélection par classement sur 75 % national + 25 % régional, listes publiées par centre d'examen sur ispits.sante.gov.ma.",
+      "formula_id": "F1",
+      "admission": {
+        "mode": "concours",
+        "platform": "ispits.sante.gov.ma",
+        "steps": [
+          "Inscription en ligne, un seul institut et une seule option",
+          "Présélection sur 75 % national + 25 % régional",
+          "Épreuve écrite (matière de l'option + français, note inférieure à 5/20 éliminatoire), puis test d'aptitude"
+        ],
+        "reference_year": 2026,
+        "dates": {
+          "inscription": "2026-07-06/2026-07-13",
+          "concours": "2026-07-25/2026-07-26",
+          "resultats": "2026-09-29",
+          "inscription_admis": "2026-10-05/2026-10-09"
+        }
+      },
+      "sources": ["S20"],
+      "caveats": ["Les sources divergent d'un jour sur l'ouverture des inscriptions (5 ou 6 juillet). À confirmer sur le portail."]
+    },
+
+    {
+      "id": "fac_acces_ouvert",
+      "name": "Facultés à accès ouvert (sciences : SMP, SMC, SMI, SV)",
+      "short_name": "Faculté (accès ouvert)",
+      "type": "publique",
+      "access": "ouvert",
+      "family": "universite",
+      "network": "Une faculté des sciences par université",
+      "programs_pc": ["Troncs communs scientifiques : mathématiques-physique, chimie, mathématiques-informatique, sciences de la vie"],
+      "duration_years": 3,
+      "diploma": "Licence (bac+3), puis master",
+      "fees": {
+        "published": false,
+        "note": "Établissement public. Droits d'inscription annuels, montant non vérifié."
+      },
+      "thresholds": [],
+      "threshold_note": "Aucun seuil et aucun concours. La préinscription est obligatoire, sur la plateforme de chaque université. Pour les filières à tronc commun national, l'affectation dépend de la province du bac.",
+      "formula_id": "F2",
+      "admission": {
+        "mode": "preinscription",
+        "platform": "Plateforme de chaque université (ex. my.umi.ac.ma, preins2.univh2c.ma)",
+        "steps": [
+          "Se préinscrire sur la plateforme de son université",
+          "Suivre son dossier en ligne",
+          "Prendre rendez-vous et faire l'inscription administrative"
+        ],
+        "reference_year": 2026,
+        "dates": {
+          "umi": "2026-08-01/2026-09-15",
+          "uca": "a partir du 2026-08-02",
+          "uh2c": "cloture le 2026-10-02"
+        }
+      },
+      "sources": ["S15", "S16", "S17"],
+      "caveats": ["Les dates varient d'une université à l'autre : c'est le principal piège de cette voie.", "Les intitulés des filières changent selon les universités et avec la réforme de la licence."]
+    },
+
+    {
+      "id": "ofppt",
+      "name": "OFPPT, formation professionnelle (niveau Technicien Spécialisé)",
+      "short_name": "OFPPT",
+      "type": "publique",
+      "access": "ouvert",
+      "family": "court_professionnel",
+      "network": "513 instituts, 424 000 places tous niveaux",
+      "programs_pc": ["Technicien Spécialisé (bac+2) dans l'industrie, le bâtiment, la logistique, l'informatique, la santé, le tourisme"],
+      "duration_years": 2,
+      "diploma": "Diplôme de Technicien Spécialisé",
+      "fees": {
+        "published": true,
+        "amount_mad_per_year": null,
+        "note": "Dossier d'orientation : 50 DH. Frais de formation non vérifiés.",
+        "dossier_fee_mad": 50,
+        "year": 2026
+      },
+      "thresholds": [],
+      "threshold_note": "Pas de seuil : baccalauréat requis, 30 ans au plus au 1er septembre, accès selon la branche du bac et les places.",
+      "formula_id": null,
+      "admission": {
+        "mode": "dossier",
+        "platform": "myway.ac.ma",
+        "steps": [
+          "Préinscription en ligne",
+          "Achat du dossier d'orientation (50 DH) dans un établissement",
+          "Dépôt du dossier avec CNIE, photo et certificat du bac",
+          "Candidature possible dans plusieurs établissements, un seul dossier par niveau dans un même établissement"
+        ],
+        "reference_year": 2026,
+        "dates": {
+          "inscription": "2026-05-06/2026-07-27",
+          "rentree": "2026-09-11"
+        }
+      },
+      "sources": ["S10", "S11"],
+      "caveats": ["Les dates 2026 viennent d'une source relayée (Al Massar). À confirmer sur myway.ac.ma."]
+    },
+
+    {
+      "id": "uir",
+      "name": "Université Internationale de Rabat (UIR)",
+      "short_name": "UIR",
+      "type": "privee",
+      "access": "regule",
+      "family": "prive",
+      "network": "Rabat",
+      "programs_pc": ["Génie civil", "Ingénierie de l'énergie", "Cycles d'ingénieur de l'École Supérieure d'Ingénierie Biomédicale", "Médecine (6 ans)"],
+      "duration_years": 5,
+      "diploma": "Diplôme d'ingénieur (bac+5) ou doctorat en médecine (6 ans)",
+      "fees": {
+        "published": true,
+        "amount_mad_per_year": 66000,
+        "registration_mad": 10000,
+        "note": "Génie civil et ingénierie de l'énergie : 66 000 DH/an + 10 000 DH de frais d'inscription. Médecine : 120 000 DH/an + 10 000 DH. Frais de concours : 750 DH pour 2 programmes, 1 500 DH au-delà.",
+        "year": "2026-2027"
+      },
+      "thresholds": [],
+      "threshold_note": "Aucun seuil publié. Sélection sur dossier, puis épreuve écrite (maths, physique) et entretien.",
+      "formula_id": null,
+      "admission": {
+        "mode": "concours",
+        "platform": "candidature.uir.ac.ma",
+        "steps": [
+          "Créer un compte candidat",
+          "Renseigner le dossier et choisir les programmes",
+          "Payer les frais de concours",
+          "Épreuve écrite et entretien de motivation"
+        ],
+        "reference_year": 2026,
+        "dates": {}
+      },
+      "sources": ["S27", "S28"],
+      "caveats": ["Bac PC accepté (sciences expérimentales)."]
+    },
+
+    {
+      "id": "um6p",
+      "name": "Université Mohammed VI Polytechnique (UM6P)",
+      "short_name": "UM6P",
+      "type": "privee",
+      "access": "regule",
+      "family": "prive",
+      "network": "Benguerir, Rabat, Casablanca",
+      "programs_pc": ["Cycle préparatoire intégré aux écoles d'ingénieurs", "Doctorat en médecine", "Bachelor of Science in Applied Sciences and Business"],
+      "duration_years": 5,
+      "diploma": "Diplôme d'ingénieur ou doctorat en médecine (6 ans)",
+      "fees": {
+        "published": true,
+        "amount_mad_per_year": 78750,
+        "registration_mad": 5000,
+        "note": "Cycle préparatoire intégré et cycle ingénieur : 78 750 DH/an. Médecine et pharmacie : 130 000 DH/an. Inscription : 5 000 DH. Bourses d'excellence et bourses sociales possibles.",
+        "year": "2026-2027"
+      },
+      "thresholds": [],
+      "threshold_note": "Aucun seuil publié. Concours propre, avec bourses attribuées sur les résultats.",
+      "formula_id": null,
+      "admission": {
+        "mode": "concours",
+        "platform": "um6p.ma",
+        "steps": ["Candidature en ligne", "Concours propre", "Entretien"],
+        "reference_year": 2026,
+        "dates": {"exemple_medecine_fermeture": "2026-06-24"}
+      },
+      "sources": ["S29"],
+      "caveats": ["Grille de frais relayée depuis la page Frais et Bourses de l'UM6P, non lue directement."]
+    },
+
+    {
+      "id": "aui",
+      "name": "Al Akhawayn University in Ifrane (AUI)",
+      "short_name": "Al Akhawayn",
+      "type": "privee",
+      "access": "regule",
+      "family": "prive",
+      "network": "Ifrane",
+      "programs_pc": ["Bachelor of Science (informatique, sciences de l'ingénieur, sciences) selon les programmes ouverts"],
+      "duration_years": 4,
+      "diploma": "Bachelor (bac+4)",
+      "fees": {
+        "published": true,
+        "amount_mad_per_year": null,
+        "per_credit_mad": 2226,
+        "registration_mad": 5100,
+        "note": "2 226 DH par crédit pour les étudiants marocains (3 392 DH pour les internationaux) et 5 100 DH de frais d'inscription annuels. Environ 66 800 DH pour 30 crédits, calcul indicatif hors logement.",
+        "year": "2026-2027"
+      },
+      "thresholds": [],
+      "threshold_note": "Aucun seuil chiffré. Dossier scolaire, test d'admission GAT, entretien et essai personnel.",
+      "formula_id": null,
+      "admission": {
+        "mode": "dossier",
+        "platform": "aui.ma",
+        "steps": ["Dossier en ligne", "GAT (General Admission Test)", "Entretien en ligne", "Essai personnel"],
+        "reference_year": 2026,
+        "dates": {}
+      },
+      "sources": ["S30"],
+      "caveats": ["Le total annuel dépend du nombre de crédits inscrits : ne pas afficher de montant fixe."]
+    },
+
+    {
+      "id": "emsi",
+      "name": "École Marocaine des Sciences de l'Ingénieur (EMSI)",
+      "short_name": "EMSI",
+      "type": "privee",
+      "access": "regule",
+      "family": "prive",
+      "network": "Casablanca, Rabat, Marrakech, Fès, Tanger",
+      "programs_pc": ["Cycle préparatoire puis cycle ingénieur (informatique, génie civil, industriel, réseaux)"],
+      "duration_years": 5,
+      "diploma": "Diplôme d'ingénieur",
+      "fees": {
+        "published": true,
+        "amount_mad_per_year": 40500,
+        "registration_mad": 3000,
+        "note": "1re et 2e années (préparatoire) : 40 500 DH/an. 3e à 5e années (cycle ingénieur) : 44 100 DH/an. Inscription : 3 000 DH/an.",
+        "year": "2026-2027"
+      },
+      "thresholds": [],
+      "threshold_note": "Aucun seuil publié. Admission sur dossier et entretien. Bourse de mérite pour les mentions très bien.",
+      "formula_id": null,
+      "admission": {"mode": "dossier", "platform": "emsi.ma", "steps": ["Dossier", "Entretien"], "reference_year": 2026, "dates": {}},
+      "sources": ["S31"],
+      "caveats": []
+    },
+
+    {
+      "id": "uemf",
+      "name": "Université Euromed de Fès (UEMF)",
+      "short_name": "UEMF",
+      "type": "privee",
+      "access": "regule",
+      "family": "prive",
+      "network": "Fès",
+      "programs_pc": ["Euromed Polytechnic School (ingénierie)", "École d'ingénierie digitale et d'intelligence artificielle"],
+      "duration_years": 5,
+      "diploma": "Diplôme d'ingénieur",
+      "fees": {
+        "published": true,
+        "amount_mad_per_year": 65700,
+        "registration_mad": 5000,
+        "note": "1re et 2e années préparatoires : 65 700 DH/an (inscription incluse). 1re à 3e années du cycle ingénieur : 75 700 DH/an. Réduction de 5 % en cas de paiement intégral avant le 2 septembre.",
+        "year": "2026-2027"
+      },
+      "thresholds": [],
+      "threshold_note": "Aucun seuil publié.",
+      "formula_id": null,
+      "admission": {"mode": "dossier", "platform": "ueuromed.org", "steps": ["Dossier", "Entretien"], "reference_year": 2026, "dates": {}},
+      "sources": ["S32"],
+      "caveats": []
+    },
+
+    {
+      "id": "uic",
+      "name": "Université Internationale de Casablanca (UIC), médecine",
+      "short_name": "UIC",
+      "type": "privee",
+      "access": "regule",
+      "family": "sante",
+      "network": "Casablanca",
+      "programs_pc": ["Médecine"],
+      "duration_years": 6,
+      "diploma": "Doctorat en médecine",
+      "fees": {
+        "published": true,
+        "amount_mad_per_year": 130000,
+        "registration_mad": null,
+        "note": "Frais de scolarité : 130 000 DH. Frais de dossier et de sélection : 1 500 DH, non remboursables.",
+        "year": "2026-2027"
+      },
+      "thresholds": [
+        {"filiere": "PC", "value": 12.0, "year": 2026, "stage": "eligibilite", "confidence": "official", "source_id": "S33", "note": "Seuil d'éligibilité calculé sur 25 % régional + 75 % national."}
+      ],
+      "formula_id": "F1",
+      "admission": {
+        "mode": "concours",
+        "platform": "uic.ac.ma",
+        "steps": ["Dossier de candidature", "Concours QCM : mathématiques, physique, chimie, SVT, 30 minutes par épreuve, en arabe ou en français"],
+        "reference_year": 2026,
+        "dates": {}
+      },
+      "sources": ["S33"],
+      "caveats": ["Le seuil de 12/20 découle de la règle nationale appliquée aux facultés de médecine, publiques comme privées."]
+    },
+
+    {
+      "id": "upm",
+      "name": "Université Privée de Marrakech (UPM), santé",
+      "short_name": "UPM",
+      "type": "privee",
+      "access": "regule",
+      "family": "sante",
+      "network": "Marrakech",
+      "programs_pc": ["Médecine", "Pharmacie", "Médecine dentaire"],
+      "duration_years": 6,
+      "diploma": "Doctorat en médecine, pharmacie ou médecine dentaire",
+      "fees": {
+        "published": true,
+        "amount_mad_per_year": 130000,
+        "registration_mad": 5000,
+        "note": "Médecine : 130 000 DH. Pharmacie et médecine dentaire : 125 000 DH. Inscription : 5 000 DH. Dossier et sélection : 1 500 DH, non remboursables.",
+        "year": "2026-2027"
+      },
+      "thresholds": [],
+      "threshold_note": "Le seuil d'admissibilité au concours n'est pas publié : le site indique qu'il sera annoncé ultérieurement. Ne rien afficher d'autre.",
+      "formula_id": "F1",
+      "admission": {
+        "mode": "concours",
+        "platform": "upm.ac.ma",
+        "steps": ["Dossier de candidature", "Présélection par un jury", "Concours d'entrée"],
+        "reference_year": 2026,
+        "dates": {}
+      },
+      "sources": ["S34"],
+      "caveats": ["Moyenne calculée sur 75 % national + 25 % régional, sans contrôle continu (règle publiée par l'UPM)."]
+    },
+
+    {
+      "id": "mundiapolis",
+      "name": "Université Mundiapolis",
+      "short_name": "Mundiapolis",
+      "type": "privee",
+      "access": "regule",
+      "family": "prive",
+      "network": "Casablanca",
+      "programs_pc": ["École d'ingénierie (informatique, cybersécurité, génie civil)", "Sciences de la santé"],
+      "duration_years": 5,
+      "diploma": "Diplôme d'ingénieur ou licence selon le programme",
+      "fees": {
+        "published": true,
+        "amount_mad_per_year": 40000,
+        "registration_mad": 3000,
+        "note": "Ingénierie : 40 000 à 50 000 DH/an selon le programme, frais d'inscription de 3 000 DH inclus. Réductions 5 % en paiement intégral et 10 % pour fratrie.",
+        "year": "2026-2027"
+      },
+      "thresholds": [],
+      "threshold_note": "Aucun seuil publié. École d'ingénierie : test écrit (mathématiques et raisonnement) puis entretien.",
+      "formula_id": null,
+      "admission": {"mode": "dossier", "platform": "mundiapolis.ma", "steps": ["Dossier", "Test écrit", "Entretien"], "reference_year": 2026, "dates": {}},
+      "sources": ["S35"],
+      "caveats": ["Fourchette de prix : afficher la fourchette, pas un montant unique."]
+    },
+
+    {
+      "id": "hem",
+      "name": "HEM, Université Internationale (programme ingénierie)",
+      "short_name": "HEM",
+      "type": "privee",
+      "access": "regule",
+      "family": "prive",
+      "network": "Casablanca, Rabat, Marrakech, Tanger, Fès",
+      "programs_pc": ["Programme Bac+5 Ingénierie"],
+      "duration_years": 5,
+      "diploma": "Diplôme d'ingénieur ou bac+5",
+      "fees": {
+        "published": true,
+        "amount_mad_per_year": 40500,
+        "registration_mad": null,
+        "note": "Ingénierie : 40 500 DH/an en 1re et 2e années, 44 000 DH/an en 3e et 4e années. Programme Management : 76 000 DH/an.",
+        "year": "2026-2027"
+      },
+      "thresholds": [],
+      "threshold_note": "Aucun seuil publié.",
+      "formula_id": null,
+      "admission": {"mode": "dossier", "platform": "hem.lcieducation.com", "steps": ["Dossier", "Entretien"], "reference_year": 2026, "dates": {}},
+      "sources": ["S36"],
+      "caveats": []
+    },
+
+    {
+      "id": "isga",
+      "name": "ISGA, Institut Supérieur d'Ingénierie et des Affaires",
+      "short_name": "ISGA",
+      "type": "privee",
+      "access": "regule",
+      "family": "prive",
+      "network": "Casablanca, Rabat, Marrakech, Fès, Tanger",
+      "programs_pc": ["Cursus ingénieur et management", "Licence informatique et systèmes numériques"],
+      "duration_years": 5,
+      "diploma": "Diplôme d'ingénieur ou licence",
+      "fees": {
+        "published": true,
+        "amount_mad_per_year": 47000,
+        "registration_mad": 5000,
+        "note": "Cursus ingénieur et management : 47 000 DH/an (5 000 DH d'inscription + 42 000 DH de scolarité). Licence informatique : 45 000 DH/an.",
+        "year": "2026-2027"
+      },
+      "thresholds": [],
+      "threshold_note": "Aucun seuil publié.",
+      "formula_id": null,
+      "admission": {"mode": "dossier", "platform": "isga.ma", "steps": ["Dossier", "Entretien"], "reference_year": 2026, "dates": {}},
+      "sources": ["S37"],
+      "caveats": []
+    }
+  ],
+
+  "sources": {
+    "S1": {"publisher": "Ministère de l'Éducation nationale", "title": "Communiqué et note de candidature CPGE 2026-2027", "url": "https://www.men.gov.ma/fr/Communiqu%C3%A9180626_02", "date": "2026-06-19", "read": "2026-12-26"},
+    "S2": {"publisher": "Portail e-CPGE", "title": "Accès CPGE publics, conditions et carte des centres", "url": "https://cpge.ac.ma/CPGEPages/Cont/AccesCPGEPublics.aspx", "read": "2026-12-26"},
+    "S3": {"publisher": "DGAP, ministère de l'Éducation nationale", "title": "Rapport de rentrée CPGE septembre 2025", "url": "https://www.cpge.ac.ma/documents/Cont/RapRentreeCPGE2526.pdf", "date": "2026-03", "read": "2026-12-26"},
+    "S4": {"publisher": "Ministère de l'Enseignement supérieur", "title": "Note ministérielle ENSA 2026-2027", "url": "https://ensa.uit.ac.ma/wp-content/uploads/2026/06/Note-ENSA_2026_2027.pdf", "date": "2026-06", "read": "2026-12-26"},
+    "S5": {"publisher": "Université Hassan II de Casablanca", "title": "Note ministérielle ENSAM 2026-2027", "url": "https://www.univh2c.ma/fr/actualite/note-ministerielle-ensam", "date": "2026-06", "read": "2026-12-26"},
+    "S6": {"publisher": "Université Hassan II de Casablanca", "title": "Note ministérielle ENCG 2026-2027", "url": "https://www.univh2c.ma/sites/default/files/2026-06/Note%20ENCG-2026-2027.pdf", "date": "2026-06", "read": "2026-12-26"},
+    "S7": {"publisher": "Ministère de l'Enseignement supérieur", "title": "Plateforme nationale Cursussup", "url": "https://cursussup.gov.ma", "read": "2026-12-26"},
+    "S8": {"publisher": "Campus France Maroc", "title": "Calendrier de la procédure de candidature 2026/2027", "url": "https://www.maroc.campusfrance.org/calendrier-de-la-procedure-de-candidature-20262027", "date": "2026-12-16", "read": "2026-12-26"},
+    "S9": {"publisher": "Parcoursup", "title": "Calendrier 2027", "url": "https://www.parcoursup.gouv.fr/calendrier", "read": "2026-12-26"},
+    "S10": {"publisher": "OFPPT", "title": "Inscription en ligne et FAQ", "url": "https://www.ofppt.ma/fr/inscription-en-ligne", "read": "2026-12-26"},
+    "S11": {"publisher": "OFPPT", "title": "Communiqué de rentrée 2026-2027", "url": "https://www.ofppt.ma/fr/communiques-de-presse/rentree-de-formation-2026-2027-lofppt-consolide-son-dispositif-de-formation", "date": "2026-09-07", "read": "2026-12-26"},
+    "S12": {"publisher": "Groupe ISCAE", "title": "Licence en Gestion et liste des présélectionnés 2026-2027", "url": "https://groupeiscae.ma/wp-content/uploads/2026/07/Liste-PRE-EE-Licence-2026-2027.pdf?pid=12279", "date": "2026-07", "read": "2026-12-26"},
+    "S14": {"publisher": "INSEA, présidence du CNC", "title": "Notice du Concours National Commun 2026", "url": "https://www.insea.ac.ma/files/Notice_CNC_VFinale_03_02_2026.pdf", "date": "2026-02", "read": "2026-12-26"},
+    "S15": {"publisher": "Université Moulay Ismaïl", "title": "Avis de préinscription licence 2026-2027", "url": "https://www.umi.ac.ma", "date": "2026-08", "read": "2026-12-26"},
+    "S16": {"publisher": "Université Hassan II de Casablanca", "title": "Plateforme de préinscription", "url": "https://preins2.univh2c.ma", "read": "2026-12-26"},
+    "S17": {"publisher": "Université Cadi Ayyad", "title": "Lancement des préinscriptions 2026-2027", "url": "https://www.uca.ma/fr/news/lancement-des-pre-inscriptions-2026-2027-dans-les-etablissements-a-acces-ouvert", "date": "2026-08-02", "read": "2026-12-26"},
+    "S18": {"publisher": "EST (UCA Essaouira, EST Meknès, FST Béni Mellal)", "title": "Avis de candidature DUT 2026-2027", "url": "https://www.uca.ma/este/fr/news/inscription-dut-1ere-annee-est-essaouira-20262027", "date": "2026-07", "read": "2026-12-26"},
+    "S19": {"publisher": "FST Al Hoceima", "title": "Avis aux nouveaux bacheliers 2026-2027", "url": "https://fsth.ma/actualites/article/1643h7-dc27ea201a95/", "date": "2026-07-31", "read": "2026-12-26"},
+    "S20": {"publisher": "e-tawjihi, monparcours, wadifa-info (relais du ministère de la Santé)", "title": "Concours ISPITS 2026-2027", "url": "https://e-tawjihi.ma/fr/annonces-concours/74-concours-ispits-2026-2027-inscription-conditions-filieres-et-repartition-des-instituts-institut-superieur-des-profession", "date": "2026-07", "read": "2026-12-26"},
+    "S21": {"publisher": "cursussup.net, concoursradar.com, farmaroc.net", "title": "Seuils de présélection 2023-2026", "url": "https://www.farmaroc.net/resultats-preselection-ensa-2026-2027-liste-des-convoques-sur-cursussup-gov-ma", "date": "2026-07", "read": "2026-12-26"},
+    "S22": {"publisher": "H24info, capmission, infopratique (relais du ministère)", "title": "Concours de médecine 2026, seuil et places", "url": "https://h24info.ma/maroc/concours-de-medecine-2026-le-seuil-dacces-12-20/", "date": "2026-06-23", "read": "2026-12-26"},
+    "S23": {"publisher": "Bulletin officiel n° 7422, arrêté 1650.25", "title": "Durée des études de médecine", "url": "https://www.medecinefacile.com/blog/duree-etudes-medecine-maroc", "date": "2025-07-17", "read": "2026-12-26"},
+    "S24": {"publisher": "Ministère de l'Enseignement supérieur", "title": "Listes des universités et établissements autorisés et reconnus", "url": "https://www.enssup.gov.ma/fr/liste-des-universites-et-etablissements-autorises-reconnus", "read": "2026-12-26"},
+    "S25": {"publisher": "simul.ma", "title": "Cursussup, mode d'emploi", "url": "https://simul.ma/fr/minhaty/cursussup/", "read": "2026-12-26"},
+    "S26": {"publisher": "studying.ma", "title": "Calcul de la moyenne du bac", "url": "https://studying.ma/fr/bac/calcul-moyenne-bac-maroc-national-regional-controle-continu/", "date": "2026-11-18", "read": "2026-12-26"},
+    "S27": {"publisher": "UIR", "title": "Catalogue des formations post-bac", "url": "https://www.uir.ac.ma/upload/media/67f9219a3b152115732768.pdf", "read": "2026-12-26"},
+    "S28": {"publisher": "UIR", "title": "Frais de concours", "url": "https://www.jpo.uir.ac.ma/frais", "read": "2026-12-26"},
+    "S29": {"publisher": "UM6P, relayé par tawjihub et mowajihi", "title": "Admissions et grille de frais 2026-2027", "url": "https://www.um6p.ma/fr/inscription/admissions", "read": "2026-12-26"},
+    "S30": {"publisher": "Al Akhawayn University", "title": "Student Handbook 2026-2027 et catalogue", "url": "https://aui.ma/hubfs/2026-2027%20Student%20Handbook_final%20(as%20of%20July%202029).pdf?hsLang=en", "read": "2026-12-26"},
+    "S31": {"publisher": "EMSI", "title": "Frais et financement", "url": "https://emsi.ma/frais-et-financement/", "read": "2026-12-26"},
+    "S32": {"publisher": "Université Euromed de Fès", "title": "Tarification et réduction 2026-2027", "url": "https://ueuromed.org/fr/tarification-et-reduction", "read": "2026-12-26"},
+    "S33": {"publisher": "Université Internationale de Casablanca", "title": "Médecine, conditions et tarifs", "url": "https://uic.ac.ma/medecine-2/", "read": "2026-12-26"},
+    "S34": {"publisher": "Université Privée de Marrakech", "title": "Médecine, conditions d'admission", "url": "https://sante.upm.ac.ma/admission/", "read": "2026-12-26"},
+    "S35": {"publisher": "Mundiapolis", "title": "Fiche tarifs 2026-2027", "url": "https://www.mundiapolis.ma/sites/default/files/2026-02/FICHE%20TARIFS%20MUNDIAPOLIS%20-%202026-2027.pdf", "date": "2026-02", "read": "2026-12-26"},
+    "S36": {"publisher": "HEM", "title": "Frais de scolarité", "url": "https://hem.lcieducation.com/fr/admission-et-aide/frais-de-scolarite-formation-initiale", "read": "2026-12-26"},
+    "S37": {"publisher": "ISGA", "title": "Frais et financement", "url": "https://isga.ma/frais-et-financement/", "read": "2026-12-26"}
+  }
+}
