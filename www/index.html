@@ -3725,6 +3725,7 @@ function renderAll(){
   if(window.EdusmartSeries) EdusmartSeries.entry();
   renderTypeView("videos", "video", "<i data-i=video></i> Vidéos");
   renderTypeView("exams", "exam", "<i data-i=file></i> Examens");
+  if(window.EdusmartExamens) EdusmartExamens.entry();
   renderProfile();
 }
 /* ---- Laboratoire : experience HCl + metaux, module partage avec EduGen (www/sim-hcl.js). ---- */
@@ -3827,5 +3828,6 @@ function openMore(){
 <script src="sim-hcl.js"></script>
 <script src="series.js"></script>
 <script src="tawjihi.js"></script>
+<script src="examens.js"></script>
 </body>
 </html>

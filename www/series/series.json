@@ -33,6 +33,20 @@
       "fixUrl": "https://raw.githubusercontent.com/samirnassri01-gif/Edusmart-app/main/www/series/rl-ordre-correction.pdf",
       "fixDriveUrl": "https://drive.google.com/file/d/1F5TNL38pqk37IPfaMY4SJ6iTbwDpg-8s/view",
       "fixPages": 1
+    },
+    {
+      "id": "ondes",
+      "title": "Série Ondes",
+      "subtitle": "16 exercices",
+      "level": "2BAC",
+      "subject": "Physique",
+      "chapter": "Ondes",
+      "pages": 16,
+      "pdf": "ondes-16-exercices.pdf",
+      "pdfUrl": "https://raw.githubusercontent.com/samirnassri01-gif/Edusmart-app/main/www/series/ondes-16-exercices.pdf",
+      "fix": "ondes-ordre-correction.pdf",
+      "fixUrl": "https://raw.githubusercontent.com/samirnassri01-gif/Edusmart-app/main/www/series/ondes-ordre-correction.pdf",
+      "fixPages": 1
     }
   ]
 }

@@ -1,0 +1,301 @@
+{
+ "meta": {
+  "version": 1,
+  "updated_at": "2026-12-26",
+  "matiere": "Physique-Chimie",
+  "niveau": "2BAC",
+  "filiere": "PC",
+  "base": "https://raw.githubusercontent.com/samirnassri01-gif/Edusmart-app/main/sujets/",
+  "note": "Sujets d'examen national de physique-chimie, 2BAC PC, sessions normale et rattrapage. PDF d'origine, non recompresses, non embarques dans l'APK : telecharges a la premiere ouverture puis gardes sur le telephone."
+ },
+ "sujets": [
+  {
+   "id": "spc-2008-normale",
+   "year": 2008,
+   "session": "normale",
+   "file": "spc-2008-normale.pdf",
+   "pages": 6,
+   "bytes": 1671386
+  },
+  {
+   "id": "spc-2008-rattrapage",
+   "year": 2008,
+   "session": "rattrapage",
+   "file": "spc-2008-rattrapage.pdf",
+   "pages": 7,
+   "bytes": 1603266
+  },
+  {
+   "id": "spc-2009-normale",
+   "year": 2009,
+   "session": "normale",
+   "file": "spc-2009-normale.pdf",
+   "pages": 8,
+   "bytes": 1969533
+  },
+  {
+   "id": "spc-2009-rattrapage",
+   "year": 2009,
+   "session": "rattrapage",
+   "file": "spc-2009-rattrapage.pdf",
+   "pages": 6,
+   "bytes": 1777742
+  },
+  {
+   "id": "spc-2010-normale",
+   "year": 2010,
+   "session": "normale",
+   "file": "spc-2010-normale.pdf",
+   "pages": 6,
+   "bytes": 1844262
+  },
+  {
+   "id": "spc-2010-rattrapage",
+   "year": 2010,
+   "session": "rattrapage",
+   "file": "spc-2010-rattrapage.pdf",
+   "pages": 7,
+   "bytes": 1767063
+  },
+  {
+   "id": "spc-2011-normale",
+   "year": 2011,
+   "session": "normale",
+   "file": "spc-2011-normale.pdf",
+   "pages": 7,
+   "bytes": 1956980
+  },
+  {
+   "id": "spc-2011-rattrapage",
+   "year": 2011,
+   "session": "rattrapage",
+   "file": "spc-2011-rattrapage.pdf",
+   "pages": 7,
+   "bytes": 2168725
+  },
+  {
+   "id": "spc-2012-normale",
+   "year": 2012,
+   "session": "normale",
+   "file": "spc-2012-normale.pdf",
+   "pages": 6,
+   "bytes": 1822365
+  },
+  {
+   "id": "spc-2012-rattrapage",
+   "year": 2012,
+   "session": "rattrapage",
+   "file": "spc-2012-rattrapage.pdf",
+   "pages": 6,
+   "bytes": 1887428
+  },
+  {
+   "id": "spc-2013-normale",
+   "year": 2013,
+   "session": "normale",
+   "file": "spc-2013-normale.pdf",
+   "pages": 7,
+   "bytes": 2386044
+  },
+  {
+   "id": "spc-2013-rattrapage",
+   "year": 2013,
+   "session": "rattrapage",
+   "file": "spc-2013-rattrapage.pdf",
+   "pages": 6,
+   "bytes": 1954872
+  },
+  {
+   "id": "spc-2014-normale",
+   "year": 2014,
+   "session": "normale",
+   "file": "spc-2014-normale.pdf",
+   "pages": 7,
+   "bytes": 2332687
+  },
+  {
+   "id": "spc-2014-rattrapage",
+   "year": 2014,
+   "session": "rattrapage",
+   "file": "spc-2014-rattrapage.pdf",
+   "pages": 7,
+   "bytes": 2148642
+  },
+  {
+   "id": "spc-2015-normale",
+   "year": 2015,
+   "session": "normale",
+   "file": "spc-2015-normale.pdf",
+   "pages": 7,
+   "bytes": 2297760
+  },
+  {
+   "id": "spc-2015-rattrapage",
+   "year": 2015,
+   "session": "rattrapage",
+   "file": "spc-2015-rattrapage.pdf",
+   "pages": 7,
+   "bytes": 2324024
+  },
+  {
+   "id": "spc-2016-normale",
+   "year": 2016,
+   "session": "normale",
+   "file": "spc-2016-normale.pdf",
+   "pages": 8,
+   "bytes": 2105935
+  },
+  {
+   "id": "spc-2016-rattrapage",
+   "year": 2016,
+   "session": "rattrapage",
+   "file": "spc-2016-rattrapage.pdf",
+   "pages": 7,
+   "bytes": 1833000
+  },
+  {
+   "id": "spc-2017-normale",
+   "year": 2017,
+   "session": "normale",
+   "file": "spc-2017-normale.pdf",
+   "pages": 8,
+   "bytes": 2000490
+  },
+  {
+   "id": "spc-2017-rattrapage",
+   "year": 2017,
+   "session": "rattrapage",
+   "file": "spc-2017-rattrapage.pdf",
+   "pages": 7,
+   "bytes": 1791080
+  },
+  {
+   "id": "spc-2018-normale",
+   "year": 2018,
+   "session": "normale",
+   "file": "spc-2018-normale.pdf",
+   "pages": 8,
+   "bytes": 2085597
+  },
+  {
+   "id": "spc-2018-rattrapage",
+   "year": 2018,
+   "session": "rattrapage",
+   "file": "spc-2018-rattrapage.pdf",
+   "pages": 7,
+   "bytes": 1793692
+  },
+  {
+   "id": "spc-2019-normale",
+   "year": 2019,
+   "session": "normale",
+   "file": "spc-2019-normale.pdf",
+   "pages": 7,
+   "bytes": 1816776
+  },
+  {
+   "id": "spc-2019-rattrapage",
+   "year": 2019,
+   "session": "rattrapage",
+   "file": "spc-2019-rattrapage.pdf",
+   "pages": 7,
+   "bytes": 2097041
+  },
+  {
+   "id": "spc-2020-normale",
+   "year": 2020,
+   "session": "normale",
+   "file": "spc-2020-normale.pdf",
+   "pages": 7,
+   "bytes": 1877248
+  },
+  {
+   "id": "spc-2020-rattrapage",
+   "year": 2020,
+   "session": "rattrapage",
+   "file": "spc-2020-rattrapage.pdf",
+   "pages": 7,
+   "bytes": 1832782
+  },
+  {
+   "id": "spc-2021-normale",
+   "year": 2021,
+   "session": "normale",
+   "file": "spc-2021-normale.pdf",
+   "pages": 8,
+   "bytes": 1943211
+  },
+  {
+   "id": "spc-2021-rattrapage",
+   "year": 2021,
+   "session": "rattrapage",
+   "file": "spc-2021-rattrapage.pdf",
+   "pages": 8,
+   "bytes": 1789938
+  },
+  {
+   "id": "spc-2022-normale",
+   "year": 2022,
+   "session": "normale",
+   "file": "spc-2022-normale.pdf",
+   "pages": 8,
+   "bytes": 1673865
+  },
+  {
+   "id": "spc-2022-rattrapage",
+   "year": 2022,
+   "session": "rattrapage",
+   "file": "spc-2022-rattrapage.pdf",
+   "pages": 8,
+   "bytes": 2193443
+  },
+  {
+   "id": "spc-2023-normale",
+   "year": 2023,
+   "session": "normale",
+   "file": "spc-2023-normale.pdf",
+   "pages": 6,
+   "bytes": 1911714
+  },
+  {
+   "id": "spc-2023-rattrapage",
+   "year": 2023,
+   "session": "rattrapage",
+   "file": "spc-2023-rattrapage.pdf",
+   "pages": 6,
+   "bytes": 1718727
+  },
+  {
+   "id": "spc-2024-normale",
+   "year": 2024,
+   "session": "normale",
+   "file": "spc-2024-normale.pdf",
+   "pages": 6,
+   "bytes": 1924345
+  },
+  {
+   "id": "spc-2024-rattrapage",
+   "year": 2024,
+   "session": "rattrapage",
+   "file": "spc-2024-rattrapage.pdf",
+   "pages": 6,
+   "bytes": 1837075
+  },
+  {
+   "id": "spc-2025-normale",
+   "year": 2025,
+   "session": "normale",
+   "file": "spc-2025-normale.pdf",
+   "pages": 6,
+   "bytes": 1579100
+  },
+  {
+   "id": "spc-2025-rattrapage",
+   "year": 2025,
+   "session": "rattrapage",
+   "file": "spc-2025-rattrapage.pdf",
+   "pages": 6,
+   "bytes": 1567416
+  }
+ ]
+}
