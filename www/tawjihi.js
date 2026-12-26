@@ -182,8 +182,11 @@
         tone = 'egtw-below'; label = 'En dessous du seuil';
         text = 'En dessous du seuil ' + t.year + ' : ' + fr(v.note) + '/20 contre ' + fr(t.value) + '/20, soit ' + frDelta(v.delta) + ' points.';
       }else{
-        tone = 'egtw-eq'; label = 'Pile au seuil';
-        text = 'Pile au seuil (' + fr(v.note) + '/20).';
+        // Le seuil est un minimum à atteindre (sources : « moyenne minimale requise » du ministère
+        // pour la médecine, « moyenne minimale des présélectionnés » pour l'ISCAE) : à la note exacte,
+        // l'élève est présélectionné, pas recalé.
+        tone = 'egtw-ok'; label = 'Pile au seuil : tu passes';
+        text = 'Pile au seuil ' + t.year + ' : ' + fr(v.note) + '/20 pour un seuil de ' + fr(t.value) + '/20. Le seuil est un minimum à atteindre, donc tu es présélectionné.';
       }
       if(t.year < Number(DATA.meta.campaign_reference)){
         text += '<div class="egtw-warnbox">Seuil de ' + t.year + '. Celui de ' + DATA.meta.campaign_reference + ' n\'est pas encore publié.</div>';
