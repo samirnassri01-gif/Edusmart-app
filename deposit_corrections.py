@@ -69,14 +69,29 @@ def http(url, method="GET", body=None, token=None):
         return r.status, (json.loads(raw) if raw.strip() else {})
 
 
+def load_items():
+    """La liste vient de corrections_manifest.json quand il est present : ajouter une page
+    ne demande alors aucune modification de code."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(here, "corrections_manifest.json")
+    if not os.path.exists(path):
+        return ITEMS, COMMIT
+    with open(path, encoding="utf-8") as f:
+        man = json.load(f)
+    return man.get("items", ITEMS), man.get("commit", COMMIT)
+
+
 def main():
     token = os.environ.get("TOKEN", "").strip()
     if not token:
         print("ERREUR : variable TOKEN absente")
         return 2
+    items, commit = load_items()
+    base = RAW if commit == COMMIT else "https://raw.githubusercontent.com/samirnassri01-gif/Edusmart-app/%s/www/series/" % commit
     results = []
-    for it in ITEMS:
-        with urllib.request.urlopen(RAW + it["file"], timeout=60) as r:
+    for it in items:
+        url = it.get("url") or (base + it["file"])
+        with urllib.request.urlopen(url, timeout=60) as r:
             blob = r.read()
         got = hashlib.sha256(blob).hexdigest()
         if got != it["sha256"]:

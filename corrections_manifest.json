@@ -1,0 +1,33 @@
+{
+  "_comment": "Pages d'ordre de correction deja deposees. Pour en ajouter une : ajouter un objet ici, puis relancer tools/deposit_corrections.py. Aucun code a modifier. Le champ url peut etre un chemin du depot (lu au commit indique) ou une adresse https complete.",
+  "commit": "2a28d7049f475975c5a3dd5f81f3d9a2a023ccf4",
+  "items": [
+    {
+      "id": "rc",
+      "titre": "Série RC · ordre de correction",
+      "matiere": "Physique",
+      "chapitre": "Dipôle RC",
+      "ordre": 1,
+      "file": "rc-ordre-correction.pdf",
+      "sha256": "d87f95661cef7847b3b5143efbedb856f0cd984f1b7435a8bf5f767d92efbb7a"
+    },
+    {
+      "id": "rl",
+      "titre": "Série RL · ordre de correction",
+      "matiere": "Physique",
+      "chapitre": "Dipôle RL",
+      "ordre": 2,
+      "file": "rl-ordre-correction.pdf",
+      "sha256": "4bcfa4e3b73fa2505b56653eee003ad2afcfeece20710ff4cf3f24ad56a320e8"
+    },
+    {
+      "id": "ondes",
+      "titre": "Série Ondes · ordre de correction",
+      "matiere": "Physique",
+      "chapitre": "Ondes",
+      "ordre": 3,
+      "file": "ondes-ordre-correction.pdf",
+      "sha256": "34899410d2b6b2fb51734d0667fce273da3e4ad2f5ecfcd436dea94e38dcf230"
+    }
+  ]
+}
