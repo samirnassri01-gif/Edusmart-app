@@ -196,6 +196,19 @@ service cloud.firestore {
       allow read, create, update, delete: if isAdmin();
     }
 
+    // CORRECTIONS : pages d'ordre de correction, réservées au professeur.
+    function isTeacherProfile() {
+      return signedIn()
+        && profileExists(request.auth.uid)
+        && myProfile().role == 'teacher'
+        && myProfile().approved == true;
+    }
+
+    match /corrections/{correctionId} {
+      allow get, list: if isTeacherProfile();
+      allow write: if false;
+    }
+
     // Toute autre collection est refusée par défaut.
   }
 }
