@@ -36,6 +36,17 @@
       "pages": 16,
       "pdf": "ondes-16-exercices.pdf",
       "pdfUrl": "https://raw.githubusercontent.com/samirnassri01-gif/Edusmart-app/main/www/series/ondes-16-exercices.pdf"
+    },
+    {
+      "id": "nucleaire",
+      "title": "Série Nucléaire",
+      "subtitle": "18 exercices",
+      "level": "2BAC",
+      "subject": "Physique",
+      "chapter": "Noyaux, masse et énergie",
+      "pages": 18,
+      "pdf": "nucleaire-18-exercices.pdf",
+      "pdfUrl": "https://raw.githubusercontent.com/samirnassri01-gif/Edusmart-app/main/www/series/nucleaire-18-exercices.pdf"
     }
   ]
 }
