@@ -432,9 +432,7 @@ i[data-i=x]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/
 </style>
     <button class="navbtn active" data-view="home" onclick="go('home')"><i data-i=home></i><span>Accueil</span></button>
     <button class="navbtn" data-view="courses" onclick="go('courses')"><i data-i=book></i><span>Cours</span></button>
-    <button class="navbtn" data-view="packs" onclick="go('packs')"><i data-i=box></i><span>Pack</span></button>
     <button class="navbtn" data-view="exercises" onclick="go('exercises')"><i data-i=edit></i><span>Exercices</span></button>
-    <button class="navbtn" data-view="profile" onclick="go('profile')"><i data-i=user></i><span>Profil</span></button>
     <button class="navbtn" id="moreBtn" data-view="more" onclick="openMore()"><i data-i=more></i><span>Plus</span></button>
   </nav>
 </div>
@@ -2159,25 +2157,17 @@ const accessible = c => {
 // IMPORTANT: les règles Firestore ne filtrent pas. Une requête qui pourrait renvoyer un document
 // interdit est refusée en entier. Un élève fait donc une requête par type d'accès, comme les règles.
 async function loadContents(){
-  const col = db.collection("contents");
-  let docs = [];
-  if(profile.role === "teacher"){
-    docs = (await col.get()).docs;
-  }else{
-    const queries = [col.where("accessType", "in", ["public", "approved"]).get()];
-    (profile.groupIds || []).slice(0, 10).forEach(g =>
-      queries.push(col.where("accessType", "==", "group").where("allowedGroups", "array-contains", g).get()));
-    queries.push(col.where("accessType", "==", "users").where("allowedUsers", "array-contains", profile.id).get());
-    const results = await Promise.allSettled(queries);
-    results.forEach((r, i) => {
-      if(r.status === "fulfilled") docs = docs.concat(r.value.docs);
-      else console.warn("Requête contenus refusée/échouée (#" + i + ")", r.reason);
-    });
-  }
-  const seen = new Set();
-  allContents = docs.map(d => ({id: d.id, ...d.data()})).filter(c => !seen.has(c.id) && seen.add(c.id));
-  const myLv = myLevel();
-  if(myLv) allContents = allContents.filter(c => levelOf(c) === myLv);
+  // Le contenu reel vit dans packContents (le pack). La collection « contents » n'est plus alimentee:
+  // on repart du pack deja charge, deja filtre par niveau et deja trie.
+  if(!packItems.length) await loadPack();
+  const kind = {cours:"course", resume:"resume", carte:"carte", video:"video", exercice:"exercise",
+                controle:"controle", national:"national", correction:"correction", quiz:"quiz"};
+  allContents = packItems.filter(x => x.status === "approved").map(x => ({
+    id: x.id, __src: "pack", type: kind[x.contentType] || x.contentType || "course",
+    title: x.title, subject: x.subject, chapter: x.chapter, level: x.level,
+    description: x.description, difficulty: x.difficulty, accessType: x.accessType,
+    createdAt: x.createdAt
+  }));
   allContents.sort((a, b) => ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0));
 }
 
@@ -3725,7 +3715,8 @@ async function deleteContent(id){
 /* ===== js/app.js ===== */
 /* FICHIER 9 — Démarrage, navigation, pages principales. */
 async function startApp(){
-  await Promise.all([loadContents(), loadPack(), loadGroups()]);
+  await loadPack();
+  await Promise.all([loadContents(), loadGroups()]);
   renderAll(); go("home");
 }
 function renderAll(){
@@ -3737,6 +3728,8 @@ function renderAll(){
   renderTypeView("videos", "video", "<i data-i=video></i> Vidéos");
   renderTypeView("exams", "exam", "<i data-i=file></i> Examens");
   if(window.EdusmartExamens) EdusmartExamens.entry();
+  const exBox = $("exercises");
+  if(exBox) exBox.insertAdjacentHTML("beforeend", '<div class="section-title"><h2><i data-i=file></i> Sujets d\'examen national</h2></div><div class="grid"><div class="card content" onclick="go(\'exams\')"><div class="tile t-exam"><i data-i=file></i></div><div class="cbody"><h3>36 sujets, 2008 à 2025</h3><p><span class="badge">Physique-Chimie</span><span class="badge">2BAC PC</span></p><p class="sub">Sessions normale et rattrapage, à ouvrir puis relire hors connexion.</p></div></div></div>');
   renderProfile();
 }
 /* ---- Laboratoire : experience HCl + metaux, module partage avec EduGen (www/sim-hcl.js). ---- */
@@ -3772,7 +3765,7 @@ function laboCard(){
 function go(view){
   if(view === "teacher" && (!profile || profile.role !== "teacher")) return alert("Page réservée au professeur.");
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-  const primary = ["home","courses","packs","exercises","profile"];
+  const primary = ["home","courses","exercises"];
   document.querySelectorAll(".navbtn").forEach(b => b.classList.toggle("active", b.dataset.view === view || (b.dataset.view === "more" && !primary.includes(view))));
   $(view).classList.add("active");
   if(view === "progress") renderProgress();
@@ -3792,12 +3785,15 @@ function renderHome(){
 }
 // Cours: par chapitre. Les contenus sans chapitre vont dans « Autres ».
 function renderCourses(){
-  const items = allContents.filter(c => c.type === "course");
+  const kinds = ["course","resume","carte"];
+  const items = allContents.filter(c => kinds.indexOf(c.type) >= 0);
   const groups = {};
-  items.forEach(c => { const k = (c.subject || "Physique") + " — " + (c.chapter || "Autres"); (groups[k] = groups[k] || []).push(c); });
-  const keys = Object.keys(groups);
-  $("courses").innerHTML = '<div class="section-title"><h2><i data-i=book></i> Cours</h2></div>' +
-    (keys.length ? keys.map(k => '<div class="section-title"><h3>' + esc(k) + '</h3></div><div class="grid">' + groups[k].map(contentCard).join("") + '</div>').join("") : '<div class="empty">Aucun cours.</div>');
+  items.forEach(c => { const k = c.chapter || "Autres"; (groups[k] = groups[k] || []).push(c); });
+  const keys = Object.keys(groups).sort((a, b) => chapterRank(a) - chapterRank(b) || a.localeCompare(b, "fr"));
+  const ai = keys.indexOf("Autres"); if(ai >= 0){ keys.splice(ai, 1); keys.push("Autres"); }
+  $("courses").innerHTML = '<div class="hero"><h1><i data-i=book></i> Cours</h1><p>Cours, resumes et cartes mentales de votre niveau.</p></div>' +
+    (keys.length ? keys.map(k => '<div class="section-title"><h2>' + esc(k) + '</h2></div><div class="grid">' + groups[k].map(contentCard).join("") + '</div>').join("")
+      : '<div class="empty">Aucun cours pour le moment.</div>');
 }
 function renderProfile(){
   const p = profile || {};
@@ -3829,7 +3825,7 @@ async function saveName(){
 
 // Menu « Plus »: vues secondaires (pas de nouvelle logique de données).
 function openMore(){
-  const items = [["labo","bulb","Laboratoire"],["series","file","Séries d'exercices"],["tawjihi","chart","Tawjihi"],["videos","video","Vidéos"],["exams","file","Examens"],["progress","chart","Progression"]];
+  const items = [["packs","box","Pack (tous les contenus)"],["profile","user","Profil"],["labo","bulb","Laboratoire"],["series","file","Séries d'exercices"],["tawjihi","chart","Tawjihi"],["videos","video","Vidéos"],["exams","file","Examens"],["progress","chart","Progression"]];
   if(profile && profile.role === "teacher") items.push(["teacher","shield","Gestion professeur"]);
   openModal('<div class="modalhead"><h2>Plus</h2><button class="close" onclick="closeModal()"><i data-i=x></i></button></div><div class="menulist">' +
     items.map(i => '<button class="menuitem" onclick="closeModal();go(\'' + i[0] + '\')"><span class="tile"><i data-i=' + i[1] + '></i></span>' + i[2] + '</button>').join("") + '</div>');
