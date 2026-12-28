@@ -373,6 +373,15 @@ i[data-i=x]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/
     <form id="registerForm" class="hidden" autocomplete="on" onsubmit="register();return false">
       <div class="field"><label>Prénom</label><input id="regFirst"></div>
       <div class="field"><label>Nom</label><input id="regLast"></div>
+      <div class="field"><label>Niveau</label><select id="regLevel">
+        <option value="">Choisir mon niveau</option>
+        <option value="TCS">Tronc commun</option>
+        <option value="1AC">1&egrave;re ann&eacute;e coll&egrave;ge</option>
+        <option value="2AC">2&egrave;me ann&eacute;e coll&egrave;ge</option>
+        <option value="3AC">3&egrave;me ann&eacute;e coll&egrave;ge</option>
+        <option value="1BAC">1&egrave;re ann&eacute;e bac</option>
+        <option value="2BAC">2&egrave;me ann&eacute;e bac</option>
+      </select></div>
       <div class="field"><label>Email</label><input id="regEmail" name="email" type="email" autocomplete="username" autocapitalize="none"></div>
       <div class="field"><label>Mot de passe (6 caractères minimum)</label><input id="regPassword" name="password" type="password" autocomplete="new-password"></div>
       <div class="notice">Après inscription, un email de vérification est envoyé. Les élèves restent en attente jusqu'à l'approbation du professeur.</div>
@@ -2022,7 +2031,9 @@ const isAdminEmail = e => String(e || "").trim().toLowerCase() === ADMIN_EMAIL.t
 async function register(){
   const first = $("regFirst").value.trim(), last = $("regLast").value.trim();
   const email = $("regEmail").value.trim(), pass = $("regPassword").value;
+  const lvl = normalizeLevel($("regLevel") ? $("regLevel").value : "");
   if(!first || !last || !email || pass.length < 6) return showMsg("Remplissez tous les champs (mot de passe: 6 caractères minimum).", "error");
+  if(!lvl) return showMsg("Choisissez votre niveau.", "error");
   registrationInProgress = true;
   try{
     const cred = await auth.createUserWithEmailAndPassword(email, pass);
@@ -2030,7 +2041,7 @@ async function register(){
     if(!isAdminEmail(cred.user.email)){
       await db.collection("users").doc(cred.user.uid).set({
         firstName: first, lastName: last, email: cred.user.email,
-        role: "student", approved: false, verified: false, groupIds: [], createdAt: TS()
+        role: "student", approved: false, verified: false, groupIds: [], level: lvl, createdAt: TS()
       });
     }
     try{ await cred.user.sendEmailVerification(); }catch(e){ console.warn("verification mail", e); }
