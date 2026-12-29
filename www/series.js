@@ -312,5 +312,50 @@
     lab.textContent = 'page ' + cur + ' / ' + total;
   }
 
-  window.EdusmartSeries = {render: render, entry: entry, open: open, go: go, close: closeViewer};
+  /* Ouvre un fichier PDF lie (document sans texte) dans le meme lecteur. */
+  function openUrl(url, title){
+    if(!url) return false;
+    var id = '__egurl_' + ((openUrl._n = (openUrl._n || 0) + 1));
+    manifest = manifest || [];
+    manifest.push({id: id, title: title || 'Document', pdf: url});
+    open(id, 'doc');
+    return true;
+  }
+  window.EdusmartSeries = {render: render, entry: entry, open: open, openUrl: openUrl, go: go, close: closeViewer};
+})();
+/* ===== Correctif : document avec fichier lie et sans texte =====
+   Quand un document n a pas de body mais un fichier lie, le bouton PDF de sa fiche
+   ouvre ce fichier dans le lecteur pdf.js au lieu de refabriquer un document vide.
+   Vaut pour tous les documents de ce type, pas seulement une serie. */
+(function(){
+  function install(){
+    if(window.__egLinkFix) return true;
+    if(typeof window.exportDoc !== 'function' || typeof window.expSource !== 'function') return false;
+    window.__egLinkFix = true;
+    var orig = window.exportDoc;
+    window.exportDoc = function(kind, src, id){
+      if(kind === 'pdf'){
+        try{
+          var p = window.expSource(src, id);
+          if(p && typeof p.then === 'function'){
+            p.then(function(d){
+              if(d && !String(d.body || '').trim() && String(d.link || '').trim()){
+                if(window.EdusmartSeries && typeof window.EdusmartSeries.openUrl === 'function'){
+                  if(window.EdusmartSeries.openUrl(d.link, d.title)) return;
+                }
+                try{ window.open(d.link, '_blank', 'noopener'); }catch(e){}
+              } else {
+                orig.call(window, kind, src, id);
+              }
+            }).catch(function(){ orig.call(window, kind, src, id); });
+            return;
+          }
+        }catch(e){}
+      }
+      return orig.apply(window, arguments);
+    };
+  }
+  if(!install()){
+    var n = 0, t = setInterval(function(){ if(install() || ++n > 40) clearInterval(t); }, 250);
+  }
 })();
