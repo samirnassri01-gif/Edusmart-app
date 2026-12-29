@@ -47,6 +47,17 @@
       "pages": 18,
       "pdf": "nucleaire-18-exercices.pdf",
       "pdfUrl": "https://raw.githubusercontent.com/samirnassri01-gif/Edusmart-app/main/www/series/nucleaire-18-exercices.pdf"
+    },
+    {
+      "id": "acides-bases",
+      "title": "Série Acides et bases",
+      "subtitle": "16 exercices",
+      "level": "2BAC",
+      "subject": "Physique",
+      "chapter": "Acides et bases",
+      "pages": 16,
+      "pdf": "acides-bases-16-exercices.pdf",
+      "pdfUrl": "https://raw.githubusercontent.com/samirnassri01-gif/Edusmart-app/main/www/series/acides-bases-16-exercices.pdf"
     }
   ]
 }
