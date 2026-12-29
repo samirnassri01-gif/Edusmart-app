@@ -1,0 +1,674 @@
+{
+ "meta": {
+  "version": 1,
+  "updated_at": "2026-12-29",
+  "campagne": "2026-2027",
+  "campagne_derniere_publiee": true,
+  "avertissement": "Tout ce qui suit décrit la campagne 2026-2027 : la préinscription a fermé le 10 juillet 2026 et les concours ont eu lieu en juillet 2026. C’est un mode d’emploi, pas un calendrier à suivre. La campagne 2027-2028 sera publiée vers juin 2027 et les dates changeront : vérifiez-les sur enssup.gov.ma et cursussup.gov.ma.",
+  "note": "Écoles et sujets de concours après un bac scientifique. Les sujets viennent de sites d’annales privés, non officiels ; seuls les liens marqués ont été ouverts et vérifiés. Aucun corrigé, aucun barème détaillé, aucune valeur de résultat.",
+  "sources": "https://files.instinct.com/nx28jd0d390a-concours-apres-bac-pc-quoi-reviser"
+ },
+ "ecoles": [
+  {
+   "slug": "ensa",
+   "nom": "ENSA",
+   "nom_origine": "officiel",
+   "titre": "Deux QCM, mathématiques et physique",
+   "ecrit": true,
+   "faits": [
+    [
+     "Bac PC",
+     "Éligible"
+    ],
+    [
+     "Préinscription",
+     "19 juin au 10 juillet 2026"
+    ],
+    [
+     "Présélection",
+     "75 % national + 25 % régional"
+    ],
+    [
+     "Concours écrit",
+     "mercredi 22 juillet 2026"
+    ],
+    [
+     "Résultats",
+     "25 juillet 2026"
+    ]
+   ],
+   "epreuves": "Deux QCM distribués ensemble au début de l’épreuve : mathématiques, questions 1 à 20, et physique, questions 21 à 40, pour trois heures au total. Une bonne réponse vaut 2 points, une mauvaise en retire 1, une absence de réponse 0. Calculatrice interdite, téléphone et montre connectée interdits.",
+   "reviser": "Mathématiques et physique du programme de 2BAC de votre filière. Aucun programme détaillé n’est publié : la convocation ne nomme que les deux matières.",
+   "reserve": null,
+   "source": {
+    "label": "Note ENSA 2026-2027",
+    "url": "https://ensa.uit.ac.ma/wp-content/uploads/2026/06/Note-ENSA_2026_2027.pdf",
+    "origine": "officiel"
+   }
+  },
+  {
+   "slug": "ensam",
+   "nom": "ENSAM",
+   "nom_origine": "officiel",
+   "titre": "Un écrit dont les matières ne sont pas publiées",
+   "ecrit": true,
+   "faits": [
+    [
+     "Bac PC",
+     "Éligible"
+    ],
+    [
+     "Préinscription",
+     "19 juin au 10 juillet 2026"
+    ],
+    [
+     "Présélection",
+     "75 % national + 25 % régional"
+    ],
+    [
+     "Concours écrit",
+     "vendredi 24 juillet 2026"
+    ],
+    [
+     "Résultats",
+     "27 juillet 2026"
+    ],
+    [
+     "Places en 1re année",
+     "500 à Meknès, 280 à Casablanca, 300 à Rabat"
+    ]
+   ],
+   "epreuves": null,
+   "reviser": "Mathématiques et physique du bac, sans liste officielle à citer. La note ne détaille aucune épreuve.",
+   "reserve": {
+    "titre": "Ce qui manque",
+    "texte": "La note officielle ne dit pas quelles matières sont écrites. Ce qui est publié, ce sont les listes de candidats convoqués avec leur centre et leur salle, pas une convocation qui détaillerait les épreuves."
+   },
+   "source": {
+    "label": "Note ENSAM 2026-2027",
+    "url": "https://www.univh2c.ma/sites/default/files/2026-06/Notre%20ENSAM-2026-2027.pdf",
+    "origine": "officiel"
+   }
+  },
+  {
+   "slug": "encg",
+   "nom": "ENCG",
+   "nom_origine": "officiel",
+   "titre": "Le TAFEM, quatre sous-tests",
+   "ecrit": true,
+   "faits": [
+    [
+     "Bac PC",
+     "Éligible"
+    ],
+    [
+     "Préinscription",
+     "19 juin au 10 juillet 2026"
+    ],
+    [
+     "Épreuve TAFEM",
+     "lundi 20 juillet 2026"
+    ],
+    [
+     "Résultats",
+     "23 juillet 2026"
+    ]
+   ],
+   "epreuves": "100 questions à choix multiples en 135 minutes, en quatre sous-tests : mémorisation, 20 questions avec 20 minutes de mémorisation puis 15 minutes de réponses ; résolution de problèmes, 20 questions en 60 minutes ; connaissances générales, 30 questions en 20 minutes ; linguistique, 30 questions en 20 minutes. Barème +3 pour une bonne réponse, -1 pour une mauvaise, 0 sans réponse. Calculatrice interdite.",
+   "reviser": "Mémorisation, calcul et logique, culture générale, français et arabe. C’est une épreuve de vitesse autant que de connaissances.",
+   "reserve": {
+    "titre": "D’où vient ce détail",
+    "texte": "Le format des quatre sous-tests vient du cahier des charges officiel de 2023, le plus récent trouvé. La note 2026-2027 ne le reprend pas."
+   },
+   "source": {
+    "label": "Note ENCG 2026-2027",
+    "url": "https://www.univh2c.ma/sites/default/files/2026-06/Note%20ENCG-2026-2027.pdf",
+    "origine": "officiel"
+   }
+  },
+  {
+   "slug": "fst",
+   "nom": "FST",
+   "nom_origine": "officiel",
+   "titre": "Pas d’écrit, une candidature et des listes",
+   "ecrit": false,
+   "faits": [
+    [
+     "Candidature",
+     "31 juillet au 23 août 2026"
+    ],
+    [
+     "Listes principales",
+     "31 août et 1er septembre 2026"
+    ],
+    [
+     "Inscription",
+     "2 au 4 septembre 2026"
+    ],
+    [
+     "Listes d’attente",
+     "7 septembre, inscription du 8 au 10"
+    ]
+   ],
+   "epreuves": null,
+   "reviser": "Aucune épreuve n’est annoncée sur la page officielle : l’entrée passe par une candidature et des listes. Le détail des critères de sélection n’est pas publié.",
+   "reserve": {
+    "titre": "Calendrier d’une faculté",
+    "texte": "Ces dates sont celles publiées par la FST de Tanger. Chaque FST publie les siennes, avec le même déroulé."
+   },
+   "source": {
+    "label": "Calendrier FST Tanger 2026-2027",
+    "url": "https://fstt.uae.ac.ma/concours-dacces-a-la-1%ca%b3%e1%b5%89-annee-licence-en-sciences-et-techniques-lst-annee-universitaire-2026-2027/",
+    "origine": "officiel"
+   }
+  },
+  {
+   "slug": "est",
+   "nom": "EST",
+   "nom_origine": "officiel",
+   "titre": "1040 places à Meknès, sans écrit",
+   "ecrit": false,
+   "faits": [
+    [
+     "Candidature",
+     "31 juillet au 23 août 2026"
+    ],
+    [
+     "Bacs acceptés",
+     "2025 et 2026"
+    ],
+    [
+     "Places à Meknès",
+     "1040"
+    ],
+    [
+     "Filières",
+     "11"
+    ]
+   ],
+   "epreuves": null,
+   "reviser": "Aucune épreuve n’est annoncée : l’entrée se fait par candidature sur cursussup. Les filières qui offrent le plus de places sont le management (200), les techniques de commercialisation (160) et le génie informatique (120).",
+   "reserve": {
+    "titre": "Chaque école a ses places",
+    "texte": "Les 1040 places et les 11 filières sont celles de l’EST de Meknès. Les autres EST ont leurs propres capacités."
+   },
+   "source": {
+    "label": "Avis EST Meknès 2026-2027",
+    "url": "https://www.est.umi.ac.ma/actualites/",
+    "origine": "officiel"
+   }
+  },
+  {
+   "slug": "iscae",
+   "nom": "ISCAE",
+   "nom_origine": "officiel",
+   "titre": "Dossier, écrit puis oral",
+   "ecrit": true,
+   "faits": [
+    [
+     "Bac exigé",
+     "scientifique ou économique"
+    ],
+    [
+     "Âge maximum",
+     "21 ans au 31 décembre de l’année du concours"
+    ],
+    [
+     "Étapes",
+     "pré-sélection, épreuves écrites, épreuves orales"
+    ]
+   ],
+   "epreuves": null,
+   "reviser": "Aucune liste honnête n’est possible pour cette école : le contenu des épreuves écrites n’est pas publié.",
+   "reserve": {
+    "titre": "Ce qui manque",
+    "texte": "La page officielle décrit les trois étapes mais ne donne ni les matières ni les coefficients des épreuves écrites, et aucun document publié ne les donne."
+   },
+   "source": {
+    "label": "Licence en Gestion, ISCAE",
+    "url": "https://groupeiscae.ma/fr/licence-fondamentale-en-gestion/",
+    "origine": "officiel"
+   }
+  },
+  {
+   "slug": "ens",
+   "nom": "ENS",
+   "nom_origine": "officiel",
+   "titre": "Licence d’éducation, huit filières",
+   "ecrit": false,
+   "faits": [
+    [
+     "Candidature",
+     "29 juillet au 23 août 2026"
+    ],
+    [
+     "Filières",
+     "8, dont l’enseignement secondaire"
+    ],
+    [
+     "Plateforme",
+     "cursussup.gov.ma"
+    ]
+   ],
+   "epreuves": null,
+   "reviser": "Aucune consigne officielle à citer. La licence d’éducation prépare à enseigner une discipline, donc les matières du bac sont le socle naturel, mais la sélection reste à confirmer.",
+   "reserve": {
+    "titre": "À confirmer",
+    "texte": "La sélection se ferait sur les notes puis un oral, d’après une synthèse de la note ministérielle. Le texte officiel n’a pas été ouvert : à vérifier avant d’en faire une consigne."
+   },
+   "source": {
+    "label": "Licence d’éducation 2026-2027, ESEF Agadir",
+    "url": "https://esef.uiz.ac.ma/licence-deducation-2026-2027-ouverture-des-candidatures/",
+    "origine": "officiel"
+   }
+  },
+  {
+   "slug": "ispits",
+   "nom": "ISPITS",
+   "nom_origine": "officiel",
+   "titre": "Notice non retrouvée",
+   "ecrit": null,
+   "faits": [],
+   "epreuves": null,
+   "reviser": "La notice officielle de la campagne 2026-2027 n’a pas été retrouvée sur le site du ministère de la Santé. Rien n’est écrit plutôt que de recopier une fiche non vérifiée.",
+   "reserve": null,
+   "source": {
+    "label": "Aucune source officielle consultable",
+    "url": null,
+    "origine": "absent"
+   }
+  }
+ ],
+ "resumes": {
+  "ensa": "Les sujets existent en PDF sur des sites d’annales, pas sur le site de l’école. Les corrigés récents ne sont pas publiés.",
+  "ensam": "Même situation que l’ENSA : des PDF sur des sites d’annales, aucun corrigé récent publié, et la session 2026 seulement en application.",
+  "encg": "Des sujets du TAFEM existent pour plusieurs années, en PDF sur un site d’annales. Les deux dernières sessions ne sont pas publiées.",
+  "iscae": "Les sujets existent pour 2024 et 2025, mais seulement dans une application mobile. Les sessions 2020 à 2023 n’apparaissent nulle part.",
+  "ispits": "Les sujets existent pour les deux dernières sessions, en application seulement. C’est la seule chose établie sur cette école, dont la notice officielle reste introuvable.",
+  "fst": "Aucun sujet n’existe, et ce n’est pas un oubli : l’entrée ne passe par aucune épreuve écrite.",
+  "est": "Même chose que la FST : pas d’épreuve écrite, donc pas de sujet.",
+  "ens": "Rien à passer par écrit d’après ce que j’ai pu voir : la licence d’éducation sélectionne sur les notes, avec un oral. À confirmer."
+ },
+ "sujets": [
+  {
+   "annee": "2020",
+   "ecole": "ensa",
+   "statut": "Pas d’épreuve",
+   "detail": "Concours écrit supprimé cette année-là, entrée sur dossier (Covid).",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://students.ma/annales-concours/ensa/",
+   "source": "Annales ENSA"
+  },
+  {
+   "annee": "2021",
+   "ecole": "ensa",
+   "statut": "Sujet disponible",
+   "detail": "Maths et physique-chimie, deux versions du sujet.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://students.ma/annales-concours/ensa/",
+   "source": "Annales ENSA"
+  },
+  {
+   "annee": "2022",
+   "ecole": "ensa",
+   "statut": "Sujet disponible",
+   "detail": "Maths et physique-chimie.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://students.ma/annales-concours/ensa/",
+   "source": "Annales ENSA"
+  },
+  {
+   "annee": "2023",
+   "ecole": "ensa",
+   "statut": "Sujet disponible",
+   "detail": "Maths et physique-chimie.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://students.ma/annales-concours/ensa/",
+   "source": "Annales ENSA"
+  },
+  {
+   "annee": "2024",
+   "ecole": "ensa",
+   "statut": "Sujet disponible",
+   "detail": "Maths et physique-chimie. PDF ouvert et vérifié.",
+   "lien_pdf": "https://students.ma/wp-content/uploads/2026/12/ensa-concours-ensa-2024-mathematiques-sujet.pdf",
+   "lien_pdf_origine": "annales",
+   "lien_annales": "https://students.ma/annales-concours/ensa/",
+   "source": "Annales ENSA"
+  },
+  {
+   "annee": "2025",
+   "ecole": "ensa",
+   "statut": "Une seule matière",
+   "detail": "Le sujet de physique-chimie existe, celui de maths n’est pas publié sur les annales consultées.",
+   "lien_pdf": "https://students.ma/wp-content/uploads/2026/12/ensa-concours-ensa-2025-physique-chimie-sujet.pdf",
+   "lien_pdf_origine": "annales",
+   "lien_annales": "https://students.ma/annales-concours/ensa/",
+   "source": "Annales ENSA"
+  },
+  {
+   "annee": "2026",
+   "ecole": "ensa",
+   "statut": "Application seulement",
+   "detail": "Sujet et corrigé annoncés dans une application mobile, aucun PDF sur le web.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://students.ma/annales-concours/ensa/",
+   "source": "Annales ENSA"
+  },
+  {
+   "annee": "2020",
+   "ecole": "ensam",
+   "statut": "Pas d’épreuve",
+   "detail": "Concours écrit supprimé cette année-là, entrée sur dossier (Covid).",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://students.ma/annales-concours/ensam/",
+   "source": "Annales ENSAM"
+  },
+  {
+   "annee": "2021",
+   "ecole": "ensam",
+   "statut": "Sujet disponible",
+   "detail": "Maths et physique.",
+   "lien_pdf": "https://students.ma/wp-content/uploads/2026/12/ensam-concours-ensam-2021-physique-sujet.pdf",
+   "lien_pdf_origine": "annales",
+   "lien_annales": "https://students.ma/annales-concours/ensam/",
+   "source": "Annales ENSAM"
+  },
+  {
+   "annee": "2022",
+   "ecole": "ensam",
+   "statut": "Sujet disponible",
+   "detail": "Maths et physique.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://students.ma/annales-concours/ensam/",
+   "source": "Annales ENSAM"
+  },
+  {
+   "annee": "2023",
+   "ecole": "ensam",
+   "statut": "Sujet disponible",
+   "detail": "Maths et physique.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://students.ma/annales-concours/ensam/",
+   "source": "Annales ENSAM"
+  },
+  {
+   "annee": "2024",
+   "ecole": "ensam",
+   "statut": "Une seule matière",
+   "detail": "Le sujet de maths existe, celui de physique n’est pas publié sur les annales consultées.",
+   "lien_pdf": "https://students.ma/wp-content/uploads/2026/12/ensam-concours-ensam-2024-mathematiques-sujet.pdf",
+   "lien_pdf_origine": "annales",
+   "lien_annales": "https://students.ma/annales-concours/ensam/",
+   "source": "Annales ENSAM"
+  },
+  {
+   "annee": "2025",
+   "ecole": "ensam",
+   "statut": "Sujet disponible",
+   "detail": "Maths et physique. PDF ouvert et vérifié.",
+   "lien_pdf": "https://students.ma/wp-content/uploads/2026/12/ensam-concours-ensam-2025-mathematiques-sujet.pdf",
+   "lien_pdf_origine": "annales",
+   "lien_annales": "https://students.ma/annales-concours/ensam/",
+   "source": "Annales ENSAM"
+  },
+  {
+   "annee": "2026",
+   "ecole": "ensam",
+   "statut": "Application seulement",
+   "detail": "Sujet et corrigé annoncés dans une application mobile. Le format qui y est décrit n’est confirmé par aucune convocation officielle : deux épreuves de 1 h 45, maths Q1 à Q30, physique Q31 à Q57, +2/-1/0.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://students.ma/annales-concours/ensam/",
+   "source": "Annales ENSAM"
+  },
+  {
+   "annee": "2020",
+   "ecole": "encg",
+   "statut": "Pas d’épreuve",
+   "detail": "Concours écrit supprimé cette année-là, entrée sur dossier (Covid).",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://students.ma/annales-concours/encg/",
+   "source": "Annales ENCG"
+  },
+  {
+   "annee": "2021",
+   "ecole": "encg",
+   "statut": "Sujet disponible",
+   "detail": "Un sujet et une épreuve de culture générale.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://students.ma/annales-concours/encg/",
+   "source": "Annales ENCG"
+  },
+  {
+   "annee": "2022",
+   "ecole": "encg",
+   "statut": "Sujet disponible",
+   "detail": "Un sujet.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://students.ma/annales-concours/encg/",
+   "source": "Annales ENCG"
+  },
+  {
+   "annee": "2023",
+   "ecole": "encg",
+   "statut": "Sujet disponible",
+   "detail": "Un sujet et une épreuve d’économie-gestion.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://students.ma/annales-concours/encg/",
+   "source": "Annales ENCG"
+  },
+  {
+   "annee": "2024",
+   "ecole": "encg",
+   "statut": "Sujet disponible",
+   "detail": "Sujet complet de 20 pages. PDF ouvert et vérifié.",
+   "lien_pdf": "https://students.ma/wp-content/uploads/2026/12/encg-concours-encg-2024-mathematiques-sujet.pdf",
+   "lien_pdf_origine": "annales",
+   "lien_annales": "https://students.ma/annales-concours/encg/",
+   "source": "Annales ENCG"
+  },
+  {
+   "annee": "2025",
+   "ecole": "encg",
+   "statut": "Non trouvé",
+   "detail": "Aucun sujet publié sur les annales consultées.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://students.ma/annales-concours/encg/",
+   "source": "Annales ENCG"
+  },
+  {
+   "annee": "2026",
+   "ecole": "encg",
+   "statut": "Non trouvé",
+   "detail": "Aucun sujet publié sur les annales consultées.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://students.ma/annales-concours/encg/",
+   "source": "Annales ENCG"
+  },
+  {
+   "annee": "2020",
+   "ecole": "iscae",
+   "statut": "Non trouvé",
+   "detail": "Aucune trace.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://mesconcours.ma/concours/iscae/",
+   "source": "Sessions ISCAE"
+  },
+  {
+   "annee": "2021",
+   "ecole": "iscae",
+   "statut": "Non trouvé",
+   "detail": "Aucune trace.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://mesconcours.ma/concours/iscae/",
+   "source": "Sessions ISCAE"
+  },
+  {
+   "annee": "2022",
+   "ecole": "iscae",
+   "statut": "Non trouvé",
+   "detail": "Aucune trace.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://mesconcours.ma/concours/iscae/",
+   "source": "Sessions ISCAE"
+  },
+  {
+   "annee": "2023",
+   "ecole": "iscae",
+   "statut": "Non trouvé",
+   "detail": "Aucune trace.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://mesconcours.ma/concours/iscae/",
+   "source": "Sessions ISCAE"
+  },
+  {
+   "annee": "2024",
+   "ecole": "iscae",
+   "statut": "Application seulement",
+   "detail": "Épreuve de mathématiques, 20 questions, 2 heures, avec correction, dans l’application.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://mesconcours.ma/concours/iscae/",
+   "source": "Sessions ISCAE"
+  },
+  {
+   "annee": "2025",
+   "ecole": "iscae",
+   "statut": "Application seulement",
+   "detail": "Épreuve de mathématiques, 20 questions, 2 heures, avec correction, dans l’application.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://mesconcours.ma/concours/iscae/",
+   "source": "Sessions ISCAE"
+  },
+  {
+   "annee": "2026",
+   "ecole": "iscae",
+   "statut": "Non trouvé",
+   "detail": "Aucune trace.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://mesconcours.ma/concours/iscae/",
+   "source": "Sessions ISCAE"
+  },
+  {
+   "annee": "2020",
+   "ecole": "ispits",
+   "statut": "Non trouvé",
+   "detail": "Aucune trace.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://mesconcours.ma/concours/ispits/",
+   "source": "Sessions ISPITS"
+  },
+  {
+   "annee": "2021",
+   "ecole": "ispits",
+   "statut": "Non trouvé",
+   "detail": "Aucune trace.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://mesconcours.ma/concours/ispits/",
+   "source": "Sessions ISPITS"
+  },
+  {
+   "annee": "2022",
+   "ecole": "ispits",
+   "statut": "Non trouvé",
+   "detail": "Aucune trace.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://mesconcours.ma/concours/ispits/",
+   "source": "Sessions ISPITS"
+  },
+  {
+   "annee": "2023",
+   "ecole": "ispits",
+   "statut": "Non trouvé",
+   "detail": "Les sujets trouvés pour cette année sont des concours de master, pas l’entrée après le bac.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://mesconcours.ma/concours/ispits/",
+   "source": "Sessions ISPITS"
+  },
+  {
+   "annee": "2024",
+   "ecole": "ispits",
+   "statut": "Non trouvé",
+   "detail": "Les sujets trouvés pour cette année sont des concours de master, pas l’entrée après le bac.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://mesconcours.ma/concours/ispits/",
+   "source": "Sessions ISPITS"
+  },
+  {
+   "annee": "2025",
+   "ecole": "ispits",
+   "statut": "Application seulement",
+   "detail": "Infirmier polyvalent, 2 h 30, 50 questions de sciences de la vie et de la Terre, avec correction, dans l’application.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://mesconcours.ma/concours/ispits/",
+   "source": "Sessions ISPITS"
+  },
+  {
+   "annee": "2026",
+   "ecole": "ispits",
+   "statut": "Application seulement",
+   "detail": "Deux sujets, 2 h 30, sciences de la vie et de la Terre et français, avec correction, dans l’application.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": "https://mesconcours.ma/concours/ispits/",
+   "source": "Sessions ISPITS"
+  },
+  {
+   "annee": "2020 à 2026",
+   "ecole": "fst",
+   "statut": "Pas d’écrit",
+   "detail": "Candidature et listes, sans concours.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": null,
+   "source": null
+  },
+  {
+   "annee": "2020 à 2026",
+   "ecole": "est",
+   "statut": "Pas d’écrit",
+   "detail": "Candidature et listes, sans concours.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": null,
+   "source": null
+  },
+  {
+   "annee": "2020 à 2026",
+   "ecole": "ens",
+   "statut": "Pas d’écrit",
+   "detail": "Sélection sur notes et oral, sous réserve de confirmation.",
+   "lien_pdf": null,
+   "lien_pdf_origine": null,
+   "lien_annales": null,
+   "source": null
+  }
+ ]
+}
