@@ -3774,7 +3774,7 @@ function go(view){
   else { const lb = $("labo"); if(lb) lb.innerHTML = ""; }
   if(view === "series"){ if(window.EdusmartSeries) EdusmartSeries.render(); if(window.EdusmartCorrections) EdusmartCorrections.mount(); }
   else { const sr = $("series"); if(sr) sr.innerHTML = ""; }
-  if(view === "tawjihi"){ if(window.EdusmartTawjihi) EdusmartTawjihi.render(); }
+  if(view === "tawjihi"){ if(window.EdusmartConcours) EdusmartConcours.entry(); }
   else { const tw = $("tawjihi"); if(tw) tw.innerHTML = ""; }
   window.scrollTo(0, 0);
 }
@@ -3834,7 +3834,7 @@ function openMore(){
 </script>
 <script src="sim-hcl.js"></script>
 <script src="series.js"></script>
-<script src="tawjihi.js"></script>
+
 <script src="examens.js"></script><script src="concours.js"></script>
 <script>
 /* ===== Corrections : pages d'ordre de correction, professeur seulement =====
