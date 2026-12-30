@@ -1,2 +1,2 @@
 /* chargeur : le module des series vit dans series5.js */
-document.write(String.fromCharCode(60) + "script src=series5.js" + String.fromCharCode(62) + String.fromCharCode(60) + "/script" + String.fromCharCode(62));
+(function(){var s=document.createElement("script");s.src="series5.js";s.async=false;document.head.appendChild(s);})();
