@@ -1,21 +1,21 @@
-/* ===== SÃ©ries d'exercices (PDF) =====
+/* ===== Séries d'exercices (PDF) =====
    Module autonome : la liste vit dans www/series/series.json, les PDF dans www/series/.
-   Les PDF sont servis tels quels (fichiers d'origine, aucune recompression) et affichÃ©s
-   avec pdf.js 3.11.174 (Apache-2.0) embarquÃ© dans www/series/pdf/ : rendu vectoriel,
-   net Ã  l'Ã©cran quel que soit le zoom.
-   Pour ajouter une sÃ©rie : dÃ©poser les deux PDF dans www/series/ puis ajouter un objet
-   dans series.json. Aucun code Ã  modifier (voir www/series/SOURCE.md). */
+   Les PDF sont servis tels quels (fichiers d'origine, aucune recompression) et affichés
+   avec pdf.js 3.11.174 (Apache-2.0) embarqué dans www/series/pdf/ : rendu vectoriel,
+   net à l'écran quel que soit le zoom.
+   Pour ajouter une série : déposer les deux PDF dans www/series/ puis ajouter un objet
+   dans series.json. Aucun code à modifier (voir www/series/SOURCE.md). */
 (function(){
   var BASE = 'series/';
   var PDFJS = BASE + 'pdf.min.js';
   var WORKER = BASE + 'pdf.worker.min.js';
   var REMOTE = 'https://raw.githubusercontent.com/samirnassri01-gif/Edusmart-app/main/www/series/series.json';
 
-  var manifest = null;      // liste affichÃ©e (embarquÃ©e, enrichie par la liste distante si elle rÃ©pond)
+  var manifest = null;      // liste affichée (embarquée, enrichie par la liste distante si elle répond)
   var remoteDone = false;
   var libPromise = null;
   var styled = false;
-  var viewer = null;        // Ã©tat du lecteur ouvert
+  var viewer = null;        // état du lecteur ouvert
 
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
@@ -24,7 +24,7 @@
   }
   function $(id){ return document.getElementById(id); }
 
-  /* ---------- styles (injectÃ©s une seule fois) ---------- */
+  /* ---------- styles (injectés une seule fois) ---------- */
   function injectStyle(){
     if(styled || document.getElementById('egsrStyle')) return;
     styled = true;
@@ -62,7 +62,7 @@
     document.head.appendChild(st);
   }
 
-  /* ---------- liste des sÃ©ries ---------- */
+  /* ---------- liste des séries ---------- */
   function norm(json){
     var out = [];
     var arr = (json && json.series) || [];
@@ -100,7 +100,7 @@
           paint();
         })
         .catch(function(){ if(t) clearTimeout(t); });
-    }catch(e){ /* hors ligne : on garde la liste embarquÃ©e */ }
+    }catch(e){ /* hors ligne : on garde la liste embarquée */ }
   }
   function loadManifest(cb){
     if(manifest){ cb(); return; }
@@ -111,7 +111,7 @@
   }
 
   /* ---------- rendu de la section ---------- */
-  /* ---------- corrigÃ© : professeur seulement ---------- */
+  /* ---------- corrigé : professeur seulement ---------- */
   function isTeacherUser(){
     try{ if(typeof profile !== 'undefined' && profile && profile.role === 'teacher') return true; }catch(e){}
     try{ if(typeof window.isTeacher === 'function' && window.isTeacher()) return true; }catch(e){}
@@ -147,7 +147,7 @@
         var u = URL.createObjectURL(new Blob([arr], {type: 'application/pdf'}));
         var sid = '__corr_' + id;
         manifest = manifest || [];
-        manifest.push({id: sid, title: (title || 'SÃ©rie') + ' Â· corrigÃ©', pdf: u});
+        manifest.push({id: sid, title: (title || 'Série') + ' · corrigé', pdf: u});
         open(sid, 'doc');
         return true;
       });
@@ -159,7 +159,7 @@
     var pages = s.pages ? '<span class="badge">' + s.pages + ' pages</span>' : '';
     var fixPages = s.fixPages ? '<span class="badge">' + s.fixPages + ' page</span>' : '';
     return '<div class="egsr-card">'
-      + '<h3>' + esc(s.title || 'SÃ©rie') + '</h3>'
+      + '<h3>' + esc(s.title || 'Série') + '</h3>'
       + '<div class="egsr-badges">'
       + (s.level ? '<span class="badge">' + esc(s.level) + '</span>' : '')
       + (s.subject ? '<span class="badge">' + esc(s.subject) + '</span>' : '')
@@ -167,30 +167,30 @@
       + pages + '</div>'
       + '<p class="sub" style="color:#64748b;font-size:13px;margin:4px 0 0">' + esc(s.subtitle || '') + '</p>'
       + '<div class="egsr-btns">'
-      + '<button class="egsr-btn main" onclick="EdusmartSeries.open(\'' + esc(s.id) + '\',\'pdf\')"><i data-i=file></i> Ouvrir la sÃ©rie (PDF)</button>'
-      + (isTeacherUser() && corrigeIds && corrigeIds.indexOf(s.id) >= 0 ? '<button class="egsr-btn" onclick="EdusmartSeries.openCorrige(\'' + esc(s.id) + '\',\'' + esc(s.title || 'SÃ©rie') + '\')"><i data-i=check></i> Ouvrir le corrigÃ© (PDF)</button>' : '')
+      + '<button class="egsr-btn main" onclick="EdusmartSeries.open(\'' + esc(s.id) + '\',\'pdf\')"><i data-i=file></i> Ouvrir la série (PDF)</button>'
+      + (isTeacherUser() && corrigeIds && corrigeIds.indexOf(s.id) >= 0 ? '<button class="egsr-btn" onclick="EdusmartSeries.openCorrige(\'' + esc(s.id) + '\',\'' + esc(s.title || 'Série') + '\')"><i data-i=check></i> Ouvrir le corrigé (PDF)</button>' : '')
       + '</div></div>';
   }
   function paint(){
     var box = $('series'); if(!box) return;
     if(isTeacherUser() && corrigeIds === null){ loadCorrigeIds(); }
     var list = manifest || [];
-    box.innerHTML = '<div class="hero"><h1><i data-i=edit></i> SÃ©ries d\'exercices</h1>'
-      + '<p>Fiches Ã  imprimer, en PDF, seize exercices par sÃ©rie.</p></div>'
-      + '<p class="egsr-lead">Ouvre une sÃ©rie, elle s\'affiche en entier. Le PDF reste tel quel, prÃªt Ã  imprimer.</p>'
+    box.innerHTML = '<div class="hero"><h1><i data-i=edit></i> Séries d\'exercices</h1>'
+      + '<p>Fiches à imprimer, en PDF, seize exercices par série.</p></div>'
+      + '<p class="egsr-lead">Ouvre une série, elle s\'affiche en entier. Le PDF reste tel quel, prêt à imprimer.</p>'
       + (list.length
           ? '<div class="grid">' + list.map(seriesCard).join('') + '</div>'
-          : '<div class="empty">Aucune sÃ©rie pour le moment.</div>');
+          : '<div class="empty">Aucune série pour le moment.</div>');
   }
   function render(){
     injectStyle();
     if(manifest){ paint(); return; }
     var box = $('series');
-    if(box) box.innerHTML = '<div class="hero"><h1><i data-i=edit></i> SÃ©ries d\'exercices</h1><p>Chargementâ¦</p></div>';
+    if(box) box.innerHTML = '<div class="hero"><h1><i data-i=edit></i> Séries d\'exercices</h1><p>Chargement…</p></div>';
     loadManifest(function(){ injectStyle(); paint(); });
   }
 
-  /* ---------- carte d'entrÃ©e dans l'onglet Exercices ---------- */
+  /* ---------- carte d'entrée dans l'onglet Exercices ---------- */
   function entry(){
     var view = $('exercises'); if(!view) return;
     if(document.getElementById('egsrEntry')) return;
@@ -202,8 +202,8 @@
       el.id = 'egsrEntry';
       el.innerHTML = '<button class="egsr-entry" onclick="EdusmartSeries.go()">'
         + '<span class="tile"><i data-i=file></i></span>'
-        + '<span><b>SÃ©ries d\'exercices (PDF)</b><span>' + esc(names) + '</span></span>'
-        + '<span class="go">Ouvrir âº</span></button>';
+        + '<span><b>Séries d\'exercices (PDF)</b><span>' + esc(names) + '</span></span>'
+        + '<span class="go">Ouvrir ›</span></button>';
       view.insertBefore(el, view.firstChild);
       injectStyle();
     });
@@ -256,13 +256,13 @@
     if(!s) return;
     var url = fileUrl(s, which);
     if(!url) return;
-    var title = (s.title || 'SÃ©rie') + (which === 'fix' ? ' Â· ordre de correction' : '');
+    var title = (s.title || 'Série') + (which === 'fix' ? ' · ordre de correction' : '');
     closeViewer();
     var ov = document.createElement('div');
     ov.className = 'egsr-ov';
-    ov.innerHTML = '<div class="egsr-bar"><button id="egsrBack">â¹ Retour</button><div class="egsr-ttl">' + esc(title) + '</div></div>'
-      + '<div class="egsr-scroll" id="egsrScroll"><div class="egsr-pages" id="egsrPages"><div class="egsr-msg" style="color:#cbd5e1">Chargement du PDFâ¦</div></div></div>'
-      + '<div class="egsr-foot"><button id="egsrZout" aria-label="RÃ©duire">â</button><span id="egsrZoom">100 %</span><button id="egsrZin" aria-label="Agrandir">+</button><span class="sep"></span><span id="egsrPg">page 1</span></div>';
+    ov.innerHTML = '<div class="egsr-bar"><button id="egsrBack">‹ Retour</button><div class="egsr-ttl">' + esc(title) + '</div></div>'
+      + '<div class="egsr-scroll" id="egsrScroll"><div class="egsr-pages" id="egsrPages"><div class="egsr-msg" style="color:#cbd5e1">Chargement du PDF…</div></div></div>'
+      + '<div class="egsr-foot"><button id="egsrZout" aria-label="Réduire">−</button><span id="egsrZoom">100 %</span><button id="egsrZin" aria-label="Agrandir">+</button><span class="sep"></span><span id="egsrPg">page 1</span></div>';
     document.body.appendChild(ov);
     document.body.style.overflow = 'hidden';
     viewer = {ov: ov, url: url, pdf: null, zoom: 1, pages: [], io: null, rendered: {}};
@@ -287,7 +287,7 @@
       if(!viewer) return;
       var p = $('egsrPages');
       var alt = which === 'fix' ? (s.fixDriveUrl || s.driveUrl) : s.driveUrl;
-      if(p) p.innerHTML = '<div class="egsr-msg" style="color:#e2e8f0">Le PDF n\'a pas pu se charger. VÃ©rifie la connexion, puis rÃ©essaie.'
+      if(p) p.innerHTML = '<div class="egsr-msg" style="color:#e2e8f0">Le PDF n\'a pas pu se charger. Vérifie la connexion, puis réessaie.'
         + (alt ? '<br><br><a class="egsr-btn" style="display:inline-block" href="' + esc(alt) + '" target="_blank" rel="noopener">Ouvrir dans Drive</a>' : '') + '</div>';
     });
   }
