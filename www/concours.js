@@ -352,7 +352,7 @@
      ReferenceError avant même d'afficher le lecteur. */
   function ecoleMeta(k){
     var out = { n: String(k == null ? '' : k) };
-    (ECO && ECO.ecoles || []).forEach(function(e){ if(e.k === k) out = e; });
+    (ECO && ECO.ecoles || []).forEach(function(e){ if(e.k === k) out = { n: e.nom || e.sigle || e.k, e: e }; });
     return out;
   }
   function epreuveLabel(x){
