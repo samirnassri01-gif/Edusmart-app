@@ -1,0 +1,1606 @@
+{
+ "version": 2,
+ "campagne": "2026-2027",
+ "verifie_le": "1er janvier 2027",
+ "avertissement": "Tout ce qui suit décrit la campagne 2026-2027 : la préinscription a fermé le 10 juillet 2026 et les concours ont eu lieu en juillet 2026. C'est un mode d'emploi, pas un calendrier à suivre. La campagne 2027-2028 sera publiée vers juin 2027 et les dates changeront.",
+ "note_source": "Faits vérifiés le 29 décembre 2026 sur les notices officielles et les annales citées, chacune ouverte et lue. En 2027, les dates seront différentes : vérifiez-les sur cursussup.gov.ma à l'ouverture de la campagne.",
+ "familles": [
+  {
+   "k": "ingenieurs",
+   "nom": "Écoles d'ingénieurs post-bac",
+   "ordre": 1,
+   "description": "Cycles préparatoires intégrés et écoles d'ingénieurs accessibles directement après le bac."
+  },
+  {
+   "k": "commerce",
+   "nom": "Commerce, gestion et management",
+   "ordre": 2,
+   "description": "Écoles de commerce et de gestion, publiques et reconnues."
+  },
+  {
+   "k": "sante",
+   "nom": "Santé",
+   "ordre": 3,
+   "description": "Médecine, pharmacie, médecine dentaire et professions paramédicales."
+  },
+  {
+   "k": "architecture",
+   "nom": "Architecture, art et design",
+   "ordre": 4,
+   "description": "Écoles d'architecture, d'art, de design et des métiers du cinéma."
+  },
+  {
+   "k": "sciences",
+   "nom": "Facultés scientifiques et techniques",
+   "ordre": 5,
+   "description": "FST, EST, facultés des sciences, facultés polydisciplinaires."
+  },
+  {
+   "k": "agri",
+   "nom": "Agriculture, élevage et mer",
+   "ordre": 6,
+   "description": "Instituts agronomiques, vétérinaires et des pêches maritimes."
+  },
+  {
+   "k": "prepa",
+   "nom": "Prépa et BTS",
+   "ordre": 7,
+   "description": "Classes préparatoires aux grandes écoles et brevets de technicien supérieur."
+  },
+  {
+   "k": "education",
+   "nom": "Éducation et enseignement",
+   "ordre": 8,
+   "description": "ENS et écoles supérieures de l'éducation et de la formation."
+  },
+  {
+   "k": "info",
+   "nom": "Information et communication",
+   "ordre": 9,
+   "description": "Journalisme, communication, médias."
+  },
+  {
+   "k": "militaire",
+   "nom": "Écoles militaires et de sécurité",
+   "ordre": 10,
+   "description": "Académie royale militaire, marine royale, gendarmerie, DGSN."
+  },
+  {
+   "k": "prive",
+   "nom": "Privé reconnu par l'État",
+   "ordre": 11,
+   "description": "Établissements privés dont le diplôme est accrédité par l'État."
+  }
+ ],
+ "ecoles": [
+  {
+   "k": "ensa",
+   "nom": "ENSA",
+   "sigle": "ENSA",
+   "sous_titre": "Deux QCM, mathématiques et physique",
+   "famille": "ingenieurs",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [],
+   "series": [],
+   "conditions": [
+    "Bac: PC, éligible",
+    "Préinscription: 19 juin au 10 juillet 2026",
+    "Présélection: 75 % national + 25 % régional",
+    "Concours écrit: mercredi 22 juillet 2026",
+    "Résultats: 25 juillet 2026"
+   ],
+   "candidature": {
+    "plateforme": "cursussup.gov.ma ou plateforme de l'école",
+    "url": "https://www.cursussup.gov.ma",
+    "etapes": []
+   },
+   "dates": [
+    {
+     "label": "Préinscription",
+     "periode": "19 juin au 10 juillet 2026",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Concours écrit",
+     "periode": "mercredi 22 juillet 2026",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Résultats",
+     "periode": "25 juillet 2026",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Ingénieur d'État en sciences appliquées"
+   ],
+   "texte": "Deux QCM distribués ensemble au début de l'épreuve : mathématiques, questions 1 à 20, et physique, questions 21 à 40, pour trois heures au total. Une bonne réponse vaut 2 points, une mauvaise en retire 1, une absence de réponse 0. Calculatrice interdite, téléphone et montre connectée interdits.",
+   "reviser": "Mathématiques et physique du programme de 2BAC de votre filière. Aucun programme détaillé n'est publié : la convocation ne nomme que les deux matières.",
+   "manque": "",
+   "manque_titre": "",
+   "source": "Note ENSA 2026-2027",
+   "verifie_le": "29 décembre 2026",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "ensam",
+   "nom": "ENSAM",
+   "sigle": "ENSAM",
+   "sous_titre": "Un écrit dont les matières ne sont pas publiées",
+   "famille": "ingenieurs",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "500 Meknès",
+    "280 Casablanca",
+    "300 Rabat"
+   ],
+   "series": [],
+   "conditions": [
+    "Bac: PC, éligible",
+    "Préinscription: 19 juin au 10 juillet 2026",
+    "Présélection: 75 % national + 25 % régional",
+    "Concours écrit: vendredi 24 juillet 2026",
+    "Résultats: 27 juillet 2026",
+    "Places en 1re année: 500 à Meknès, 280 à Casablanca, 300 à Rabat"
+   ],
+   "candidature": {
+    "plateforme": "cursussup.gov.ma ou plateforme de l'école",
+    "url": "https://www.cursussup.gov.ma",
+    "etapes": []
+   },
+   "dates": [
+    {
+     "label": "Préinscription",
+     "periode": "19 juin au 10 juillet 2026",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Concours écrit",
+     "periode": "vendredi 24 juillet 2026",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Résultats",
+     "periode": "27 juillet 2026",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Ingénieur Arts et Métiers"
+   ],
+   "texte": "",
+   "reviser": "Mathématiques et physique du bac, sans liste officielle à citer. La note ne détaille aucune épreuve.",
+   "manque": "La note officielle ne dit pas quelles matières sont écrites. Ce qui est publié, ce sont les listes de candidats convoqués avec leur centre et leur salle, pas une convocation qui détaillerait les épreuves. Ne comptez pas sur cette page pour savoir ce qui tombe : elle ne le sait pas.",
+   "manque_titre": "Ce qui manque",
+   "source": "Note ENSAM 2026-2027",
+   "verifie_le": "29 décembre 2026",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "encg",
+   "nom": "ENCG",
+   "sigle": "ENCG",
+   "sous_titre": "Le TAFEM, quatre sous-tests",
+   "famille": "commerce",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [],
+   "series": [],
+   "conditions": [
+    "Bac: PC, éligible",
+    "Préinscription: 19 juin au 10 juillet 2026",
+    "Épreuve TAFEM: lundi 20 juillet 2026",
+    "Résultats: 23 juillet 2026"
+   ],
+   "candidature": {
+    "plateforme": "cursussup.gov.ma ou plateforme de l'école",
+    "url": "https://www.cursussup.gov.ma",
+    "etapes": []
+   },
+   "dates": [
+    {
+     "label": "Préinscription",
+     "periode": "19 juin au 10 juillet 2026",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Épreuve TAFEM",
+     "periode": "lundi 20 juillet 2026",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Résultats",
+     "periode": "23 juillet 2026",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Management, finance, audit, marketing"
+   ],
+   "texte": "100 questions à choix multiples en 135 minutes, en quatre sous-tests : mémorisation, 20 questions avec 20 minutes de mémorisation puis 15 minutes de réponses ; résolution de problèmes, 20 questions en 60 minutes ; connaissances générales, 30 questions en 20 minutes ; linguistique, 30 questions en 20 minutes. Barème +3 pour une bonne réponse, -1 pour une mauvaise, 0 sans réponse. Calculatrice interdite.",
+   "reviser": "Mémorisation, calcul et logique, culture générale, français et arabe. C'est une épreuve de vitesse autant que de connaissances.",
+   "manque": "Le format des quatre sous-tests vient du cahier des charges officiel de 2023, le plus récent que j'aie trouvé. La note 2026-2027 ne le reprend pas.",
+   "manque_titre": "D'où vient ce détail",
+   "source": "Note ENCG 2026-2027",
+   "verifie_le": "29 décembre 2026",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "fst",
+   "nom": "FST",
+   "sigle": "FST",
+   "sous_titre": "Pas d'écrit, une candidature et des listes",
+   "famille": "sciences",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [],
+   "series": [],
+   "conditions": [
+    "Candidature: 31 juillet au 23 août 2026",
+    "Listes principales: 31 août et 1er septembre 2026",
+    "Inscription: 2 au 4 septembre 2026",
+    "Listes d'attente: 7 septembre, inscription du 8 au 10"
+   ],
+   "candidature": {
+    "plateforme": "cursussup.gov.ma ou plateforme de l'école",
+    "url": "https://www.cursussup.gov.ma",
+    "etapes": []
+   },
+   "dates": [
+    {
+     "label": "Candidature",
+     "periode": "31 juillet au 23 août 2026",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Listes principales",
+     "periode": "31 août et 1er septembre 2026",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Inscription",
+     "periode": "2 au 4 septembre 2026",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Listes d'attente",
+     "periode": "7 septembre, inscription du 8 au 10",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Licence, master, doctorat en sciences et techniques"
+   ],
+   "texte": "",
+   "reviser": "Aucune épreuve n'est annoncée sur la page officielle : l'entrée passe par une candidature et des listes. Je n'ai pas trouvé le détail des critères de sélection.",
+   "manque": "Ces dates sont celles publiées par la FST de Tanger. Chaque FST publie les siennes, avec le même déroulé.",
+   "manque_titre": "Calendrier d'une faculté",
+   "source": "Calendrier FST Tanger 2026-2027",
+   "verifie_le": "29 décembre 2026",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "est",
+   "nom": "EST",
+   "sigle": "EST",
+   "sous_titre": "1040 places à Meknès, sans écrit",
+   "famille": "sciences",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "1040"
+   ],
+   "series": [],
+   "conditions": [
+    "Candidature: 31 juillet au 23 août 2026",
+    "Bacs acceptés: 2025 et 2026",
+    "Places à Meknès: 1040",
+    "Filières: 11"
+   ],
+   "candidature": {
+    "plateforme": "cursussup.gov.ma ou plateforme de l'école",
+    "url": "https://www.cursussup.gov.ma",
+    "etapes": []
+   },
+   "dates": [
+    {
+     "label": "Candidature",
+     "periode": "31 juillet au 23 août 2026",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "DUT en deux ans, emploi direct ou licence pro"
+   ],
+   "texte": "",
+   "reviser": "Aucune épreuve n'est annoncée : l'entrée se fait par candidature sur cursussup. Les filières qui offrent le plus de places sont le management (200), les techniques de commercialisation (160) et le génie informatique (120).",
+   "manque": "Les 1040 places et les 11 filières sont celles de l'EST de Meknès. Les autres EST ont leurs propres capacités.",
+   "manque_titre": "Chaque école a ses places",
+   "source": "Avis EST Meknès 2026-2027",
+   "verifie_le": "29 décembre 2026",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "iscae",
+   "nom": "ISCAE",
+   "sigle": "ISCAE",
+   "sous_titre": "Dossier, écrit puis oral",
+   "famille": "commerce",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [],
+   "series": [],
+   "conditions": [
+    "Bac exigé: scientifique ou économique",
+    "Âge maximum: 21 ans au 31 décembre de l'année du concours",
+    "Étapes: pré-sélection, épreuves écrites, épreuves orales"
+   ],
+   "candidature": {
+    "plateforme": "cursussup.gov.ma ou plateforme de l'école",
+    "url": "https://www.cursussup.gov.ma",
+    "etapes": []
+   },
+   "dates": [],
+   "debouches": [
+    "Commerce, finance, audit, direction"
+   ],
+   "texte": "",
+   "reviser": "Aucune liste honnête n'est possible pour cette école : le contenu des épreuves écrites n'est pas publié.",
+   "manque": "La page officielle décrit les trois étapes mais ne donne ni les matières ni les coefficients des épreuves écrites, et je n'ai trouvé aucun document qui les publie.",
+   "manque_titre": "Ce qui manque",
+   "source": "Licence en Gestion, ISCAE",
+   "verifie_le": "29 décembre 2026",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "ens",
+   "nom": "ENS",
+   "sigle": "ENS",
+   "sous_titre": "Licence d'éducation, huit filières",
+   "famille": "education",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [],
+   "series": [],
+   "conditions": [
+    "Candidature: 29 juillet au 23 août 2026",
+    "Filières: 8, dont l'enseignement secondaire",
+    "Plateforme: cursussup.gov.ma"
+   ],
+   "candidature": {
+    "plateforme": "cursussup.gov.ma ou plateforme de l'école",
+    "url": "https://www.cursussup.gov.ma",
+    "etapes": []
+   },
+   "dates": [
+    {
+     "label": "Candidature",
+     "periode": "29 juillet au 23 août 2026",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Enseignant du secondaire"
+   ],
+   "texte": "",
+   "reviser": "Aucune consigne officielle à citer. La licence d'éducation prépare à enseigner une discipline, donc les matières du bac sont le socle naturel, mais la sélection reste à confirmer.",
+   "manque": "La sélection se ferait sur les notes puis un oral, d'après une synthèse de la note ministérielle. Je n'ai pas ouvert le texte officiel : à vérifier avant d'en faire une consigne.",
+   "manque_titre": "À confirmer",
+   "source": "Licence d'éducation 2026-2027, ESEF Agadir",
+   "verifie_le": "29 décembre 2026",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "ispits",
+   "nom": "ISPITS",
+   "sigle": "ISPITS",
+   "sous_titre": "Notice non retrouvée",
+   "famille": "sante",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [],
+   "series": [],
+   "conditions": [],
+   "candidature": {
+    "plateforme": "cursussup.gov.ma ou plateforme de l'école",
+    "url": "https://www.cursussup.gov.ma",
+    "etapes": []
+   },
+   "dates": [],
+   "debouches": [
+    "Infirmier, kinésithérapeute, sage-femme, technicien de laboratoire"
+   ],
+   "texte": "",
+   "reviser": "Je n'ai pas retrouvé la notice officielle de la campagne 2026-2027 de l'ISPITS sur le site du ministère de la Santé. Je préfère ne rien écrire plutôt que de recopier une fiche non vérifiée.",
+   "manque": "",
+   "manque_titre": "",
+   "source": "",
+   "verifie_le": "29 décembre 2026",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "fmpd",
+   "nom": "Facultés de médecine, de pharmacie et de médecine dentaire",
+   "sigle": "FMPD",
+   "famille": "sante",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "Casablanca",
+    "Rabat",
+    "Fès",
+    "Marrakech",
+    "Tanger",
+    "Oujda",
+    "Agadir",
+    "Errachidia",
+    "Béni Mellal"
+   ],
+   "series": [
+    "Sciences Physique",
+    "SVT",
+    "Sciences Math A",
+    "Sciences Math B"
+   ],
+   "conditions": [
+    "Concours commun national, présélection sur la moyenne du bac puis épreuve écrite",
+    "Candidature ouverte aux élèves de 2e année de bac et aux titulaires du bac",
+    "Études de six ans, diplôme de docteur en médecine, en pharmacie ou en médecine dentaire"
+   ],
+   "candidature": {
+    "plateforme": "cursussup.gov.ma",
+    "url": "https://www.cursussup.gov.ma",
+    "etapes": [
+     "Préinscription en ligne sur cursussup",
+     "Présélection sur la moyenne du bac",
+     "Épreuve écrite nationale",
+     "Inscription définitive après admission"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Ouverture des candidatures",
+     "periode": "fin juin",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Concours écrit",
+     "periode": "mi-juillet",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Résultats et inscription",
+     "periode": "juillet à août",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Médecin",
+    "Pharmacien",
+    "Chirurgien-dentiste",
+    "Poursuite en spécialité après le doctorat"
+   ],
+   "places": "7 340 places ouvertes pour 2026-2027, toutes facultés confondues",
+   "source": "Note ministérielle n° 04/1361 du 18 juin 2026, reprise par e-tawjihi.ma",
+   "verifie_le": "1er janvier 2027",
+   "manque": "Le seuil de présélection change chaque année selon les places et les notes; il n'est pas publié à l'avance.",
+   "dates_campagne": "2026-2027",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "ena",
+   "nom": "Écoles nationales d'architecture",
+   "sigle": "ENA",
+   "famille": "architecture",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "Rabat",
+    "Tétouan",
+    "Agadir",
+    "Fès",
+    "Marrakech",
+    "Oujda"
+   ],
+   "series": [
+    "Sciences Physique",
+    "SVT",
+    "Sciences Math A",
+    "Sciences Math B",
+    "Sciences économiques",
+    "Arts appliqués"
+   ],
+   "conditions": [
+    "Concours commun aux six écoles, le candidat ne choisit qu'une seule école à l'inscription",
+    "Préinscription en ligne pendant la période annoncée, puis concours écrit"
+   ],
+   "candidature": {
+    "plateforme": "Plateforme du concours ENA",
+    "url": "https://enaagadir.ac.ma",
+    "etapes": [
+     "Préinscription en ligne",
+     "Concours écrit",
+     "Admission et inscription dans l'école choisie"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Préinscription",
+     "periode": "15 juin au 12 juillet 2026",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Concours",
+     "periode": "fin juillet",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Résultats",
+     "periode": "août",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Architecte",
+    "Urbaniste",
+    "Poursuite en master ou en agence"
+   ],
+   "source": "Avis de concours ENA 2026-2027 (e-tawjihi.ma, annonce n°52) et page de clôture des préinscriptions ENA Agadir",
+   "verifie_le": "1er janvier 2027",
+   "manque": "Le détail des épreuves écrites n'est pas publié sur les pages consultées.",
+   "dates_campagne": "2026-2027",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "ismac",
+   "nom": "Institut supérieur des métiers de l'audiovisuel et du cinéma",
+   "sigle": "ISMAC",
+   "famille": "architecture",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "Rabat",
+    "Dakhla"
+   ],
+   "series": [
+    "Sciences Physique",
+    "SVT",
+    "Sciences Math",
+    "Sciences économiques",
+    "Lettres",
+    "Sciences humaines",
+    "Arts appliqués",
+    "Sciences et technologies"
+   ],
+   "conditions": [
+    "Concours d'accès en première année ouvert à toutes les séries de bac",
+    "Préinscription en ligne sur une période courte, puis épreuves"
+   ],
+   "candidature": {
+    "plateforme": "Plateforme du concours ISMAC",
+    "url": "https://e-tawjihi.ma/fr/annonces-concours/83-concours-d-acces-a-l-ismac-rabat-et-dakhla-2026-2027-institut-superieur-des-metiers-de-l-audiovisuel-et-du-cinema",
+    "etapes": [
+     "Préinscription en ligne",
+     "Épreuves du concours",
+     "Admission"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Préinscription",
+     "periode": "13 au 18 juillet 2026",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Concours",
+     "periode": "fin juillet",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Résultats",
+     "periode": "août",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Réalisation",
+    "Image",
+    "Son",
+    "Montage",
+    "Production audiovisuelle"
+   ],
+   "source": "Annonce de concours ISMAC 2026-2027 (e-tawjihi.ma, annonce n°83)",
+   "verifie_le": "1er janvier 2027",
+   "manque": "Le détail des épreuves et le nombre de places ne figurent pas sur l'annonce consultée.",
+   "dates_campagne": "2026-2027",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "esith",
+   "nom": "École supérieure des industries du textile et de l'habillement",
+   "sigle": "ESITH",
+   "famille": "prive",
+   "acces": "regule",
+   "statut": "prive_reconnu",
+   "villes": [
+    "Casablanca"
+   ],
+   "series": [
+    "Sciences Physique",
+    "SVT",
+    "Sciences Math",
+    "Sciences et technologies",
+    "Sciences économiques et gestion (deux filières seulement)"
+   ],
+   "conditions": [
+    "Licence en trois ans, accessible aux bacheliers scientifiques ou économiques",
+    "Étude de dossier et entretien, places limitées",
+    "Frais de participation au concours: 500 DH, versés à l'ESITH avant le dépôt",
+    "Les bacheliers économie ne peuvent viser que Gestion des achats et sourcing, ou Développement en habillement"
+   ],
+   "candidature": {
+    "plateforme": "Plateforme d'inscription de l'école",
+    "url": "https://www.esith.ac.ma/admissions-cycle-licence-professionnelle/",
+    "etapes": [
+     "Dossier en ligne (notes des trois années, CIN, reçu de versement)",
+     "Étude de dossier",
+     "Entretien",
+     "Admission"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Dépôt des dossiers",
+     "periode": "juin à juillet",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Entretiens",
+     "periode": "juillet",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Rentrée",
+     "periode": "septembre",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Gestion de production textile et habillement",
+    "Logistique et achats",
+    "Développement produit"
+   ],
+   "frais": "500 DH de frais de concours; la scolarité n'est pas publiée sur la page consultée",
+   "source": "esith.ac.ma, page Cycle Licence Professionnelle",
+   "verifie_le": "1er janvier 2027",
+   "manque": "Le montant annuel de la scolarité n'est pas affiché sur la page d'admission.",
+   "dates_campagne": "2026-2027",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "eniad",
+   "nom": "École nationale de l'intelligence artificielle et du digital",
+   "sigle": "ENIAD",
+   "famille": "ingenieurs",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "Berkane"
+   ],
+   "series": [
+    "Sciences Math A",
+    "Sciences Math B",
+    "Sciences Physique",
+    "SVT",
+    "Sciences et technologies"
+   ],
+   "conditions": [
+    "Concours d'accès au cycle préparatoire, première étape du parcours ingénieur de l'école",
+    "Quatre filières d'ingénieur ensuite: intelligence artificielle, génie informatique, réseaux et sécurité, robotique et objets connectés"
+   ],
+   "candidature": {
+    "plateforme": "students.ump.ma (préinscription Université Mohammed Premier)",
+    "url": "https://students.ump.ma/preinscription/ump/ENIADB",
+    "etapes": [
+     "Préinscription en ligne",
+     "Concours d'accès au cycle préparatoire",
+     "Admission"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Préinscription",
+     "periode": "juin à juillet",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Concours",
+     "periode": "juillet",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Ingénieur en intelligence artificielle",
+    "Ingénieur réseaux et sécurité",
+    "Ingénieur robotique",
+    "Ingénieur en génie informatique"
+   ],
+   "source": "eniad.ump.ma, avis de concours d'accès au cycle préparatoire 2026-2027",
+   "verifie_le": "1er janvier 2027",
+   "manque": "Les dates précises de préinscription et du concours ne figurent pas dans l'avis consulté.",
+   "dates_campagne": "2026-2027",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "iav",
+   "nom": "Institut agronomique et vétérinaire Hassan II",
+   "sigle": "IAV",
+   "famille": "agri",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "Rabat",
+    "Agadir"
+   ],
+   "series": [
+    "Sciences Physique",
+    "SVT",
+    "Sciences Math A",
+    "Sciences Math B",
+    "Sciences agronomiques",
+    "Bac scientifique des missions étrangères"
+   ],
+   "conditions": [
+    "Avoir moins de 23 ans au 1er septembre de l'année du concours",
+    "Bac scientifique obtenu l'année du concours",
+    "Préinscription obligatoire sur la plateforme du concours, frais de dossier 150 DH non remboursables",
+    "Présélection puis test écrit"
+   ],
+   "candidature": {
+    "plateforme": "apesa.iav.ac.ma",
+    "url": "https://apesa.iav.ac.ma",
+    "etapes": [
+     "Création de compte et préinscription",
+     "Paiement des frais de dossier",
+     "Présélection",
+     "Test écrit"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Préinscription",
+     "periode": "juin",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Présélection et test écrit",
+     "periode": "juillet",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Rentrée",
+     "periode": "septembre",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Ingénieur agronome",
+    "Vétérinaire",
+    "Industries agroalimentaires",
+    "Développement rural"
+   ],
+   "frais": "150 DH de frais de dossier",
+   "source": "iav.ac.ma, concours d'accès à l'APESA 2026-2027",
+   "verifie_le": "1er janvier 2027",
+   "manque": "",
+   "dates_campagne": "2026-2027",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "ispm",
+   "nom": "Institut supérieur des pêches maritimes",
+   "sigle": "ISPM",
+   "famille": "agri",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "Agadir",
+    "Casablanca",
+    "Laâyoune"
+   ],
+   "series": [
+    "Bac scientifique",
+    "Bac technique"
+   ],
+   "conditions": [
+    "Avoir au plus 21 ans au 31 décembre de l'année du concours",
+    "Classement des candidats sur la moyenne générale du bac",
+    "Étude du dossier par la commission pédagogique, puis test écrit",
+    "Licence professionnelle en trois ans"
+   ],
+   "candidature": {
+    "plateforme": "ispm.ac.ma",
+    "url": "https://www.ispm.ac.ma/acces-a-lispm/",
+    "etapes": [
+     "Dépôt du dossier",
+     "Classement sur la moyenne du bac",
+     "Test écrit",
+     "Admission"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Dépôt des dossiers",
+     "periode": "juillet",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Test écrit",
+     "periode": "juillet à août",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Rentrée",
+     "periode": "septembre",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Officier de pêche",
+    "Production et transformation des produits de la mer",
+    "Contrôle qualité",
+    "Marine marchande"
+   ],
+   "source": "ispm.ac.ma, modalités d'admission à l'ISPM",
+   "verifie_le": "1er janvier 2027",
+   "manque": "Les dates exactes de la campagne 2026-2027 ne sont pas sur la page de modalités; elles figurent dans l'avis de concours publié en juillet.",
+   "dates_campagne": "2026-2027",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "emines",
+   "nom": "EMINES, école d'ingénieurs en management industriel (UM6P)",
+   "sigle": "EMINES",
+   "famille": "prive",
+   "acces": "regule",
+   "statut": "prive_reconnu",
+   "villes": [
+    "Benguerir"
+   ],
+   "series": [
+    "Bac scientifique"
+   ],
+   "conditions": [
+    "Cycle préparatoire intégré post-bac, sur dossier puis concours",
+    "Admissibilité sur QCM de mathématiques, puis oraux de mathématiques, de sciences physiques et de raisonnement scientifique",
+    "Les meilleurs dossiers sont retenus pour passer le concours"
+   ],
+   "candidature": {
+    "plateforme": "emines-ingenieur.org",
+    "url": "https://www.emines-ingenieur.org/admission/admission-post-bac",
+    "etapes": [
+     "Candidature en ligne de janvier à début juin",
+     "Dépôt du relevé de notes du bac",
+     "QCM d'admissibilité",
+     "Oraux",
+     "Liste d'admis"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Candidatures en ligne",
+     "periode": "janvier au 1er juin",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Relevé de notes du bac",
+     "periode": "jusqu'au 22 juin",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Concours",
+     "periode": "juin à juillet",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Ingénieur en management industriel",
+    "Industrie et logistique",
+    "Conseil"
+   ],
+   "frais": "5 000 DH de première inscription, 78 750 DH par an, hébergement 1 500 DH par mois; bourses d'excellence de 25 à 100 % selon le classement au concours",
+   "source": "emines-ingenieur.org, pages admission post-bac et frais de scolarité",
+   "verifie_le": "1er janvier 2027",
+   "manque": "",
+   "dates_campagne": "2026-2027",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "isic",
+   "nom": "Institut supérieur de l'information et de la communication",
+   "sigle": "ISIC",
+   "famille": "info",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "Rabat"
+   ],
+   "series": [
+    "Toutes séries"
+   ],
+   "conditions": [
+    "Bac 2025 ou 2026, toutes séries",
+    "Avoir entre 17 et 25 ans au 31 décembre",
+    "Moyenne générale au bac d'au moins 14 sur 20",
+    "Au moins 14 sur 20 en arabe, en français et en troisième langue",
+    "Présélection sur dossier, puis épreuves écrite et orale"
+   ],
+   "candidature": {
+    "plateforme": "isic.ac.ma",
+    "url": "https://isic.ac.ma",
+    "etapes": [
+     "Inscription au concours en ligne",
+     "Présélection sur dossier",
+     "Épreuve écrite",
+     "Épreuve orale"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Inscription",
+     "periode": "mai à juin",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Concours écrit",
+     "periode": "dimanche 12 juillet 2026",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Résultats",
+     "periode": "juillet",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Journaliste",
+    "Chargé de communication",
+    "Métiers des médias et du numérique"
+   ],
+   "source": "isic.ac.ma, avis de concours d'entrée en première année de licence 2026-2027",
+   "verifie_le": "1er janvier 2027",
+   "manque": "",
+   "dates_campagne": "2026-2027",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "cpge",
+   "nom": "Classes préparatoires aux grandes écoles",
+   "sigle": "CPGE",
+   "famille": "prepa",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "Rabat",
+    "Casablanca",
+    "Marrakech",
+    "Fès",
+    "Meknès",
+    "Tanger",
+    "Agadir",
+    "Oujda",
+    "Kénitra",
+    "El Jadida"
+   ],
+   "series": [
+    "Sciences Math A",
+    "Sciences Math B",
+    "Sciences Physique",
+    "SVT",
+    "Sciences et technologies électriques",
+    "Sciences et technologies mécaniques",
+    "Sciences économiques"
+   ],
+   "conditions": [
+    "Avoir 21 ans au plus au 31 décembre de l'année de candidature",
+    "Bac marocain de l'année en cours avec la mention assez bien au moins",
+    "Les séries Sciences Math et techniques industrielles (STE, STM) sont dispensées de la condition de mention",
+    "Candidature en ligne obligatoire sur le portail e-CPGE avec le code Massar"
+   ],
+   "candidature": {
+    "plateforme": "e-CPGE, Ministère de l'Éducation nationale",
+    "url": "https://cpge.men.gov.ma/cpgepages/cont/AccesCPGEPublics.aspx",
+    "etapes": [
+     "Connexion au portail e-CPGE avec le code Massar",
+     "Choix des filières et des centres",
+     "Classement et affectation",
+     "Inscription au lycée d'accueil"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Candidature en ligne",
+     "periode": "juin",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Résultats d'affectation",
+     "periode": "juillet",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Rentrée",
+     "periode": "septembre",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Deux ans de prépa puis les concours des grandes écoles d'ingénieurs (EMI, EHTP, ENSIAS, INPT, INSEA) et de commerce (ISCAE, ENCG via le CNAEM)"
+   ],
+   "source": "Portail e-CPGE du Ministère de l'Éducation nationale (page Accès CPGE publics) et communiqué du 18 juin 2026",
+   "verifie_le": "1er janvier 2027",
+   "manque": "Les filières ouvertes et les centres varient chaque année; la liste est dans la circulaire annuelle, pas sur la page consultée.",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "bts",
+   "nom": "Brevet de technicien supérieur",
+   "sigle": "BTS",
+   "famille": "prepa",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "Réparti dans les lycées techniques de plusieurs villes"
+   ],
+   "series": [
+    "Selon la spécialité: sciences et technologies, sciences, économie, gestion"
+   ],
+   "conditions": [
+    "Baccalauréat, la série dépend de la spécialité demandée",
+    "Candidature en ligne, sélection sur dossier scolaire",
+    "Formation en deux ans dans un lycée public"
+   ],
+   "candidature": {
+    "plateforme": "Plateforme du Ministère de l'Éducation nationale",
+    "url": "https://www.men.gov.ma/fr/node/1866",
+    "etapes": [
+     "Candidature en ligne pendant la période annoncée",
+     "Sélection sur dossier",
+     "Affectation dans un lycée",
+     "Inscription"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Candidature",
+     "periode": "juin à juillet",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Rentrée",
+     "periode": "septembre",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Emploi direct comme technicien supérieur",
+    "Poursuite en licence professionnelle ou en école"
+   ],
+   "source": "Note ministérielle n° 26-064 relative aux candidatures BTS 2026-2027 (men.gov.ma)",
+   "verifie_le": "1er janvier 2027",
+   "manque": "Les spécialités ouvertes, leurs conditions de série et le calendrier exact sont dans la note PDF, que je n'ai pas ouverte.",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "ofppt",
+   "nom": "OFPPT, formation professionnelle, niveau technicien spécialisé",
+   "sigle": "OFPPT",
+   "famille": "prepa",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "Réparti dans tout le Maroc"
+   ],
+   "series": [
+    "Toutes séries selon la filière"
+   ],
+   "conditions": [
+    "Avoir 30 ans au maximum au 1er septembre de l'année de formation",
+    "Baccalauréat ou équivalent; les candidats en cours de bac peuvent déposer une attestation de scolarité",
+    "Sélection sur dossier et parfois test, selon la filière",
+    "Deux ans pour le niveau technicien spécialisé"
+   ],
+   "candidature": {
+    "plateforme": "ofppt.ma, inscription en ligne",
+    "url": "https://www.ofppt.ma/fr/inscription-en-ligne",
+    "etapes": [
+     "Création du dossier en ligne",
+     "Choix des filières et des villes",
+     "Sélection",
+     "Inscription au centre"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Inscription en ligne",
+     "periode": "de juin à septembre, par vagues",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Rentrée",
+     "periode": "septembre à octobre",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Technicien spécialisé",
+    "Emploi direct en entreprise",
+    "Passerelles vers d'autres formations"
+   ],
+   "source": "ofppt.ma, page Conditions d'accès",
+   "verifie_le": "1er janvier 2027",
+   "manque": "Le calendrier des vagues d'inscription change chaque année et n'est pas sur la page des conditions.",
+   "reconfirmer": "à reconfirmer à la publication du calendrier 2027-2028"
+  },
+  {
+   "k": "fac-sciences",
+   "nom": "Faculté des sciences",
+   "sigle": "FS",
+   "famille": "sciences",
+   "acces": "ouvert",
+   "statut": "public",
+   "villes": [
+    "Une dans chaque université: Rabat, Casablanca, Marrakech, Fès, Meknès, Tanger, Agadir, Oujda, Kénitra, El Jadida, Beni Mellal"
+   ],
+   "series": [
+    "Sciences Math",
+    "Sciences Physique",
+    "SVT",
+    "Sciences agronomiques selon la filière"
+   ],
+   "conditions": [
+    "Accès ouvert: tout bachelier de la série requise est inscrit, sans concours",
+    "Préinscription en ligne sur la plateforme de l'université, puis inscription définitive à la faculté",
+    "Licence en trois ans, organisée en tronc commun puis filières"
+   ],
+   "candidature": {
+    "plateforme": "Plateforme de préinscription de chaque université",
+    "url": "https://www.uca.ma",
+    "etapes": [
+     "Préinscription en ligne en août",
+     "Vérification des pièces",
+     "Inscription définitive à la faculté"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Préinscription",
+     "periode": "1er au 31 août",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Inscription définitive",
+     "periode": "septembre",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Licence en sciences",
+    "Master",
+    "Concours de l'enseignement et de la fonction publique"
+   ],
+   "source": "Définition officielle des établissements à accès ouvert et communiqué de préinscription 2026-2027 de l'Université Cadi Ayyad",
+   "verifie_le": "1er janvier 2027",
+   "manque": "Les dates de préinscription sont fixées par chaque université; celles affichées sont celles de Cadi Ayyad.",
+   "reconfirmer": "à reconfirmer à la publication du calendrier 2027-2028"
+  },
+  {
+   "k": "fac-lettres",
+   "nom": "Faculté des lettres et des sciences humaines",
+   "sigle": "FLSH",
+   "famille": "sciences",
+   "acces": "ouvert",
+   "statut": "public",
+   "villes": [
+    "Une dans chaque université"
+   ],
+   "series": [
+    "Toutes séries, selon la filière"
+   ],
+   "conditions": [
+    "Accès ouvert, sans concours",
+    "Préinscription en ligne sur la plateforme de l'université",
+    "Licence en trois ans"
+   ],
+   "candidature": {
+    "plateforme": "Plateforme de préinscription de chaque université",
+    "url": "https://www.uca.ma",
+    "etapes": [
+     "Préinscription en ligne en août",
+     "Inscription définitive à la faculté"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Préinscription",
+     "periode": "août",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Inscription définitive",
+     "periode": "septembre",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Enseignement",
+    "Métiers du livre et de la culture",
+    "Concours de la fonction publique",
+    "Master"
+   ],
+   "source": "Définition officielle des établissements à accès ouvert (portails universitaires, cursussup.gov.ma)",
+   "verifie_le": "1er janvier 2027",
+   "manque": "Les filières et les séries acceptées diffèrent d'une université à l'autre.",
+   "reconfirmer": "à reconfirmer à la publication du calendrier 2027-2028"
+  },
+  {
+   "k": "fac-droit",
+   "nom": "Faculté des sciences juridiques, économiques et sociales",
+   "sigle": "FSJES",
+   "famille": "sciences",
+   "acces": "ouvert",
+   "statut": "public",
+   "villes": [
+    "Une ou plusieurs par université"
+   ],
+   "series": [
+    "Toutes séries, selon la filière"
+   ],
+   "conditions": [
+    "Accès ouvert, sans concours",
+    "Préinscription en ligne, puis inscription définitive",
+    "Licence en trois ans, filières droit ou économie et gestion"
+   ],
+   "candidature": {
+    "plateforme": "Plateforme de préinscription de chaque université",
+    "url": "https://www.uca.ma",
+    "etapes": [
+     "Préinscription en ligne en août",
+     "Inscription définitive"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Préinscription",
+     "periode": "août",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Inscription définitive",
+     "periode": "septembre",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Avocature après le master et le barreau",
+    "Administration",
+    "Comptabilité et gestion",
+    "Master"
+   ],
+   "source": "Définition officielle des établissements à accès ouvert (portails universitaires, cursussup.gov.ma)",
+   "verifie_le": "1er janvier 2027",
+   "manque": "",
+   "reconfirmer": "à reconfirmer à la publication du calendrier 2027-2028"
+  },
+  {
+   "k": "fac-polydisciplinaire",
+   "nom": "Faculté polydisciplinaire",
+   "sigle": "FP",
+   "famille": "sciences",
+   "acces": "ouvert",
+   "statut": "public",
+   "villes": [
+    "Khouribga",
+    "Safi",
+    "Larache",
+    "Taza",
+    "Errachidia",
+    "Nador",
+    "Sidi Bennour",
+    "Taroudant"
+   ],
+   "series": [
+    "Toutes séries, selon la filière"
+   ],
+   "conditions": [
+    "Accès ouvert, sans concours",
+    "Regroupe plusieurs filières dans une même faculté, souvent loin des grandes villes",
+    "Préinscription en ligne, puis inscription définitive"
+   ],
+   "candidature": {
+    "plateforme": "Plateforme de préinscription de chaque université",
+    "url": "https://www.uca.ma",
+    "etapes": [
+     "Préinscription en ligne en août",
+     "Inscription définitive"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Préinscription",
+     "periode": "août",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Inscription définitive",
+     "periode": "septembre",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Licence dans la filière choisie",
+    "Master",
+    "Concours de la fonction publique"
+   ],
+   "source": "Liste officielle des établissements à accès ouvert de l'Université Sultan Moulay Slimane et d'Abdelmalek Essaâdi",
+   "verifie_le": "1er janvier 2027",
+   "manque": "Les filières ouvertes varient d'une faculté polydisciplinaire à l'autre.",
+   "reconfirmer": "à reconfirmer à la publication du calendrier 2027-2028"
+  },
+  {
+   "k": "fac-eco",
+   "nom": "Faculté d'économie et de gestion",
+   "sigle": "FEG",
+   "famille": "sciences",
+   "acces": "ouvert",
+   "statut": "public",
+   "villes": [
+    "Une dans chaque université"
+   ],
+   "series": [
+    "Sciences économiques",
+    "Sciences de gestion",
+    "Sciences Math",
+    "Sciences Physique",
+    "SVT selon la filière"
+   ],
+   "conditions": [
+    "Accès ouvert, sans concours",
+    "Préinscription en ligne sur la plateforme de l'université",
+    "Licence en trois ans"
+   ],
+   "candidature": {
+    "plateforme": "Plateforme de préinscription de chaque université",
+    "url": "https://www.uca.ma",
+    "etapes": [
+     "Préinscription en ligne en août",
+     "Inscription définitive"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Préinscription",
+     "periode": "août",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Inscription définitive",
+     "periode": "septembre",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Gestion, comptabilité, finance",
+    "Master",
+    "Concours administratifs"
+   ],
+   "source": "Liste officielle des établissements à accès ouvert (Université Sultan Moulay Slimane)",
+   "verifie_le": "1er janvier 2027",
+   "manque": "",
+   "reconfirmer": "à reconfirmer à la publication du calendrier 2027-2028"
+  },
+  {
+   "k": "arm",
+   "nom": "Académie royale militaire de Meknès",
+   "sigle": "ARM",
+   "famille": "militaire",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "Meknès"
+   ],
+   "series": [
+    "Toutes séries"
+   ],
+   "conditions": [
+    "Nationalité marocaine, célibataire, sans condamnation judiciaire",
+    "Avoir entre 18 et 22 ans au 31 décembre de l'année du concours",
+    "Bachelier de l'année",
+    "Aptitude physique, taille minimale 1,70 m pour les garçons et 1,60 m pour les filles",
+    "Présélection sur dossier puis concours"
+   ],
+   "candidature": {
+    "plateforme": "recrutement.far.ma",
+    "url": "https://www.recrutement.far.ma",
+    "etapes": [
+     "Inscription en ligne",
+     "Présélection sur dossier",
+     "Concours et tests physiques et médicaux",
+     "Intégration"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Inscription en ligne",
+     "periode": "jusqu'au 29 mai",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Concours",
+     "periode": "juin à juillet",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Officier des Forces armées royales: armée de terre, air, marine"
+   ],
+   "source": "Avis de concours ARM 2026, plateforme recrutement.far.ma, repris par etudiant.ma",
+   "verifie_le": "1er janvier 2027",
+   "manque": "Le détail des épreuves du concours n'est pas publié.",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "ern",
+   "nom": "École royale navale",
+   "sigle": "ERN",
+   "famille": "militaire",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "Casablanca"
+   ],
+   "series": [
+    "Sciences Math (cycle ingénieur et cycle licence)"
+   ],
+   "conditions": [
+    "Nationalité marocaine, célibataire, sans condamnation, apte physiquement",
+    "Avoir entre 18 et 20 ans au 31 décembre de l'année du concours",
+    "Bachelier de l'année en Sciences Math",
+    "Pour le cycle ingénieur: être orienté en classes préparatoires, option MP",
+    "Taille minimale 1,70 m pour les garçons et 1,60 m pour les filles"
+   ],
+   "candidature": {
+    "plateforme": "Plateforme de recrutement des Forces armées royales",
+    "url": "https://www.recrutement.far.ma",
+    "etapes": [
+     "Inscription en ligne",
+     "Présélection sur dossier",
+     "Concours",
+     "Visite médicale et intégration"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Inscription",
+     "periode": "printemps",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Concours",
+     "periode": "été",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Officier de la Marine royale"
+   ],
+   "source": "Avis de concours ERN 2026-2027, repris par etudiant.ma",
+   "verifie_le": "1er janvier 2027",
+   "manque": "La plateforme exacte d'inscription et les dates précises ne sont pas confirmées sur une page officielle.",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "gendarmerie",
+   "nom": "Gendarmerie royale, élèves-gendarmes",
+   "sigle": "GR",
+   "famille": "militaire",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "Formation à Marrakech, Aïn Taoujdate et Casablanca selon les promotions"
+   ],
+   "series": [
+    "Toutes séries"
+   ],
+   "conditions": [
+    "Nationalité marocaine, célibataire, casier judiciaire vierge",
+    "Avoir entre 18 et 24 ans au 1er septembre de l'année du concours",
+    "Bachelier de l'année ou de l'année précédente",
+    "Aptitude physique, taille minimale 1,70 m pour les hommes et 1,68 m pour les femmes",
+    "Préinscription en ligne puis présélection"
+   ],
+   "candidature": {
+    "plateforme": "Plateforme de recrutement de la Gendarmerie royale",
+    "url": "https://www.recrutement.far.ma",
+    "etapes": [
+     "Préinscription en ligne",
+     "Présélection sur dossier",
+     "Tests physiques et médicaux",
+     "Formation"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Préinscription",
+     "periode": "printemps",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Concours",
+     "periode": "été",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Gendarme puis sous-officier de la Gendarmerie royale"
+   ],
+   "source": "Avis de recrutement élèves-gendarmes 2026 (Administration de la défense nationale), repris par monparcours.ma",
+   "verifie_le": "1er janvier 2027",
+   "manque": "La plateforme officielle de préinscription n'est pas citée dans la source consultée.",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  },
+  {
+   "k": "dgsn",
+   "nom": "Direction générale de la sûreté nationale, gardien de la paix",
+   "sigle": "DGSN",
+   "famille": "militaire",
+   "acces": "regule",
+   "statut": "public",
+   "villes": [
+    "Concours à Rabat et dans d'autres villes selon le nombre de candidats"
+   ],
+   "series": [
+    "Toutes séries"
+   ],
+   "conditions": [
+    "Baccalauréat ou diplôme équivalent",
+    "Avoir entre 21 et 30 ans à la date du concours",
+    "Taille minimale 1,73 m pour les hommes et 1,67 m pour les femmes",
+    "Acuité visuelle totale d'au moins 15/10 sans lunettes ni lentilles",
+    "Un seul dossier accepté par candidat pour l'ensemble des concours DGSN"
+   ],
+   "candidature": {
+    "plateforme": "concours.dgsn.gov.ma",
+    "url": "https://concours.dgsn.gov.ma",
+    "etapes": [
+     "Inscription en ligne",
+     "Dépôt du dossier",
+     "Épreuve écrite",
+     "Oral de culture générale et course de 1 500 m"
+    ]
+   },
+   "dates": [
+    {
+     "label": "Inscription en ligne",
+     "periode": "7 au 22 septembre",
+     "campagne": "2026-2027"
+    },
+    {
+     "label": "Épreuve écrite",
+     "periode": "22 novembre",
+     "campagne": "2026-2027"
+    }
+   ],
+   "debouches": [
+    "Gardien de la paix, puis progression dans les grades de la sûreté nationale"
+   ],
+   "places": "4 890 postes de gardien de la paix en 2026",
+   "source": "Avis DGSN 2026 et décret 2-19-429 (article 18), repris par wadifa-info.com, consulté le 14 octobre 2026",
+   "verifie_le": "1er janvier 2027",
+   "manque": "",
+   "reconfirmer": "à reconfirmer à la publication de l'avis 2027-2028"
+  }
+ ]
+}
