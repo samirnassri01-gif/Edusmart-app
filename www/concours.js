@@ -17,7 +17,7 @@
   var filt = { q: '', famille: '', acces: '' };
   var openK = {};
   var cache = {};
-  var viewer = null;
+  var viewer = null; var EXTRA = {};
 
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
@@ -29,7 +29,7 @@
   function fs(){ return (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Filesystem) || null; }
   function idOf(it){ return it.ecole + '/' + it.annee + '/' + it.epreuve; }
   function url(it){ return RAW + it.path; }
-  function cachePath(it){ return 'concours/' + it.fichier; }
+  function cachePath(it){ return 'concours/' + (it.fichier || String(it.path || it.doc || 'x').split('/').pop()); }
   function norm(s){
     return String(s == null ? '' : s).toLowerCase()
       .replace(/[àâä]/g,'a').replace(/[éèêë]/g,'e').replace(/[îï]/g,'i')
@@ -66,10 +66,10 @@
       + '.egco-rv{background:#eef4ff;border-left:4px solid #2563eb;border-radius:0 10px 10px 0;padding:10px 11px;font-size:13px;line-height:1.5;color:#0f172a}'
       + '.egco-rs{background:#fffbeb;border:1px dashed #f0c36d;border-radius:10px;padding:10px 11px;font-size:12.5px;line-height:1.5;color:#4b3a12}'
       + '.egco-src{font-size:11.5px;color:#94a3b8;line-height:1.45;margin-top:8px}'
-      + '.egco-sj{display:flex;align-items:center;gap:10px;border-top:1px solid #eef1f7;padding:9px 0 0;margin-top:10px}'
+      + '.egco-sj{display:flex;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid #eef1f7;padding:9px 0 0;margin-top:10px}'
       + '.egco-sj .t{flex:1;min-width:0;font-size:12.5px;font-weight:600;line-height:1.3}'
       + '.egco-sj .s{font-size:11px;color:#64748b;font-weight:500;margin-top:2px}'
-      + '.egco-btn{border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;background:#2563eb;color:#fff;white-space:nowrap}'
+      + '.egco-btn{border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;background:#2563eb;color:#fff;white-space:nowrap}' + '.egco-btn.alt{background:#0f766e;margin-left:6px}'
       + '.egco-ov{position:fixed;inset:0;z-index:240;background:#0b1220;display:flex;flex-direction:column}'
       + '.egco-bar{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;color:#fff}'
       + '.egco-bar button{background:rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:9px 13px;font-size:13.5px;font-weight:700}'
@@ -189,7 +189,7 @@
         var done = !!cache[idOf(it)];
         h += '<div class="egco-sj"><div class="t">' + esc(it.annee) + ' · ' + esc(String(it.epreuve).replace(/-/g, ' '))
           + '<div class="s">' + (it.pages ? it.pages + ' pages · ' : '') + mb(it.octets || 0) + ' · ' + (done ? 'déjà sur le téléphone' : 'en ligne') + '</div></div>'
-          + '<button class="egco-btn" onclick="event.stopPropagation();EdusmartConcours.open(\'' + esc(idOf(it)) + '\')">Ouvrir</button></div>';
+          + '<button class="egco-btn" onclick="event.stopPropagation();EdusmartConcours.open(\'' + esc(idOf(it)) + '\')">Ouvrir</button>' + corrigeBtn(it) + '</div>';
       });
       h += '</div>';
     }
@@ -337,7 +337,7 @@
   }
   function find(id){
     var out = null;
-    (DATA && DATA.items || []).forEach(function(it){ if(idOf(it) === id) out = it; });
+    if(EXTRA[id]) return EXTRA[id]; (DATA && DATA.items || []).forEach(function(it){ if(idOf(it) === id) out = it; });
     return out;
   }
   function closeViewer(){
@@ -366,10 +366,13 @@
     return lab ? lab.charAt(0).toUpperCase() + lab.slice(1) : '';
   }
 
+  function corrigeBtn(it){ if(!it || !it.corrige || !it.corrige.doc) return ''; return '<button class="egco-btn alt" onclick="event.stopPropagation();EdusmartConcours.openCorrige(' + "'" + esc(idOf(it)) + "'" + ')">Corrigé</button>'; }
+  function fetchCorrige(it, start, fail){ var dbh = null; try{ dbh = (typeof db !== 'undefined') ? db : null; }catch(e){} if(!dbh) return fail('Le corrigé demande une connexion à l’application.'); var p = String(it.doc || '').split('/'); if(p.length < 2) return fail('Le corrigé n’est pas encore disponible.'); dbh.collection(p[0]).doc(p[1]).get().then(function(s){ if(!s.exists) return fail('Le corrigé n’est pas encore disponible.'); var d = s.data() || {}; var b64 = d.base64 || d.pdf_base64 || ''; if(!b64) return fail('Le corrigé n’est pas encore disponible.'); var bin = atob(b64); var n = bin.length; var bytes = new Uint8Array(n); for(var i = 0; i < n; i++) bytes[i] = bin.charCodeAt(i); start(bytes); }).catch(function(){ fail('Le corrigé n’est pas accessible avec ce compte.'); }); }
+  function openCorrige(id){ var it = find(id); if(!it || !it.corrige || !it.corrige.doc) return; var c = it.corrige; var base = ecoleMeta(it.ecole).n + ' ' + it.annee + ' · ' + epreuveLabel(it.epreuve); var ci = { ecole: it.ecole, annee: it.annee, epreuve: 'corrige', titre: base + ' — corrigé', doc: c.doc, fichier: c.fichier || '', octets: c.octets || 0, pages: c.pages || 0 }; EXTRA[idOf(ci)] = ci; open(idOf(ci)); }
   function open(id){
     var it = find(id); if(!it) return;
     closeViewer();
-    var title = ecoleMeta(it.ecole).n + ' ' + it.annee + ' · ' + epreuveLabel(it.epreuve);
+    var title = it.titre || (ecoleMeta(it.ecole).n + ' ' + it.annee + ' · ' + epreuveLabel(it.epreuve));
     var ov = document.createElement('div');
     ov.className = 'egco-ov';
     ov.innerHTML = '<div class="egco-bar"><button id="egcoBack">‹ Retour</button><div class="egco-ttl">' + esc(title) + '</div></div>'
@@ -399,7 +402,7 @@
       }).catch(function(){ fail('Le sujet n\'a pas pu s\'ouvrir. Vérifie la connexion, puis réessaie.'); });
     }
     readCache(it, function(bytes){
-      if(bytes && bytes.length){ start(bytes); return; }
+      if(!bytes && it.doc){ fetchCorrige(it, start, fail); return; } if(bytes && bytes.length){ start(bytes); return; }
       if(msg) msg.innerHTML = '<div class="egco-msg">Téléchargement du sujet (' + mb(it.octets || 0) + ')…</div>';
       fetch(url(it)).then(function(r){
         if(!r.ok) throw new Error('http ' + r.status);
@@ -469,5 +472,5 @@
     lab.textContent = 'page ' + cur + ' / ' + total;
   }
 
-  window.EdusmartConcours = {entry: entry, open: open, toggle: toggle, setQ: setQ, setFamille: setFamille, setAcces: setAcces, close: closeViewer};
+  window.EdusmartConcours = {entry: entry, open: open, openCorrige: openCorrige, toggle: toggle, setQ: setQ, setFamille: setFamille, setAcces: setAcces, close: closeViewer};
 })();
