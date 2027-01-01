@@ -141,7 +141,12 @@
    "fichier": "2021-mathematiques (2).pdf",
    "path": "concours/ensam/2021-mathematiques (2).pdf",
    "pages": 2,
-   "octets": 1428489
+   "octets": 1428489,
+   "corrige": {
+    "doc": "corriges/ensam-2021-mathematiques",
+    "pages": 8,
+    "octets": 161433
+   }
   },
   {
    "ecole": "ensam",
@@ -150,7 +155,12 @@
    "fichier": "2021-physique.pdf",
    "path": "concours/ensam/2021-physique.pdf",
    "pages": 3,
-   "octets": 1107457
+   "octets": 1107457,
+   "corrige": {
+    "doc": "corriges/ensam-2021-physique",
+    "pages": 14,
+    "octets": 181942
+   }
   },
   {
    "ecole": "ensam",
@@ -159,7 +169,12 @@
    "fichier": "2022-mathematiques (2).pdf",
    "path": "concours/ensam/2022-mathematiques (2).pdf",
    "pages": 4,
-   "octets": 5652135
+   "octets": 5652135,
+   "corrige": {
+    "doc": "corriges/ensam-2022-mathematiques",
+    "pages": 7,
+    "octets": 149419
+   }
   },
   {
    "ecole": "ensam",
@@ -168,7 +183,12 @@
    "fichier": "2022-physique.pdf",
    "path": "concours/ensam/2022-physique.pdf",
    "pages": 6,
-   "octets": 1257944
+   "octets": 1257944,
+   "corrige": {
+    "doc": "corriges/ensam-2022-physique",
+    "pages": 9,
+    "octets": 148039
+   }
   },
   {
    "ecole": "ensam",
@@ -177,7 +197,12 @@
    "fichier": "2023-mathematiques (2).pdf",
    "path": "concours/ensam/2023-mathematiques (2).pdf",
    "pages": 1,
-   "octets": 578004
+   "octets": 578004,
+   "corrige": {
+    "doc": "corriges/ensam-2023-mathematiques",
+    "pages": 7,
+    "octets": 149731
+   }
   },
   {
    "ecole": "ensam",
@@ -186,7 +211,12 @@
    "fichier": "2023-physique.pdf",
    "path": "concours/ensam/2023-physique.pdf",
    "pages": 2,
-   "octets": 1079329
+   "octets": 1079329,
+   "corrige": {
+    "doc": "corriges/ensam-2023-physique",
+    "pages": 9,
+    "octets": 155144
+   }
   },
   {
    "ecole": "ensam",
@@ -195,7 +225,12 @@
    "fichier": "2024-mathematiques.pdf",
    "path": "concours/ensam/2024-mathematiques.pdf",
    "pages": 2,
-   "octets": 469926
+   "octets": 469926,
+   "corrige": {
+    "doc": "corriges/ensam-2024-mathematiques",
+    "pages": 7,
+    "octets": 147190
+   }
   },
   {
    "ecole": "ensam",
@@ -204,7 +239,12 @@
    "fichier": "2024-physique.pdf",
    "path": "concours/ensam/2024-physique.pdf",
    "pages": 2,
-   "octets": 845074
+   "octets": 845074,
+   "corrige": {
+    "doc": "corriges/ensam-2024-physique",
+    "pages": 17,
+    "octets": 198215
+   }
   },
   {
    "ecole": "ensam",
@@ -213,7 +253,12 @@
    "fichier": "2025-mathematiques.pdf",
    "path": "concours/ensam/2025-mathematiques.pdf",
    "pages": 4,
-   "octets": 1244538
+   "octets": 1244538,
+   "corrige": {
+    "doc": "corriges/ensam-2025-mathematiques",
+    "pages": 9,
+    "octets": 155591
+   }
   },
   {
    "ecole": "ensam",
@@ -222,7 +267,12 @@
    "fichier": "2025-physique.pdf",
    "path": "concours/ensam/2025-physique.pdf",
    "pages": 2,
-   "octets": 907664
+   "octets": 907664,
+   "corrige": {
+    "doc": "corriges/ensam-2025-physique",
+    "pages": 16,
+    "octets": 369553
+   }
   },
   {
    "ecole": "ispits",
